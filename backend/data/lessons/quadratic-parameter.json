@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "quadratic-parameter",
+  "title": "How a shapes the parabola y = ax²",
+  "subject": "Algebra",
+  "concept": "Effect of the coefficient a on y = ax²",
+  "sources": [
+    {
+      "id": "notes-2-1",
+      "title": "Sample study notes: Quadratic functions",
+      "locator": "Section 2.1, p. 14",
+      "excerpt": "The graph of y = ax² is a parabola with its vertex at the origin. If a > 0 the parabola opens upward; if a < 0 it opens downward."
+    },
+    {
+      "id": "notes-2-2",
+      "title": "Sample study notes: Quadratic functions",
+      "locator": "Section 2.2, p. 15",
+      "excerpt": "The size of |a| controls how steep the parabola is. When |a| > 1 the graph is narrower than y = x²; when 0 < |a| < 1 it is wider."
+    },
+    {
+      "id": "worksheet-q4",
+      "title": "Sample worksheet: Transformations",
+      "locator": "Question 4",
+      "excerpt": "Describe how the graph of y = −2x² compares with the graph of y = x²."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "explanation",
+      "title": "One number, two jobs",
+      "sourceRefs": ["notes-2-1", "notes-2-2"],
+      "steps": [
+        {
+          "narration": "Every graph of y equals a x squared is a parabola with its lowest or highest point, the vertex, at the origin.",
+          "durationMs": 5000,
+          "segments": [
+            { "text": "Every graph of " },
+            { "text": "y = ax²", "highlight": true },
+            { "text": " is a parabola whose vertex sits at the origin (0, 0)." }
+          ]
+        },
+        {
+          "narration": "The sign of a decides the direction. Positive a opens upward; negative a opens downward.",
+          "durationMs": 5000,
+          "segments": [
+            { "text": "The " },
+            { "text": "sign of a", "highlight": true },
+            { "text": " decides the direction: positive opens upward, negative opens downward." }
+          ]
+        },
+        {
+          "narration": "The size of a decides the width. Bigger values make the parabola narrower; values between zero and one make it wider.",
+          "durationMs": 6000,
+          "segments": [
+            { "text": "The " },
+            { "text": "size of a", "highlight": true },
+            { "text": " decides the width: larger |a| is narrower, smaller |a| is wider." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plug-in",
+      "type": "equations",
+      "title": "Why it works: plug in a point",
+      "sourceRefs": ["notes-2-2"],
+      "steps": [
+        {
+          "narration": "Start with the equation y equals a x squared.",
+          "durationMs": 3500,
+          "latex": "y = a x^2"
+        },
+        {
+          "narration": "Pick x equals 2. Then y is a times 4, so every output is just four times a.",
+          "durationMs": 5000,
+          "latex": "x = 2 \\;\\Rightarrow\\; y = a \\cdot 2^2 = 4a",
+          "note": "The same x gives an output scaled by a."
+        },
+        {
+          "narration": "With a equals 3 the point is three times higher than with a equals 1. That is why the curve looks narrower.",
+          "durationMs": 6000,
+          "latex": "a = 1: y = 4 \\qquad a = 3: y = 12 \\qquad a = \\tfrac{1}{2}: y = 2",
+          "note": "Bigger |a| climbs faster, so the graph looks narrower."
+        },
+        {
+          "narration": "With a equals negative 1 the output becomes negative 4. The whole graph flips below the x-axis.",
+          "durationMs": 5000,
+          "latex": "a = -1: \\; y = -4",
+          "note": "A negative a reflects the graph across the x-axis."
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "type": "graph",
+      "title": "See it: drag a",
+      "sourceRefs": ["notes-2-1", "notes-2-2"],
+      "function": "quadratic",
+      "parameter": {
+        "name": "a",
+        "label": "Coefficient a",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "initial": 1
+      },
+      "xRange": [-4, 4],
+      "yRange": [-8, 8],
+      "referenceValue": 1,
+      "steps": [
+        {
+          "narration": "Here is y equals x squared, where a equals 1. The dashed curve keeps this shape for comparison.",
+          "durationMs": 4500,
+          "value": 1
+        },
+        {
+          "narration": "Raise a to 3. The point above x equals 1 moves up to 3, and the parabola narrows.",
+          "durationMs": 4500,
+          "value": 3
+        },
+        {
+          "narration": "Lower a to one half. The curve rises more slowly, so it looks wider.",
+          "durationMs": 4500,
+          "value": 0.5
+        },
+        {
+          "narration": "Make a negative 1. Same width as the dashed curve, but flipped to open downward.",
+          "durationMs": 4500,
+          "value": -1
+        },
+        {
+          "narration": "Your turn. Drag the slider and watch the marked point at x equals 1: its height is always exactly a.",
+          "durationMs": 5000,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "practice",
+      "title": "Check your understanding",
+      "sourceRefs": ["worksheet-q4", "notes-2-1", "notes-2-2"],
+      "prompt": "Compared with the graph of y = x², the graph of y = −2x² is…",
+      "choices": [
+        {
+          "text": "Wider and opens upward",
+          "feedback": "|−2| = 2 is greater than 1, so the graph is narrower, and the negative sign makes it open downward."
+        },
+        {
+          "text": "Narrower and opens downward",
+          "feedback": "|a| = 2 > 1 makes the parabola narrower, and a < 0 flips it to open downward."
+        },
+        {
+          "text": "Wider and opens downward",
+          "feedback": "Half right: a < 0 does make it open downward. But |a| = 2 > 1 makes it narrower, not wider."
+        },
+        {
+          "text": "Narrower and opens upward",
+          "feedback": "Half right: |a| = 2 > 1 does make it narrower. But a = −2 is negative, so it opens downward."
+        }
+      ],
+      "correctIndex": 1,
+      "steps": [
+        {
+          "narration": "Use both rules: the sign of a gives the direction, and the size of a gives the width.",
+          "durationMs": 5000
+        }
+      ]
+    }
+  ]
+}
