@@ -46,10 +46,12 @@ cd frontend; npm run typecheck; npm test; npm run build
 
 ## Using the player
 
-- **← Previous scene / Next scene →**: or the arrow keys when focus isn't in a form control.
-- **Play / Pause**: steps through the scene's timed visual steps. Space toggles it.
-- **Transcript**: click any line to jump to that step.
+- **Continue / Back** move one step at a time and carry on into the next or previous scene. On the last step, Continue reads **Finish**. The arrow keys do the same when focus isn't in a form control.
+- **Numbered stepper**: jump to any scene. Visited scenes are tinted.
+- **Auto-play**: optional. It advances on each step's timing and pauses at hands-on moments (the graph's last step, the practice question) or when you act. Space toggles it.
+- **Transcript**: collapsed under the controls. It lists the steps you've reached; click one to jump back.
 - **Sources**: shows the study-material excerpts the current scene cites.
 - **Graph**: drag the *Coefficient a* slider (or focus it and use the arrow keys).
+- **Progress is saved** in this browser. Refreshing resumes where you were, and **Restart lesson** clears it.
 
 See `CLAUDE.md` for architecture and constraints.

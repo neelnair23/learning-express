@@ -22,16 +22,28 @@ backend/ (Python 3.11+, FastAPI)
 frontend/ (React + TypeScript + Vite)
   src/lesson/types.ts    TS mirror of the schema (keep it in sync by hand)
   src/lesson/api.ts      fetches /api/lessons/{id} (Vite proxies /api to :8000)
-  src/player/            LessonPlayer layout, usePlayback (scene/step/timer), Transcript, SourcePanel
+  src/player/            LessonPlayer layout; flow.ts (pure navigation/auto-play/resume rules) +
+                         useLessonFlow (timer, localStorage, URL sync); SceneStepper, Transcript,
+                         SourcePanel, EndState
   src/scenes/            One fixed component per scene type, plus SceneView (type → component)
   src/math/functions.ts  Registry of graphable function families + sampling helpers
   src/components/Tex.tsx KaTeX renderer
 ```
 
-Lesson model: `Lesson → scenes[] → steps[]`. Every scene has timed `steps`,
-each with `narration` and `durationMs`. Play/pause walks through a scene's
-steps, and the transcript shows the narration for each step. Each scene lists
-`sourceRefs` that point into `lesson.sources`.
+Lesson model: `Lesson → scenes[] → steps[]`. Every scene has `steps`, each
+with `narration` and `durationMs`. Each scene lists `sourceRefs` that point into
+`lesson.sources`.
+
+Lesson flow (student-paced): **Continue** is the primary control. It moves to
+the next step, carries on into the next scene, and reads **Finish** on the last
+step. Back mirrors it, and ←/→ do the same. Auto-play is an optional toggle that
+waits each step's `durationMs`. It stops on reaching a graph scene's last step
+or a practice scene, and whenever the student acts (Space toggles it). Practice
+can be skipped, and the end state says so. Position, slider values and practice
+answers persist in localStorage per lesson. The URL mirrors `?scene=&step=`, and
+an explicit URL position wins over saved state. The current narration shows as
+a caption under the stage. The transcript is a collapsed section that lists only
+steps already reached.
 
 Scene types:
 - `explanation`: each step reveals one paragraph of `segments` (`highlight: true` renders as `<mark>`).
@@ -83,7 +95,10 @@ npm run typecheck   # tsc, strict
 npm run build       # typecheck + production build
 ```
 
-URL options: `?lesson=<id>` picks a lesson (default `quadratic-parameter`). `?scene=<n>` opens scene n, counting from 1.
+URL options: `?lesson=<id>` picks a lesson (default `quadratic-parameter`).
+`?scene=<n>&step=<m>` opens that position, counting from 1. Saved progress lives
+in localStorage under `visual-tutor:lesson:<id>`. Use "Restart lesson" or clear
+site data to reset it.
 
 ## Gotchas
 

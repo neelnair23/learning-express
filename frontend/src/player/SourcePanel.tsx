@@ -1,9 +1,9 @@
 import type { Source } from "../lesson/types";
 
-export function SourcePanel({ sources }: { sources: Source[] }) {
+export function SourcePanel({ sources, heading }: { sources: Source[]; heading: string }) {
   return (
     <section className="panel" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">Sources for this scene</h2>
+      <h2 id="sources-heading">{heading}</h2>
       {sources.length === 0 ? (
         <p className="muted">No sources cited.</p>
       ) : (

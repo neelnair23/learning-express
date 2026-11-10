@@ -1,95 +1,190 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon, RestartIcon } from "../components/icons";
 import type { Lesson } from "../lesson/types";
 import { SceneView } from "../scenes/SceneView";
+import { EndState } from "./EndState";
+import { graphValue, isLastStep, skippedPractice, type Position } from "./flow";
+import { SceneStepper } from "./SceneStepper";
 import { SourcePanel } from "./SourcePanel";
 import { Transcript } from "./Transcript";
-import { usePlayback } from "./usePlayback";
+import { useLessonFlow } from "./useLessonFlow";
 
-export function LessonPlayer({ lesson, initialScene = 0 }: { lesson: Lesson; initialScene?: number }) {
-  const pb = usePlayback(lesson, initialScene);
-  const { scene, sceneIndex, stepIndex, sceneCount } = pb;
-  const sources = lesson.sources.filter((s) => scene.sourceRefs.includes(s.id));
+const LONG_CAPTION = 280;
+
+interface Props {
+  lesson: Lesson;
+  /** Position from the URL (?scene=&step=); wins over a saved position. */
+  urlPosition?: Partial<Position>;
+}
+
+export function LessonPlayer({ lesson, urlPosition }: Props) {
+  const { state, scene, dispatch } = useLessonFlow(lesson, urlPosition);
+  const { finished, autoPlay } = state;
+  const sceneCount = lesson.scenes.length;
   const stepCount = scene.steps.length;
+  const atStart = state.scene === 0 && state.step === 0 && !finished;
 
-  // Keyboard shortcuts, ignored while typing in or adjusting a form control
-  // so they never fight with sliders, radios, or buttons.
+  const backRef = useRef<HTMLButtonElement>(null);
+  const continueRef = useRef<HTMLButtonElement>(null);
+
+  // Never leave keyboard focus on a button that just became disabled.
+  useEffect(() => {
+    if (atStart && document.activeElement === backRef.current) continueRef.current?.focus();
+  }, [atStart]);
+
+  // Announce each newly revealed step (and the scene, when crossing into one).
+  const [announcement, setAnnouncement] = useState("");
+  const prev = useRef({ scene: state.scene, step: state.step, finished });
+  useEffect(() => {
+    const p = prev.current;
+    prev.current = { scene: state.scene, step: state.step, finished };
+    if (p.scene === state.scene && p.step === state.step && p.finished === finished) return;
+    if (finished) {
+      setAnnouncement("Lesson complete.");
+      return;
+    }
+    const s = lesson.scenes[state.scene]!;
+    const prefix = p.scene !== state.scene || p.finished ? `Scene ${state.scene + 1} of ${sceneCount}: ${s.title}. ` : "";
+    setAnnouncement(`${prefix}Step ${state.step + 1} of ${s.steps.length}: ${s.steps[state.step]!.narration}`);
+  }, [lesson, state.scene, state.step, finished, sceneCount]);
+
+  // Keyboard: ←/→ move by step, Space toggles auto-play. Ignored while a form
+  // control has focus so they never fight sliders or radio groups.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const t = e.target as HTMLElement | null;
       if (t?.closest("input, textarea, select, [contenteditable='true']")) return;
-      if (e.key === "ArrowRight") pb.nextScene();
-      else if (e.key === "ArrowLeft") pb.prevScene();
-      else if (e.key === " " && !t?.closest("button, a")) {
+      if (e.key === "ArrowRight") {
         e.preventDefault();
-        pb.togglePlay();
+        dispatch({ type: "continue" });
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        dispatch({ type: "back" });
+      } else if (e.key === " " && !t?.closest("button, a, summary")) {
+        e.preventDefault();
+        dispatch({ type: "toggleAutoPlay" });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [pb]);
+  }, [dispatch]);
+
+  const sources = finished
+    ? lesson.sources
+    : lesson.sources.filter((s) => scene.sourceRefs.includes(s.id));
+  const narration = scene.steps[state.step]!.narration;
 
   return (
     <div className="player">
       <header className="lesson-header">
-        <p className="eyebrow">{lesson.subject}</p>
         <h1>{lesson.title}</h1>
       </header>
 
       <div className="layout">
         <main className="stage-column">
-          <nav aria-label="Lesson scenes">
-            <ol className="scene-tabs">
-              {lesson.scenes.map((s, i) => (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    aria-current={i === sceneIndex ? "step" : undefined}
-                    onClick={() => pb.goToScene(i)}
-                  >
-                    <span className="tab-num">{i + 1}</span> {s.title}
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <SceneStepper
+            scenes={lesson.scenes}
+            current={state.scene}
+            finished={finished}
+            visited={state.visited}
+            onSelect={(index) => dispatch({ type: "goToScene", index })}
+          />
 
           <section className="stage" aria-labelledby="scene-title">
-            <h2 id="scene-title">{scene.title}</h2>
-            <SceneView key={scene.id} scene={scene} stepIndex={stepIndex} onInteract={pb.pause} />
+            {finished ? (
+              <EndState
+                lesson={lesson}
+                skipped={skippedPractice(lesson, state)}
+                onGoToScene={(index) => dispatch({ type: "goToScene", index })}
+              />
+            ) : (
+              <>
+                <h2 id="scene-title">{scene.title}</h2>
+                <SceneView
+                  key={scene.id}
+                  scene={scene}
+                  stepIndex={state.step}
+                  graphValue={graphValue(lesson, state)}
+                  onGraphChange={(value) => dispatch({ type: "setGraph", sceneId: scene.id, value })}
+                  practice={state.practice[scene.id]}
+                  onPracticeChange={(s) => dispatch({ type: "setPractice", sceneId: scene.id, state: s })}
+                />
+                <Caption key={`${state.scene}-${state.step}`} text={narration} />
+              </>
+            )}
           </section>
 
-          <div className="controls" role="group" aria-label="Playback controls">
-            <button type="button" onClick={pb.prevScene} disabled={sceneIndex === 0}>
-              ← Previous scene
+          <div className="controls" role="group" aria-label="Lesson controls">
+            <button ref={backRef} type="button" className="secondary" onClick={() => dispatch({ type: "back" })} disabled={atStart}>
+              <ChevronLeft />
+              Back
             </button>
-            <button type="button" className="primary play" onClick={pb.togglePlay} aria-pressed={pb.playing}>
-              {pb.playing ? "❚❚ Pause" : "▶ Play"}
+            {!finished && (
+              <button ref={continueRef} type="button" className="primary" onClick={() => dispatch({ type: "continue" })}>
+                {isLastStep(lesson, state) ? "Finish" : "Continue"}
+                <ChevronRight />
+              </button>
+            )}
+            <button
+              type="button"
+              className="toggle"
+              aria-pressed={autoPlay}
+              disabled={finished}
+              onClick={() => dispatch({ type: "toggleAutoPlay" })}
+            >
+              {autoPlay ? <PauseIcon /> : <PlayIcon />}
+              Auto-play
             </button>
-            <button type="button" onClick={pb.nextScene} disabled={sceneIndex === sceneCount - 1}>
-              Next scene →
+            <span className="progress">
+              {finished ? "Lesson complete" : `Scene ${state.scene + 1} of ${sceneCount} · Step ${state.step + 1} of ${stepCount}`}
+            </span>
+            <button type="button" className="link restart" onClick={() => dispatch({ type: "restart" })}>
+              <RestartIcon />
+              Restart lesson
             </button>
-            <div className="progress">
-              <span>
-                Scene {sceneIndex + 1} of {sceneCount} · Step {stepIndex + 1} of {stepCount}
-              </span>
-              <progress max={stepCount} value={stepIndex + 1} aria-label="Step progress" />
-            </div>
           </div>
+
+          {!finished && (
+            <Transcript
+              key={scene.id}
+              steps={scene.steps}
+              current={state.step}
+              onSelect={(index) => dispatch({ type: "goToStep", index })}
+            />
+          )}
+
           <p className="hint">
-            Keyboard: <kbd>←</kbd>/<kbd>→</kbd> change scene, <kbd>Space</kbd> play/pause, <kbd>Tab</kbd> to reach
-            every control.
+            Keyboard: <kbd>←</kbd> <kbd>→</kbd> move through steps, <kbd>Space</kbd> toggles auto-play.
           </p>
           <p className="visually-hidden" aria-live="polite">
-            Scene {sceneIndex + 1} of {sceneCount}: {scene.title}
+            {announcement}
           </p>
         </main>
 
         <aside className="side-column">
-          <Transcript steps={scene.steps} current={stepIndex} onSelect={pb.goToStep} />
-          <SourcePanel sources={sources} />
+          <SourcePanel
+            sources={sources}
+            heading={finished ? "Sources used in this lesson" : "Sources for this scene"}
+          />
         </aside>
       </div>
+    </div>
+  );
+}
+
+/** The current step's narration under the stage; long narration starts clamped. */
+function Caption({ text }: { text: string }) {
+  const long = text.length > LONG_CAPTION;
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="caption">
+      <p className={long && !open ? "clamped" : undefined}>{text}</p>
+      {long && (
+        <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Show less" : "Show full narration"}
+        </button>
+      )}
     </div>
   );
 }

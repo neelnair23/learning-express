@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchLesson } from "./lesson/api";
 import type { Lesson } from "./lesson/types";
+import type { Position } from "./player/flow";
 import { LessonPlayer } from "./player/LessonPlayer";
 
 const DEFAULT_LESSON = "quadratic-parameter";
@@ -10,7 +11,7 @@ type State = { status: "loading" } | { status: "error"; message: string } | { st
 export function App() {
   const params = new URLSearchParams(window.location.search);
   const lessonId = params.get("lesson") ?? DEFAULT_LESSON;
-  const initialScene = Math.max(0, (Number(params.get("scene")) || 1) - 1); // ?scene is 1-based
+  const urlPosition = readUrlPosition(params);
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
@@ -32,5 +33,13 @@ export function App() {
         <p className="muted">Is the backend running on http://127.0.0.1:8000? See README.md.</p>
       </div>
     );
-  return <LessonPlayer lesson={state.lesson} initialScene={initialScene} />;
+  return <LessonPlayer lesson={state.lesson} urlPosition={urlPosition} />;
+}
+
+/** ?scene=&step= are 1-based; absent or invalid means "no URL position". */
+function readUrlPosition(params: URLSearchParams): Partial<Position> | undefined {
+  const scene = Number.parseInt(params.get("scene") ?? "", 10);
+  if (!Number.isFinite(scene)) return undefined;
+  const step = Number.parseInt(params.get("step") ?? "", 10);
+  return { scene: Math.max(0, scene - 1), step: Number.isFinite(step) ? Math.max(0, step - 1) : 0 };
 }

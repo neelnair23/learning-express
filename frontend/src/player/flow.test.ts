@@ -1,0 +1,140 @@
+import sample from "../../../backend/data/lessons/quadratic-parameter.json";
+import type { Lesson } from "../lesson/types";
+import {
+  freshState,
+  graphValue,
+  initialState,
+  isStopPoint,
+  makeReducer,
+  restore,
+  serialize,
+  skippedPractice,
+  type FlowAction,
+  type FlowState,
+} from "./flow";
+
+const lesson = sample as unknown as Lesson;
+const reduce = makeReducer(lesson);
+const run = (state: FlowState, ...actions: FlowAction[]) => actions.reduce(reduce, state);
+const cont = (n: number, auto = false): FlowAction[] => Array.from({ length: n }, () => ({ type: "continue", auto }));
+// Sample lesson: scenes 0..3 with 3, 4, 5, 1 steps; scene 2 is the graph, scene 3 practice.
+
+describe("continue / back", () => {
+  it("walks steps, crosses scene boundaries, and finishes", () => {
+    let s = run(freshState(lesson), ...cont(3));
+    expect([s.scene, s.step]).toEqual([1, 0]);
+    s = run(s, { type: "back" });
+    expect([s.scene, s.step]).toEqual([0, 2]);
+    s = run(freshState(lesson), ...cont(3 + 4 + 5));
+    expect([s.scene, s.step]).toEqual([3, 0]);
+    s = run(s, ...cont(1));
+    expect(s.finished).toBe(true);
+    expect(run(s, ...cont(1))).toBe(s); // no-op once finished
+    s = run(s, { type: "back" });
+    expect([s.finished, s.scene, s.step]).toEqual([false, 3, 0]);
+  });
+
+  it("back at the very start stays put", () => {
+    const s = run(freshState(lesson), { type: "back" });
+    expect([s.scene, s.step]).toEqual([0, 0]);
+  });
+
+  it("tracks visited scenes", () => {
+    const s = run(freshState(lesson), { type: "goToScene", index: 2 });
+    expect(s.visited).toEqual([0, 2]);
+  });
+});
+
+describe("graph values", () => {
+  it("follow the narration's steps unless the student moved the slider", () => {
+    let s = run(freshState(lesson), { type: "goToScene", index: 2 });
+    expect(graphValue(lesson, s)).toBe(1);
+    s = run(s, ...cont(1));
+    expect(graphValue(lesson, s)).toBe(3);
+    // Leaving and returning without touching the slider: the step's value, matching the narration.
+    s = run(s, { type: "goToScene", index: 3 }, { type: "goToScene", index: 2 });
+    expect(graphValue(lesson, s)).toBe(1);
+    // The student's own value survives leaving and returning...
+    s = run(s, { type: "setGraph", sceneId: "explore", value: -2.5 });
+    s = run(s, { type: "goToScene", index: 3 }, { type: "goToScene", index: 2 });
+    expect(graphValue(lesson, s)).toBe(-2.5);
+    // ...until the step changes, which hands the graph back to the narration.
+    s = run(s, ...cont(1));
+    expect(graphValue(lesson, s)).toBe(3);
+    expect(s.graph.explore).toBeUndefined();
+  });
+});
+
+describe("auto-play", () => {
+  it("stops on arriving at the graph's last step and at practice", () => {
+    expect(isStopPoint(lesson, { scene: 2, step: 4 })).toBe(true);
+    expect(isStopPoint(lesson, { scene: 2, step: 3 })).toBe(false);
+    expect(isStopPoint(lesson, { scene: 3, step: 0 })).toBe(true);
+
+    let s = run(freshState(lesson), { type: "goToScene", index: 2 }, { type: "setAutoPlay", on: true });
+    s = run(s, ...cont(3, true));
+    expect([s.step, s.autoPlay]).toEqual([3, true]);
+    s = run(s, ...cont(1, true));
+    expect([s.step, s.autoPlay]).toEqual([4, false]);
+
+    // Starting at a stop point is allowed; it stops again on reaching practice.
+    s = run(s, { type: "setAutoPlay", on: true }, ...cont(1, true));
+    expect([s.scene, s.autoPlay]).toEqual([3, false]);
+  });
+
+  it("turns off when the student acts", () => {
+    const on = run(freshState(lesson), { type: "setAutoPlay", on: true });
+    expect(run(on, { type: "back" }).autoPlay).toBe(false);
+    expect(run(on, { type: "goToStep", index: 1 }).autoPlay).toBe(false);
+    expect(run(on, { type: "goToScene", index: 1 }).autoPlay).toBe(false);
+    expect(run(on, { type: "setGraph", sceneId: "explore", value: 2 }).autoPlay).toBe(false);
+    expect(run(on, { type: "setPractice", sceneId: "check", state: { selected: 1, checked: false } }).autoPlay).toBe(false);
+    expect(run(on, ...cont(1)).autoPlay).toBe(true); // a manual Continue keeps it running
+  });
+});
+
+describe("practice", () => {
+  it("can be skipped and reports it", () => {
+    let s = run(freshState(lesson), { type: "goToScene", index: 3 }, ...cont(1));
+    expect(s.finished).toBe(true);
+    expect(skippedPractice(lesson, s)).toEqual([3]);
+    s = run(s, { type: "setPractice", sceneId: "check", state: { selected: 0, checked: true } });
+    expect(skippedPractice(lesson, s)).toEqual([]);
+  });
+});
+
+describe("persistence", () => {
+  it("round-trips position, graph value, and answers (but not auto-play)", () => {
+    const s = run(
+      freshState(lesson),
+      { type: "goToScene", index: 2 },
+      ...cont(2),
+      { type: "setGraph", sceneId: "explore", value: -1.5 },
+      { type: "setPractice", sceneId: "check", state: { selected: 2, checked: true } },
+      { type: "setAutoPlay", on: true },
+    );
+    const back = restore(lesson, serialize(lesson, s))!;
+    expect(back).toMatchObject({ scene: 2, step: 2, autoPlay: false, practice: { check: { selected: 2, checked: true } } });
+    expect(graphValue(lesson, back)).toBe(-1.5);
+  });
+
+  it("discards saved state that no longer matches the lesson or is malformed", () => {
+    const saved = JSON.parse(serialize(lesson, freshState(lesson)));
+    expect(restore(lesson, JSON.stringify({ ...saved, sceneIds: ["other"] }))).toBeNull();
+    expect(restore(lesson, "not json")).toBeNull();
+    expect(restore(lesson, null)).toBeNull();
+    const clamped = restore(
+      lesson,
+      JSON.stringify({ ...saved, scene: 99, step: -4, graph: { explore: 50 }, practice: { check: { selected: 9, checked: true } } }),
+    )!;
+    expect([clamped.scene, clamped.step]).toEqual([3, 0]);
+    expect(clamped.graph.explore).toBe(3);
+    expect(clamped.practice.check).toEqual({ selected: null, checked: false });
+  });
+
+  it("an explicit URL position wins over saved state", () => {
+    const saved = serialize(lesson, run(freshState(lesson), ...cont(5)));
+    expect(initialState(lesson, saved, { scene: 2, step: 1 })).toMatchObject({ scene: 2, step: 1 });
+    expect(initialState(lesson, saved)).toMatchObject({ scene: 1, step: 2 });
+  });
+});

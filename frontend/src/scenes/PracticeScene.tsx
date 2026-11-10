@@ -1,9 +1,15 @@
-import { useState } from "react";
 import type { PracticeScene as Scene } from "../lesson/types";
+import type { PracticeState } from "../player/flow";
 
-export function PracticeScene({ scene }: { scene: Scene }) {
-  const [selected, setSelected] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
+interface Props {
+  scene: Scene;
+  /** The student's answer, owned by the lesson flow so it survives leaving the scene. */
+  state: PracticeState;
+  onChange: (state: PracticeState) => void;
+}
+
+export function PracticeScene({ scene, state, onChange }: Props) {
+  const { selected, checked } = state;
   const correct = checked && selected === scene.correctIndex;
 
   return (
@@ -11,7 +17,7 @@ export function PracticeScene({ scene }: { scene: Scene }) {
       className="practice"
       onSubmit={(e) => {
         e.preventDefault();
-        if (selected !== null) setChecked(true);
+        if (selected !== null) onChange({ selected, checked: true });
       }}
     >
       <fieldset>
@@ -23,16 +29,13 @@ export function PracticeScene({ scene }: { scene: Scene }) {
               name={`practice-${scene.id}`}
               value={i}
               checked={selected === i}
-              onChange={() => {
-                setSelected(i);
-                setChecked(false);
-              }}
+              onChange={() => onChange({ selected: i, checked: false })}
             />
             <span>{choice.text}</span>
           </label>
         ))}
       </fieldset>
-      <button type="submit" className="primary" disabled={selected === null}>
+      <button type="submit" className="secondary" disabled={selected === null}>
         Check answer
       </button>
       <div role="status" aria-live="polite" className="feedback-region">

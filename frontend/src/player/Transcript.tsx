@@ -6,25 +6,37 @@ interface Props {
   onSelect: (i: number) => void;
 }
 
+/**
+ * Collapsed transcript of the current scene. Only steps already reached are
+ * listed (each jumps back to that step), so it never gets ahead of the stage.
+ */
 export function Transcript({ steps, current, onSelect }: Props) {
+  const ahead = steps.length - 1 - current;
   return (
-    <section className="panel" aria-labelledby="transcript-heading">
-      <h2 id="transcript-heading">Transcript</h2>
-      <ol className="transcript">
-        {steps.map((step, i) => (
+    <details className="transcript">
+      <summary>
+        Transcript · {steps.length} {steps.length === 1 ? "step" : "steps"}
+      </summary>
+      <ol>
+        {steps.slice(0, current + 1).map((step, i) => (
           <li key={i}>
             <button
               type="button"
-              className={i === current ? "line current" : i < current ? "line past" : "line"}
+              className={i === current ? "line current" : "line"}
               aria-current={i === current ? "step" : undefined}
               onClick={() => onSelect(i)}
             >
-              <span className="visually-hidden">Step {i + 1}: </span>
+              <span className="line-num">Step {i + 1}</span>
               {step.narration}
             </button>
           </li>
         ))}
       </ol>
-    </section>
+      {ahead > 0 && (
+        <p className="muted transcript-ahead">
+          {ahead} more {ahead === 1 ? "step" : "steps"} ahead
+        </p>
+      )}
+    </details>
   );
 }

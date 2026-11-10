@@ -10,9 +10,10 @@ const TWEEN_MS = 450;
 
 interface Props {
   scene: Scene;
-  stepIndex: number;
-  /** Called when the learner touches the slider, so playback can pause. */
-  onInteract: () => void;
+  /** Current parameter value, owned by the lesson flow (steps set it; so does the slider). */
+  value: number;
+  /** Called with the new value when the learner moves the slider. */
+  onChange: (value: number) => void;
 }
 
 function prefersReducedMotion() {
@@ -28,11 +29,14 @@ export function describe(a: number, ref: number | null | undefined): string {
   return `${dir}, ${width} the reference curve.`;
 }
 
-export function GraphScene({ scene, stepIndex, onInteract }: Props) {
+export function GraphScene({ scene, value: target, onChange }: Props) {
   const { parameter: p, xRange, yRange, referenceValue } = scene;
-  const [value, setValue] = useState(p.initial);
+  // `value` is what's drawn; it eases toward `target` when a step changes it,
+  // and jumps straight there when the learner drags the slider.
+  const [value, setValue] = useState(target);
   const valueRef = useRef(value);
   valueRef.current = value;
+  const fromSlider = useRef(false);
   const frame = useRef<number | null>(null);
   const clipId = `clip-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
@@ -41,12 +45,11 @@ export function GraphScene({ scene, stepIndex, onInteract }: Props) {
     frame.current = null;
   };
 
-  // Each timed step sets the parameter; tween to it unless motion is reduced.
-  const target = scene.steps[stepIndex]!.value;
   useEffect(() => {
     const from = valueRef.current;
     if (from === target) return;
-    if (prefersReducedMotion() || typeof requestAnimationFrame !== "function") {
+    if (fromSlider.current || prefersReducedMotion() || typeof requestAnimationFrame !== "function") {
+      fromSlider.current = false;
       setValue(target);
       return;
     }
@@ -159,8 +162,10 @@ export function GraphScene({ scene, stepIndex, onInteract }: Props) {
               aria-valuetext={`${p.name} = ${formatNumber(shown)}`}
               onChange={(e) => {
                 cancelTween();
-                onInteract();
-                setValue(snap(Number(e.target.value), p.step));
+                const next = snap(Number(e.target.value), p.step);
+                fromSlider.current = true;
+                setValue(next);
+                onChange(next);
               }}
             />
             <span className="muted" aria-hidden="true">{p.max}</span>
