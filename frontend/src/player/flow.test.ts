@@ -16,16 +16,39 @@ import {
 const lesson = sample as unknown as Lesson;
 const reduce = makeReducer(lesson);
 const run = (state: FlowState, ...actions: FlowAction[]) => actions.reduce(reduce, state);
+/** Past the departure board, at scene 1, step 1. */
+const started = () => run(freshState(lesson), { type: "continue" });
 const cont = (n: number, auto = false): FlowAction[] => Array.from({ length: n }, () => ({ type: "continue", auto }));
 // Sample lesson: scenes 0..3 with 3, 4, 5, 1 steps; scene 2 is the graph, scene 3 practice.
 
+describe("departure board", () => {
+  it("opens first visits, departs on Continue, and is where Back past the first step leads", () => {
+    const fresh = freshState(lesson);
+    expect(fresh).toMatchObject({ intro: true, scene: 0, step: 0 });
+    const s = run(fresh, { type: "continue" });
+    expect(s).toMatchObject({ intro: false, scene: 0, step: 0 });
+    expect(run(s, { type: "back" }).intro).toBe(true);
+    expect(run(fresh, { type: "goToScene", index: 2 })).toMatchObject({ intro: false, scene: 2 });
+  });
+
+  it("is remembered for resume and skipped by a URL position", () => {
+    expect(restore(lesson, serialize(lesson, freshState(lesson)))!.intro).toBe(true);
+    expect(restore(lesson, serialize(lesson, started()))!.intro).toBe(false);
+    expect(initialState(lesson, null, { scene: 1 }).intro).toBe(false);
+  });
+
+  it("goTo lands on an exact step", () => {
+    expect(run(started(), { type: "goTo", scene: 2, step: 4 })).toMatchObject({ scene: 2, step: 4, intro: false });
+  });
+});
+
 describe("continue / back", () => {
   it("walks steps, crosses scene boundaries, and finishes", () => {
-    let s = run(freshState(lesson), ...cont(3));
+    let s = run(started(), ...cont(3));
     expect([s.scene, s.step]).toEqual([1, 0]);
     s = run(s, { type: "back" });
     expect([s.scene, s.step]).toEqual([0, 2]);
-    s = run(freshState(lesson), ...cont(3 + 4 + 5));
+    s = run(started(), ...cont(3 + 4 + 5));
     expect([s.scene, s.step]).toEqual([3, 0]);
     s = run(s, ...cont(1));
     expect(s.finished).toBe(true);
@@ -34,20 +57,20 @@ describe("continue / back", () => {
     expect([s.finished, s.scene, s.step]).toEqual([false, 3, 0]);
   });
 
-  it("back at the very start stays put", () => {
-    const s = run(freshState(lesson), { type: "back" });
-    expect([s.scene, s.step]).toEqual([0, 0]);
+  it("back at the very start returns to the departure board", () => {
+    const s = run(started(), { type: "back" });
+    expect([s.scene, s.step, s.intro]).toEqual([0, 0, true]);
   });
 
   it("tracks visited scenes", () => {
-    const s = run(freshState(lesson), { type: "goToScene", index: 2 });
+    const s = run(started(), { type: "goToScene", index: 2 });
     expect(s.visited).toEqual([0, 2]);
   });
 });
 
 describe("graph values", () => {
   it("follow the narration's steps unless the student moved the slider", () => {
-    let s = run(freshState(lesson), { type: "goToScene", index: 2 });
+    let s = run(started(), { type: "goToScene", index: 2 });
     expect(graphValue(lesson, s)).toBe(1);
     s = run(s, ...cont(1));
     expect(graphValue(lesson, s)).toBe(3);
@@ -71,7 +94,7 @@ describe("auto-play", () => {
     expect(isStopPoint(lesson, { scene: 2, step: 3 })).toBe(false);
     expect(isStopPoint(lesson, { scene: 3, step: 0 })).toBe(true);
 
-    let s = run(freshState(lesson), { type: "goToScene", index: 2 }, { type: "setAutoPlay", on: true });
+    let s = run(started(), { type: "goToScene", index: 2 }, { type: "setAutoPlay", on: true });
     s = run(s, ...cont(3, true));
     expect([s.step, s.autoPlay]).toEqual([3, true]);
     s = run(s, ...cont(1, true));
@@ -83,7 +106,7 @@ describe("auto-play", () => {
   });
 
   it("turns off when the student acts", () => {
-    const on = run(freshState(lesson), { type: "setAutoPlay", on: true });
+    const on = run(started(), { type: "setAutoPlay", on: true });
     expect(run(on, { type: "back" }).autoPlay).toBe(false);
     expect(run(on, { type: "goToStep", index: 1 }).autoPlay).toBe(false);
     expect(run(on, { type: "goToScene", index: 1 }).autoPlay).toBe(false);
@@ -95,7 +118,7 @@ describe("auto-play", () => {
 
 describe("practice", () => {
   it("can be skipped and reports it", () => {
-    let s = run(freshState(lesson), { type: "goToScene", index: 3 }, ...cont(1));
+    let s = run(started(), { type: "goToScene", index: 3 }, ...cont(1));
     expect(s.finished).toBe(true);
     expect(skippedPractice(lesson, s)).toEqual([3]);
     s = run(s, { type: "setPractice", sceneId: "check", state: { selected: 0, checked: true } });
@@ -133,7 +156,7 @@ describe("persistence", () => {
   });
 
   it("an explicit URL position wins over saved state", () => {
-    const saved = serialize(lesson, run(freshState(lesson), ...cont(5)));
+    const saved = serialize(lesson, run(started(), ...cont(5)));
     expect(initialState(lesson, saved, { scene: 2, step: 1 })).toMatchObject({ scene: 2, step: 1 });
     expect(initialState(lesson, saved)).toMatchObject({ scene: 1, step: 2 });
   });

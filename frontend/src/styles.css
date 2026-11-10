@@ -128,6 +128,11 @@ button, input { font: inherit; color: inherit; }
   font: 700 0.8rem/1 "Barlow Condensed", sans-serif; transition: transform 0.2s ease-out;
 }
 .station.ahead .stop { background: var(--enamel); color: #c3c9de; border-color: #6b3d63; }
+.station.terminus .stop {                                                     /* end of the line: arrived */
+  width: 40px; height: 40px; margin-top: -5px;
+  border: 7px solid var(--line-scarlet); box-shadow: 0 0 0 4px var(--enamel);
+}
+.station.terminus .station-name { color: #fff; font-weight: 700; }
 .station.current .stop {
   width: 40px; height: 40px; margin-top: -5px;
   border: 7px solid var(--amber); box-shadow: 0 0 0 4px var(--enamel);
@@ -153,6 +158,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 24px 56px; }
 .plate, .panel { background: var(--plate); border: 1.5px solid var(--rule); border-radius: 4px; }
 .plate { padding: 28px; align-self: stretch; display: flex; flex-direction: column; }  /* one dominant field: never shorter than the panel */
 .plate > .stops { flex: 1; }
+.plate > .departure, .plate > .end-state { flex: 1; display: flex; flex-direction: column; }
 .panel { position: sticky; top: 20px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; }
 #scene-title { font: 700 2.1rem/1.05 "Barlow Condensed", sans-serif; letter-spacing: -0.005em; text-wrap: balance; }
 @media (max-width: 900px) {
@@ -326,11 +332,31 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
 .feedback.wrong { border-color: var(--amber-ink); }
 .feedback.wrong::before { background: var(--amber); box-shadow: 0 0 0 2px var(--amber-ink); }
 
-/* End of the line */
-.end-state h2 { font: 700 2.3rem/1.05 "Barlow Condensed", sans-serif; margin-bottom: 0.75rem; }
+/* Departure board and end of the line share the plate's lead + route vocabulary. */
+.departure .lead, .end-state .lead { margin: 0.75rem 0 1.5rem; max-width: 52ch; font-size: 1.2rem; color: var(--ink-2); text-wrap: pretty; }
+.departure .stops { flex: 1; }
+.stops li.upcoming { padding-bottom: 1.3rem; }
+.stop-title { font: 600 1.3rem/1.2 "Barlow Condensed", sans-serif; color: var(--ink); }
+.stop-meta { font-size: 0.95rem; color: var(--ink-2); }
+.how-it-works { font-size: 1.05rem; line-height: 1.55; color: var(--ink-2); }
+.how-it-works strong { color: var(--ink); font-weight: 600; }
+
+.end-state h2 { font: 700 2.3rem/1.05 "Barlow Condensed", sans-serif; }
 .end-state h2:focus { outline: none; }
-.end-state p { margin-bottom: 1rem; max-width: 60ch; font-size: 1.1rem; }
-.end-state .skipped { padding: 0.8rem 1rem; border: 1.5px solid var(--amber-ink); border-radius: 3px; }
+.outcome {
+  position: relative; margin: 0 0 0.75rem; padding: 0.8rem 1rem 0.8rem 2.5rem; max-width: 60ch;
+  border: 1.5px solid var(--rule); border-radius: 3px; line-height: 1.5;
+}
+.outcome::before { content: ""; position: absolute; left: 1rem; top: 1.2rem; width: 12px; height: 12px; border-radius: 50%; background: var(--ink-2); }
+.outcome.right { border-color: var(--green); }
+.outcome.right::before { background: var(--green); }
+.outcome.wrong, .outcome.skipped { border-color: var(--amber-ink); }
+.outcome.wrong::before, .outcome.skipped::before { background: var(--amber); box-shadow: 0 0 0 2px var(--amber-ink); }
+.recap { flex: 1; display: flex; flex-direction: column; margin-top: 1rem; }
+.recap h3 { margin: 0 0 0.75rem; font: 700 1.35rem/1.15 "Barlow Condensed", sans-serif; }
+.recap .stops { flex: 1; }
+.recap .explanation p { font-size: 1.1rem; color: var(--ink); }
+.end-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { animation: none; }

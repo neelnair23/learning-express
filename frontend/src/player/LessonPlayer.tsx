@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon, RestartIcon } from "../components/icons";
 import type { Lesson } from "../lesson/types";
 import { SceneView } from "../scenes/SceneView";
+import { Departure } from "./Departure";
 import { EndState } from "./EndState";
-import { graphValue, isLastStep, skippedPractice, type Position } from "./flow";
+import { graphValue, isLastStep, type Position } from "./flow";
 import { SceneStepper } from "./SceneStepper";
 import { SourcePanel } from "./SourcePanel";
 import { Transcript } from "./Transcript";
@@ -19,34 +20,41 @@ interface Props {
 
 export function LessonPlayer({ lesson, urlPosition }: Props) {
   const { state, scene, dispatch } = useLessonFlow(lesson, urlPosition);
-  const { finished, autoPlay } = state;
+  const { finished, autoPlay, intro } = state;
   const sceneCount = lesson.scenes.length;
   const stepCount = scene.steps.length;
-  const atStart = state.scene === 0 && state.step === 0 && !finished;
+  const atStart = intro;
 
   const backRef = useRef<HTMLButtonElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
 
-  // Never leave keyboard focus on a button that just became disabled.
+  // Arriving back at the departure board removes Back; keep focus on the way forward.
+  const wasIntro = useRef(intro);
   useEffect(() => {
-    if (atStart && document.activeElement === backRef.current) continueRef.current?.focus();
-  }, [atStart]);
+    if (intro && !wasIntro.current) continueRef.current?.focus();
+    wasIntro.current = intro;
+  }, [intro]);
 
   // Announce each newly revealed step (and the scene, when crossing into one).
   const [announcement, setAnnouncement] = useState("");
-  const prev = useRef({ scene: state.scene, step: state.step, finished });
+  const prev = useRef({ scene: state.scene, step: state.step, finished, intro });
   useEffect(() => {
     const p = prev.current;
-    prev.current = { scene: state.scene, step: state.step, finished };
-    if (p.scene === state.scene && p.step === state.step && p.finished === finished) return;
+    prev.current = { scene: state.scene, step: state.step, finished, intro };
+    if (p.scene === state.scene && p.step === state.step && p.finished === finished && p.intro === intro) return;
     if (finished) {
       setAnnouncement("Lesson complete.");
       return;
     }
+    if (intro) {
+      setAnnouncement(`Before you start: ${lesson.concept}.`);
+      return;
+    }
     const s = lesson.scenes[state.scene]!;
-    const prefix = p.scene !== state.scene || p.finished ? `Scene ${state.scene + 1} of ${sceneCount}: ${s.title}. ` : "";
+    const prefix =
+      p.scene !== state.scene || p.finished || p.intro ? `Scene ${state.scene + 1} of ${sceneCount}: ${s.title}. ` : "";
     setAnnouncement(`${prefix}Step ${state.step + 1} of ${s.steps.length}: ${s.steps[state.step]!.narration}`);
-  }, [lesson, state.scene, state.step, finished, sceneCount]);
+  }, [lesson, state.scene, state.step, finished, intro, sceneCount]);
 
   // Keyboard: ←/→ move by step, Space toggles auto-play. Ignored while a form
   // control has focus so they never fight sliders or radio groups.
@@ -70,10 +78,11 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [dispatch]);
 
-  const sources = finished
+  const sources = finished || intro
     ? lesson.sources
     : lesson.sources.filter((s) => scene.sourceRefs.includes(s.id));
   const narration = scene.steps[state.step]!.narration;
+  const continueLabel = intro ? "Start the lesson" : isLastStep(lesson, state) ? "Finish" : "Continue";
 
   return (
     <div className="player">
@@ -94,6 +103,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
         <SceneStepper
           scenes={lesson.scenes}
           current={state.scene}
+          intro={intro}
           finished={finished}
           visited={state.visited}
           onSelect={(index) => dispatch({ type: "goToScene", index })}
@@ -106,9 +116,12 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
             {finished ? (
               <EndState
                 lesson={lesson}
-                skipped={skippedPractice(lesson, state)}
+                practice={state.practice}
                 onGoToScene={(index) => dispatch({ type: "goToScene", index })}
+                onGoTo={(scene, step) => dispatch({ type: "goTo", scene, step })}
               />
+            ) : intro ? (
+              <Departure lesson={lesson} />
             ) : (
               <SceneView
                 key={scene.id}
@@ -123,7 +136,13 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
           </div>
 
           <div className="panel">
-            {!finished && (
+            {intro && (
+              <p className="how-it-works">
+                <strong>Continue</strong> moves one step at a time, and <strong>Back</strong> retraces it.{" "}
+                <strong>Auto-play</strong> rides the line for you and stops when it's your turn.
+              </p>
+            )}
+            {!finished && !intro && (
               <>
                 <h2 id="scene-title">{scene.title}</h2>
                 {/* On explanation scenes the stage text is the content; a caption would repeat it. */}
@@ -135,6 +154,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
             <div className="controls" role="group" aria-label="Lesson controls">
               {/* Shortcuts live on the controls they trigger: a tooltip for pointer users,
                   aria-keyshortcuts for screen readers. */}
+              {!intro && (
               <button
                 ref={backRef}
                 type="button"
@@ -147,16 +167,17 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                 <ChevronLeft />
                 Back
               </button>
+              )}
               {!finished && (
                 <button
                   ref={continueRef}
                   type="button"
                   className="primary"
                   onClick={() => dispatch({ type: "continue" })}
-                  title={`${isLastStep(lesson, state) ? "Finish" : "Continue"} (→)`}
+                  title={`${continueLabel} (→)`}
                   aria-keyshortcuts="ArrowRight"
                 >
-                  {isLastStep(lesson, state) ? "Finish" : "Continue"}
+                  {continueLabel}
                   <ChevronRight />
                 </button>
               )}
@@ -175,7 +196,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
               )}
             </div>
 
-            {!finished && (
+            {!finished && !intro && (
               <Transcript
                 key={scene.id}
                 steps={scene.steps}
@@ -184,7 +205,10 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
               />
             )}
 
-            <SourcePanel sources={sources} heading={finished ? "Everything from your notes" : "From your notes"} />
+            <SourcePanel
+              sources={sources}
+              heading={intro ? "Built from your notes" : finished ? "Everything from your notes" : "From your notes"}
+            />
           </div>
         </section>
 

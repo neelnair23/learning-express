@@ -47,10 +47,10 @@ export function useLessonFlow(lesson: Lesson, urlPosition?: Partial<Position>) {
     if (!state.autoPlay || state.finished) return;
     const timer = window.setTimeout(
       () => dispatch({ type: "continue", auto: true }),
-      scene.steps[state.step]!.durationMs,
+      state.intro ? 1500 : scene.steps[state.step]!.durationMs,
     );
     return () => window.clearTimeout(timer);
-  }, [state.autoPlay, state.finished, state.scene, state.step, scene]);
+  }, [state.autoPlay, state.finished, state.intro, state.scene, state.step, scene]);
 
   // serialize() leaves auto-play out: a resumed lesson never starts playing on its own.
   const snapshot = serialize(lesson, state);

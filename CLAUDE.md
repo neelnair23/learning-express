@@ -34,6 +34,15 @@ Lesson model: `Lesson → scenes[] → steps[]`. Every scene has `steps`, each
 with `narration` and `durationMs`. Each scene lists `sourceRefs` that point into
 `lesson.sources`.
 
+A first visit opens on a **departure board** (`Departure.tsx`). It shows the
+lesson's `concept`, the route of scenes with their step counts, the notes the
+lesson is built from, and "Start the lesson". Returning students (saved state)
+and URL positions skip it, and Back past the first step returns to it. The **end
+of the line** (`EndState.tsx`) reports each practice result (correct, not yet,
+or skipped), recaps the explanation paragraphs under "What you learned", and
+offers "Experiment on the graph" and "Review from the start". All of its content
+is derived from lesson data, so nothing is invented.
+
 Lesson flow (student-paced): **Continue** is the primary control. It moves to
 the next step, carries on into the next scene, and reads **Finish** on the last
 step. Back mirrors it, and ←/→ do the same. Auto-play is an optional toggle that

@@ -12,6 +12,8 @@ export interface PracticeState {
 export interface FlowState {
   scene: number;
   step: number;
+  /** The departure board shown before the first scene (first visits only). */
+  intro: boolean;
   finished: boolean;
   autoPlay: boolean;
   visited: number[];
@@ -31,6 +33,7 @@ export type FlowAction =
   | { type: "back" }
   | { type: "goToScene"; index: number }
   | { type: "goToStep"; index: number }
+  | { type: "goTo"; scene: number; step: number }
   | { type: "setAutoPlay"; on: boolean }
   | { type: "toggleAutoPlay" }
   | { type: "setGraph"; sceneId: string; value: number }
@@ -72,20 +75,21 @@ function moveTo(lesson: Lesson, state: FlowState, scene: number, step: number): 
     delete graph[s.id];
   }
   const visited = state.visited.includes(scene) ? state.visited : [...state.visited, scene].sort((a, b) => a - b);
-  return { ...state, scene, step, finished: false, graph, visited };
+  return { ...state, scene, step, intro: false, finished: false, graph, visited };
 }
 
 export function freshState(lesson: Lesson): FlowState {
   const base: FlowState = {
     scene: 0,
     step: 0,
+    intro: true,
     finished: false,
     autoPlay: false,
     visited: [],
     graph: {},
     practice: {},
   };
-  return moveTo(lesson, { ...base, scene: -1 }, 0, 0);
+  return { ...moveTo(lesson, { ...base, scene: -1 }, 0, 0), intro: true };
 }
 
 export function makeReducer(lesson: Lesson) {
@@ -93,6 +97,7 @@ export function makeReducer(lesson: Lesson) {
     switch (action.type) {
       case "continue": {
         if (state.finished) return state;
+        if (state.intro) return { ...state, intro: false }; // depart: the first stop is already scene 1, step 1
         const steps = lesson.scenes[state.scene]!.steps.length;
         if (state.step < steps - 1 || state.scene < lesson.scenes.length - 1) {
           const next: Position =
@@ -104,13 +109,14 @@ export function makeReducer(lesson: Lesson) {
         return { ...state, finished: true, autoPlay: false };
       }
       case "back": {
+        if (state.intro) return { ...state, autoPlay: false };
         if (state.finished) return { ...state, finished: false, autoPlay: false };
         if (state.step > 0) return { ...moveTo(lesson, state, state.scene, state.step - 1), autoPlay: false };
         if (state.scene > 0) {
           const prev = state.scene - 1;
           return { ...moveTo(lesson, state, prev, lesson.scenes[prev]!.steps.length - 1), autoPlay: false };
         }
-        return { ...state, autoPlay: false };
+        return { ...state, intro: true, autoPlay: false }; // back past the first step: the departure board
       }
       case "goToScene": {
         if (action.index < 0 || action.index >= lesson.scenes.length) return state;
@@ -119,6 +125,11 @@ export function makeReducer(lesson: Lesson) {
       case "goToStep": {
         const steps = lesson.scenes[state.scene]!.steps.length;
         return { ...moveTo(lesson, state, state.scene, clamp(action.index, 0, steps - 1)), autoPlay: false };
+      }
+      case "goTo": {
+        const scene = clamp(action.scene, 0, lesson.scenes.length - 1);
+        const step = clamp(action.step, 0, lesson.scenes[scene]!.steps.length - 1);
+        return { ...moveTo(lesson, state, scene, step), autoPlay: false };
       }
       case "setAutoPlay":
         return state.finished ? state : { ...state, autoPlay: action.on };
@@ -144,6 +155,7 @@ interface Saved {
   sceneIds: string[];
   scene: number;
   step: number;
+  intro?: boolean;
   finished: boolean;
   visited: number[];
   graph: Record<string, number>;
@@ -156,6 +168,7 @@ export function serialize(lesson: Lesson, state: FlowState): string {
     sceneIds: lesson.scenes.map((s) => s.id),
     scene: state.scene,
     step: state.step,
+    intro: state.intro,
     finished: state.finished,
     visited: state.visited,
     graph: state.graph,
@@ -210,6 +223,7 @@ export function restore(lesson: Lesson, raw: string | null): FlowState | null {
   return {
     scene,
     step,
+    intro: saved.intro === true,
     finished: saved.finished === true,
     autoPlay: false,
     visited: visited.includes(scene) ? visited : [...visited, scene].sort((a, b) => a - b),

@@ -16,12 +16,18 @@ const backBtn = () => screen.getByRole("button", { name: "Back" });
 const autoPlay = () => screen.getByRole("button", { name: "Auto-play" });
 const scene = (n: number) => screen.getByRole("button", { name: new RegExp(`^Scene ${n}:`) });
 const heading = (name: string) => screen.getByRole("heading", { level: 2, name });
+const startBtn = () => screen.getByRole("button", { name: "Start the lesson" });
+/** First visits open on the departure board; start the lesson from it. */
+async function renderStarted(user: ReturnType<typeof userEvent.setup>) {
+  const view = render(<LessonPlayer lesson={lesson} />);
+  await user.click(startBtn());
+  return view;
+}
 
 describe("LessonPlayer flow", () => {
   it("Continue and Back move by step and cross scene boundaries", async () => {
     const user = userEvent.setup();
-    render(<LessonPlayer lesson={lesson} />);
-    expect(backBtn()).toBeDisabled();
+    await renderStarted(user);
     expect(progress()).toBe("1 · Step 1 of 3");
 
     await user.click(continueBtn());
@@ -37,7 +43,7 @@ describe("LessonPlayer flow", () => {
   });
 
   it("controls advertise their shortcuts", () => {
-    render(<LessonPlayer lesson={lesson} />);
+    render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 0, step: 1 }} />);
     expect(continueBtn()).toHaveAttribute("aria-keyshortcuts", "ArrowRight");
     expect(backBtn()).toHaveAttribute("aria-keyshortcuts", "ArrowLeft");
     expect(autoPlay()).toHaveAttribute("aria-keyshortcuts", "Space");
@@ -50,19 +56,22 @@ describe("LessonPlayer flow", () => {
     expect(within(legend).getByText("(same as reference)")).toBeInTheDocument();
   });
 
-  it("arrow keys step through the lesson; focus never strands on a disabled Back", async () => {
+  it("arrow keys step through the lesson; Back past the first step returns to the departure board", async () => {
     const user = userEvent.setup();
     render(<LessonPlayer lesson={lesson} />);
+    await user.keyboard("{ArrowRight}"); // depart
     await user.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}");
     expect(progress()).toBe("2 · Step 1 of 4");
     await user.keyboard("{ArrowLeft}");
     expect(progress()).toBe("1 · Step 3 of 3");
 
     await user.click(backBtn());
-    backBtn().focus();
     await user.click(backBtn());
-    expect(backBtn()).toBeDisabled();
-    expect(continueBtn()).toHaveFocus();
+    await user.click(backBtn());
+    // Back is removed on the departure board; focus moves to the way forward.
+    expect(heading(lesson.concept)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
+    expect(startBtn()).toHaveFocus();
   });
 
   it("the stepper jumps to a scene and marks visited ones", async () => {
@@ -85,7 +94,7 @@ describe("LessonPlayer flow", () => {
 
   it("the transcript lists only reached steps and jumps back to them", async () => {
     const user = userEvent.setup();
-    render(<LessonPlayer lesson={lesson} />);
+    await renderStarted(user);
     expect(screen.getByText("Transcript · 3 steps")).toBeInTheDocument();
     const transcript = document.querySelector("details.transcript") as HTMLElement;
     expect(within(transcript).getAllByRole("button")).toHaveLength(1);
@@ -99,8 +108,9 @@ describe("LessonPlayer flow", () => {
 
   it("announces each revealed step, with the scene when crossing into one", async () => {
     const user = userEvent.setup();
-    render(<LessonPlayer lesson={lesson} />);
+    await renderStarted(user);
     const live = document.querySelector(".visually-hidden[aria-live]")!;
+    expect(live).toHaveTextContent(/^Scene 1 of 4: One number, two jobs\. Step 1 of 3:/);
     await user.click(continueBtn());
     expect(live).toHaveTextContent(/^Step 2 of 3: The sign of a decides the direction/);
     await user.click(continueBtn());
@@ -194,7 +204,66 @@ describe("graph and practice state", () => {
   });
 });
 
+describe("departure board", () => {
+  it("opens first visits on the concept, the route and the notes it is built from", async () => {
+    const user = userEvent.setup();
+    render(<LessonPlayer lesson={lesson} />);
+    expect(heading(lesson.concept)).toBeInTheDocument();
+    expect(screen.getByText(/4 stations, built from 3 excerpts of your notes across 2 documents/)).toBeInTheDocument();
+    const route = screen.getByRole("list", { name: "Your route" });
+    expect(within(route).getByText("Hands-on graph · 5 steps")).toBeInTheDocument();
+    expect(within(route).getByText("Practice question")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Built from your notes" })).toBeInTheDocument();
+    expect(document.querySelector('.station[aria-current="step"]')).toBeNull();
+
+    await user.click(startBtn());
+    expect(heading("One number, two jobs")).toBeInTheDocument();
+    expect(progress()).toBe("1 · Step 1 of 3");
+  });
+
+  it("is skipped when a link names a position", () => {
+    render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 1 }} />);
+    expect(heading("Why it works: plug in a point")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start the lesson" })).toBeNull();
+  });
+
+  it("stations still jump straight to a scene", async () => {
+    const user = userEvent.setup();
+    render(<LessonPlayer lesson={lesson} />);
+    await user.click(scene(4));
+    expect(heading("Check your understanding")).toBeInTheDocument();
+  });
+});
+
 describe("finishing, resume, restart", () => {
+  it("the end of the line recaps the lesson, reports the practice result, and offers next steps", async () => {
+    const user = userEvent.setup();
+    render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
+    await user.click(screen.getByLabelText("Narrower and opens downward"));
+    await user.click(screen.getByRole("button", { name: "Check answer" }));
+    await user.click(screen.getByRole("button", { name: "Finish" }));
+
+    expect(screen.getByText(/You answered “Check your understanding” correctly/)).toBeInTheDocument();
+    const recap = screen.getByRole("region", { name: "What you learned" });
+    expect(within(recap).getByText("size of a").tagName).toBe("MARK");
+    expect(document.querySelector(".station.terminus")).not.toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Experiment on the graph" }));
+    expect(heading("See it: drag a")).toBeInTheDocument();
+    expect(progress()).toBe("3 · Step 5 of 5");
+  });
+
+  it("a wrong last answer is reported with a way back", async () => {
+    const user = userEvent.setup();
+    render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
+    await user.click(screen.getByLabelText("Wider and opens upward"));
+    await user.click(screen.getByRole("button", { name: "Check answer" }));
+    await user.click(screen.getByRole("button", { name: "Finish" }));
+    expect(screen.getByText(/wasn't right yet/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Try it again" }));
+    expect(heading("Check your understanding")).toBeInTheDocument();
+  });
+
   it("practice can be skipped; Finish reaches an end state that says so", async () => {
     const user = userEvent.setup();
     render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
@@ -211,17 +280,18 @@ describe("finishing, resume, restart", () => {
 
   it("resumes position and answers after a reload, and Restart clears them", async () => {
     const user = userEvent.setup();
-    const first = render(<LessonPlayer lesson={lesson} />);
+    const first = await renderStarted(user);
     await user.click(continueBtn());
     await user.click(continueBtn());
     expect(window.location.search).toBe("?scene=1&step=3");
     first.unmount();
 
+    // A returning student resumes in place, without the departure board.
     render(<LessonPlayer lesson={lesson} />);
     expect(progress()).toBe("1 · Step 3 of 3");
 
     await user.click(screen.getByRole("button", { name: "Restart lesson" }));
-    expect(progress()).toBe("1 · Step 1 of 3");
+    expect(startBtn()).toBeInTheDocument();
     expect(window.location.search).toBe("?scene=1&step=1");
   });
 });

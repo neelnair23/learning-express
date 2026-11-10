@@ -4,6 +4,8 @@ import type { Scene } from "../lesson/types";
 interface Props {
   scenes: Scene[];
   current: number;
+  /** On the departure board: nothing travelled yet, no current station. */
+  intro?: boolean;
   finished: boolean;
   visited: number[];
   onSelect: (index: number) => void;
@@ -16,12 +18,12 @@ interface Props {
  * screens keep only the current one so the route never shrinks to a
  * miniature.
  */
-export function SceneStepper({ scenes, current, finished, visited, onSelect }: Props) {
+export function SceneStepper({ scenes, current, intro = false, finished, visited, onSelect }: Props) {
   const n = scenes.length;
-  const reached = finished ? n - 1 : current;
+  const reached = finished ? n - 1 : intro ? -1 : current;
   const style = {
     "--n": n,
-    "--travelled": n > 1 ? reached / (n - 1) : 1,
+    "--travelled": reached < 0 ? 0 : n > 1 ? reached / (n - 1) : 1,
   } as CSSProperties;
 
   return (
@@ -30,14 +32,14 @@ export function SceneStepper({ scenes, current, finished, visited, onSelect }: P
         {scenes.map((s, i) => {
           // Stops follow position, like the line: behind you, here, or ahead.
           // Visit history only feeds the accessible name.
-          const isCurrent = i === current && !finished;
+          const isCurrent = i === current && !finished && !intro;
           const wasVisited = visited.includes(i);
           const state = isCurrent ? "current" : i <= reached ? "passed" : "ahead";
           return (
             <li key={s.id}>
               <button
                 type="button"
-                className={`station ${state}`}
+                className={`station ${state}${finished && i === n - 1 ? " terminus" : ""}`}
                 aria-current={isCurrent ? "step" : undefined}
                 title={s.title}
                 onClick={() => onSelect(i)}
@@ -58,7 +60,7 @@ export function SceneStepper({ scenes, current, finished, visited, onSelect }: P
         })}
       </ol>
       <p className="route-now" aria-hidden="true">
-        {finished ? "Lesson complete" : scenes[current]!.title}
+        {finished ? "Lesson complete" : intro ? "Before you start" : scenes[current]!.title}
       </p>
     </nav>
   );
