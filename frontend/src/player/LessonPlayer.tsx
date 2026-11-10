@@ -77,25 +77,32 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
 
   return (
     <div className="player">
-      <header className="lesson-header">
-        <h1>{lesson.title}</h1>
-        <button type="button" className="link restart" onClick={() => dispatch({ type: "restart" })}>
-          <RestartIcon />
-          Restart lesson
-        </button>
+      <header className="masthead">
+        <div className="masthead-row">
+          <p className="wordmark">Visual Tutor</p>
+          <h1 className="lesson-title">
+            <span className="line-bullet" aria-hidden="true">
+              {lesson.subject.charAt(0)}
+            </span>
+            {lesson.title}
+          </h1>
+          <button type="button" className="link restart" onClick={() => dispatch({ type: "restart" })}>
+            <RestartIcon />
+            Restart lesson
+          </button>
+        </div>
+        <SceneStepper
+          scenes={lesson.scenes}
+          current={state.scene}
+          finished={finished}
+          visited={state.visited}
+          onSelect={(index) => dispatch({ type: "goToScene", index })}
+        />
       </header>
 
-      <div className="layout">
-        <main className="stage-column">
-          <SceneStepper
-            scenes={lesson.scenes}
-            current={state.scene}
-            finished={finished}
-            visited={state.visited}
-            onSelect={(index) => dispatch({ type: "goToScene", index })}
-          />
-
-          <section className="stage" aria-labelledby="scene-title">
+      <main>
+        <section className="stage" aria-labelledby="scene-title">
+          <div className="plate">
             {finished ? (
               <EndState
                 lesson={lesson}
@@ -103,53 +110,57 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                 onGoToScene={(index) => dispatch({ type: "goToScene", index })}
               />
             ) : (
+              <SceneView
+                key={scene.id}
+                scene={scene}
+                stepIndex={state.step}
+                graphValue={graphValue(lesson, state)}
+                onGraphChange={(value) => dispatch({ type: "setGraph", sceneId: scene.id, value })}
+                practice={state.practice[scene.id]}
+                onPracticeChange={(s) => dispatch({ type: "setPractice", sceneId: scene.id, state: s })}
+              />
+            )}
+          </div>
+
+          <div className="panel">
+            {!finished && (
               <>
                 <h2 id="scene-title">{scene.title}</h2>
-                <SceneView
-                  key={scene.id}
-                  scene={scene}
-                  stepIndex={state.step}
-                  graphValue={graphValue(lesson, state)}
-                  onGraphChange={(value) => dispatch({ type: "setGraph", sceneId: scene.id, value })}
-                  practice={state.practice[scene.id]}
-                  onPracticeChange={(s) => dispatch({ type: "setPractice", sceneId: scene.id, state: s })}
-                />
                 {/* On explanation scenes the stage text is the content; a caption would repeat it. */}
                 {scene.type !== "explanation" && <Caption key={`${state.scene}-${state.step}`} text={narration} />}
+                <StepTicks count={stepCount} current={state.step} />
               </>
             )}
-          </section>
 
-          <div className="controls" role="group" aria-label="Lesson controls">
-            {/* Shortcuts live on the controls they trigger: a tooltip for pointer users,
-                aria-keyshortcuts for screen readers. */}
-            <button
-              ref={backRef}
-              type="button"
-              className="secondary"
-              onClick={() => dispatch({ type: "back" })}
-              disabled={atStart}
-              title="Back (←)"
-              aria-keyshortcuts="ArrowLeft"
-            >
-              <ChevronLeft />
-              Back
-            </button>
-            {!finished && (
+            <div className="controls" role="group" aria-label="Lesson controls">
+              {/* Shortcuts live on the controls they trigger: a tooltip for pointer users,
+                  aria-keyshortcuts for screen readers. */}
               <button
-                ref={continueRef}
+                ref={backRef}
                 type="button"
-                className="primary"
-                onClick={() => dispatch({ type: "continue" })}
-                title={`${isLastStep(lesson, state) ? "Finish" : "Continue"} (→)`}
-                aria-keyshortcuts="ArrowRight"
+                className="secondary"
+                onClick={() => dispatch({ type: "back" })}
+                disabled={atStart}
+                title="Back (←)"
+                aria-keyshortcuts="ArrowLeft"
               >
-                {isLastStep(lesson, state) ? "Finish" : "Continue"}
-                <ChevronRight />
+                <ChevronLeft />
+                Back
               </button>
-            )}
-            {!finished && (
-              <>
+              {!finished && (
+                <button
+                  ref={continueRef}
+                  type="button"
+                  className="primary"
+                  onClick={() => dispatch({ type: "continue" })}
+                  title={`${isLastStep(lesson, state) ? "Finish" : "Continue"} (→)`}
+                  aria-keyshortcuts="ArrowRight"
+                >
+                  {isLastStep(lesson, state) ? "Finish" : "Continue"}
+                  <ChevronRight />
+                </button>
+              )}
+              {!finished && (
                 <button
                   type="button"
                   className="toggle"
@@ -159,41 +170,49 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                   aria-keyshortcuts="Space"
                 >
                   {autoPlay ? <PauseIcon /> : <PlayIcon />}
-                  Auto-play
+                  <span className="toggle-label">Auto-play</span>
                 </button>
-                <span className="progress">
-                  Step {state.step + 1} of {stepCount}
-                </span>
-              </>
+              )}
+            </div>
+
+            {!finished && (
+              <Transcript
+                key={scene.id}
+                steps={scene.steps}
+                current={state.step}
+                onSelect={(index) => dispatch({ type: "goToStep", index })}
+              />
             )}
+
+            <SourcePanel sources={sources} heading={finished ? "Everything from your notes" : "From your notes"} />
           </div>
+        </section>
 
-          {!finished && (
-            <Transcript
-              key={scene.id}
-              steps={scene.steps}
-              current={state.step}
-              onSelect={(index) => dispatch({ type: "goToStep", index })}
-            />
-          )}
-
-          <p className="visually-hidden" aria-live="polite">
-            {announcement}
-          </p>
-        </main>
-
-        <aside className="side-column">
-          <SourcePanel
-            sources={sources}
-            heading={finished ? "Sources used in this lesson" : "Sources for this scene"}
-          />
-        </aside>
-      </div>
+        <p className="visually-hidden" aria-live="polite">
+          {announcement}
+        </p>
+      </main>
     </div>
   );
 }
 
-/** The current step's narration under the stage; long narration starts clamped. */
+/** Where the student is inside the current station: one stop per step. */
+function StepTicks({ count, current }: { count: number; current: number }) {
+  return (
+    <div className="step-ticks">
+      <ol aria-hidden="true">
+        {Array.from({ length: count }, (_, i) => (
+          <li key={i} className={i < current ? "passed" : i === current ? "here" : undefined} />
+        ))}
+      </ol>
+      <span className="progress">
+        Step {current + 1} of {count}
+      </span>
+    </div>
+  );
+}
+
+/** The current step's narration; long narration starts clamped. */
 function Caption({ text }: { text: string }) {
   const long = text.length > LONG_CAPTION;
   const [open, setOpen] = useState(false);

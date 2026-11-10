@@ -73,6 +73,12 @@ Planned module boundaries (not built yet). Keep each one independent:
   for feedback, honour `prefers-reduced-motion`. Keyboard shortcuts must not
   fire while focus is in a form control.
 - Keep it small. Don't add a dependency when a few lines will do.
+- **Visual system: `DESIGN.md` is the authority** (world: "Midnight Line", the
+  lesson as a transit line). Tokens live on `:root` in `frontend/src/styles.css`.
+  Light and dark are both first-class and follow `prefers-color-scheme`. Fonts
+  are self-hosted via `@fontsource` (Barlow, Barlow Condensed); never load them
+  from a CDN. Product context for design work is in `PRODUCT.md`, and the
+  surface's direction contract is in `.impeccable/surfaces/frontend-src.md`.
 
 When changing the schema, update all of these together:
 `backend/app/lesson_schema.py`, `frontend/src/lesson/types.ts`, the sample

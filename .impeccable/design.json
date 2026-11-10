@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-10T04:48:18+00:00",
+  "title": "Design System: Visual Tutor",
+  "extensions": {
+    "colorMeta": {
+      "enamel": {
+        "role": "neutral",
+        "displayName": "Midnight Enamel",
+        "purpose": "Masthead band in both themes; light ink; dark ground; halo behind the current station.",
+        "tonalRamp": [
+          "#060a1b",
+          "#1c243c",
+          "#37405f",
+          "#546084",
+          "#7481a7",
+          "#96a4cc",
+          "#bbc8ed",
+          "#e2eeff"
+        ]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelain",
+        "purpose": "Light ground, masthead text, dark ink.",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423f",
+          "#61615e",
+          "#82827f",
+          "#a5a5a1",
+          "#c9c9c5",
+          "#efefeb"
+        ]
+      },
+      "scarlet": {
+        "role": "primary",
+        "displayName": "Signal Scarlet",
+        "purpose": "Fill of the one primary action (Continue / Finish); slider and radio accent.",
+        "tonalRamp": [
+          "#2b0000",
+          "#560000",
+          "#84000c",
+          "#b50f23",
+          "#e4373e",
+          "#ff6b68",
+          "#ff9c95",
+          "#ffcac2"
+        ]
+      },
+      "scarlet-hover": {
+        "role": "primary",
+        "displayName": "Signal Scarlet Deep",
+        "purpose": "Primary button hover.",
+        "tonalRamp": [
+          "#280000",
+          "#520001",
+          "#7f0614",
+          "#af242b",
+          "#dc4546",
+          "#fe736e",
+          "#ffa19a",
+          "#ffcec6"
+        ]
+      },
+      "line-scarlet": {
+        "role": "primary",
+        "displayName": "Line Scarlet",
+        "purpose": "The travelled line, passed ticks, line bullet, the student's curve, caret.",
+        "tonalRamp": [
+          "#2c0000",
+          "#580000",
+          "#880002",
+          "#ba0018",
+          "#eb2a34",
+          "#ff6561",
+          "#ff988f",
+          "#ffc8be"
+        ]
+      },
+      "line-scarlet-night": {
+        "role": "primary",
+        "displayName": "Line Scarlet (dark)",
+        "purpose": "Line Scarlet lifted for dark mode.",
+        "tonalRamp": [
+          "#2b0000",
+          "#570000",
+          "#860011",
+          "#b70027",
+          "#e73142",
+          "#ff686b",
+          "#ff9997",
+          "#ffc9c4"
+        ]
+      },
+      "line-cobalt": {
+        "role": "secondary",
+        "displayName": "Reference Cobalt",
+        "purpose": "Plate routes, reference curve, transcript and source rules, locator tags.",
+        "tonalRamp": [
+          "#010040",
+          "#000f72",
+          "#052ea7",
+          "#174de0",
+          "#2f70ff",
+          "#5a9aff",
+          "#88c4ff",
+          "#b8ecff"
+        ]
+      },
+      "line-cobalt-night": {
+        "role": "secondary",
+        "displayName": "Reference Cobalt (dark)",
+        "purpose": "Reference Cobalt lifted for dark mode.",
+        "tonalRamp": [
+          "#01042e",
+          "#0d1e58",
+          "#223b85",
+          "#395ab4",
+          "#557ce0",
+          "#7aa1ff",
+          "#a3c7ff",
+          "#ceeeff"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Interchange Amber",
+        "purpose": "Current stop ring, current tick, selection, highlight, 'not quite' dot.",
+        "tonalRamp": [
+          "#1b0400",
+          "#3d1c00",
+          "#623800",
+          "#8a5500",
+          "#b07600",
+          "#d19b00",
+          "#f1c257",
+          "#ffe995"
+        ]
+      },
+      "amber-ink": {
+        "role": "tertiary",
+        "displayName": "Amber Ink",
+        "purpose": "Amber that holds 3:1 on porcelain: 'not quite' borders (full amber in dark).",
+        "tonalRamp": [
+          "#170700",
+          "#372000",
+          "#593c00",
+          "#7e5a00",
+          "#a27b28",
+          "#c59f54",
+          "#e6c486",
+          "#ffebb6"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Correct Green",
+        "purpose": "Correct answers only, with words.",
+        "tonalRamp": [
+          "#001300",
+          "#003200",
+          "#00530f",
+          "#007727",
+          "#1a9c44",
+          "#57bf6d",
+          "#8be199",
+          "#bcffc6"
+        ]
+      },
+      "green-night": {
+        "role": "tertiary",
+        "displayName": "Correct Green (dark)",
+        "purpose": "Correct Green lifted for dark mode.",
+        "tonalRamp": [
+          "#001400",
+          "#003300",
+          "#005512",
+          "#007929",
+          "#009e46",
+          "#48c06f",
+          "#82e29b",
+          "#b6ffc7"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "purpose": "Page ground, light.",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423f",
+          "#61615e",
+          "#82827f",
+          "#a5a5a1",
+          "#c9c9c5",
+          "#efefeb"
+        ]
+      },
+      "ground-night": {
+        "role": "neutral",
+        "displayName": "Ground (dark)",
+        "purpose": "Page ground, dark: enamel.",
+        "tonalRamp": [
+          "#060a1b",
+          "#1c243c",
+          "#37405f",
+          "#546084",
+          "#7481a7",
+          "#96a4cc",
+          "#bbc8ed",
+          "#e2eeff"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate",
+        "purpose": "Plates and panel, light.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "plate-night": {
+        "role": "neutral",
+        "displayName": "Plate (dark)",
+        "purpose": "Plates and panel, dark.",
+        "tonalRamp": [
+          "#05091e",
+          "#1a2340",
+          "#344065",
+          "#505f8c",
+          "#7081b0",
+          "#92a4d5",
+          "#b8c8f4",
+          "#dfeeff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "purpose": "Primary text, light.",
+        "tonalRamp": [
+          "#060a1b",
+          "#1c243c",
+          "#37405f",
+          "#546084",
+          "#7481a7",
+          "#96a4cc",
+          "#bbc8ed",
+          "#e2eeff"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "purpose": "Primary text, dark.",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423f",
+          "#61615e",
+          "#82827f",
+          "#a5a5a1",
+          "#c9c9c5",
+          "#efefeb"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "purpose": "Secondary text and labels, enamel-tinted.",
+        "tonalRamp": [
+          "#070a18",
+          "#1f2437",
+          "#3a4158",
+          "#59607a",
+          "#79819c",
+          "#9ca4c0",
+          "#c0c8e4",
+          "#e6eeff"
+        ]
+      },
+      "ink-2-night": {
+        "role": "neutral",
+        "displayName": "Ink 2 (dark)",
+        "purpose": "Secondary text, dark.",
+        "tonalRamp": [
+          "#080a15",
+          "#212432",
+          "#3d4150",
+          "#5c6170",
+          "#7d8292",
+          "#9fa4b6",
+          "#c3c8db",
+          "#e9eeff"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "purpose": "1.5px outlines of plates, panels, choices, toggle.",
+        "tonalRamp": [
+          "#090b11",
+          "#23252c",
+          "#3f424a",
+          "#5e616a",
+          "#7f828b",
+          "#a2a5ae",
+          "#c6c9d3",
+          "#ebeef8"
+        ]
+      },
+      "rule-night": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "purpose": "Outlines, dark.",
+        "tonalRamp": [
+          "#050820",
+          "#1a2243",
+          "#343f69",
+          "#4f5e91",
+          "#6f80b6",
+          "#92a3da",
+          "#b8c7f9",
+          "#dfedff"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid",
+        "purpose": "Graph gridlines.",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#232529",
+          "#404247",
+          "#5f6166",
+          "#808287",
+          "#a3a5aa",
+          "#c7c9cf",
+          "#eceef4"
+        ]
+      },
+      "grid-night": {
+        "role": "neutral",
+        "displayName": "Grid (dark)",
+        "purpose": "Graph gridlines, dark.",
+        "tonalRamp": [
+          "#05091f",
+          "#1a2341",
+          "#344067",
+          "#505f8f",
+          "#7080b2",
+          "#92a3d7",
+          "#b8c8f6",
+          "#dfeeff"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Cobalt Wash",
+        "purpose": "Current transcript line; secondary and toggle hover.",
+        "tonalRamp": [
+          "#090b13",
+          "#22252e",
+          "#3f424c",
+          "#5d616c",
+          "#7e828d",
+          "#a1a5b1",
+          "#c5c9d5",
+          "#eaeefb"
+        ]
+      },
+      "tint-night": {
+        "role": "neutral",
+        "displayName": "Cobalt Wash (dark)",
+        "purpose": "Cobalt Wash, dark.",
+        "tonalRamp": [
+          "#040822",
+          "#172246",
+          "#303f6d",
+          "#4b5e96",
+          "#6a80bc",
+          "#8da3df",
+          "#b3c8fd",
+          "#dceeff"
+        ]
+      },
+      "highlight": {
+        "role": "tertiary",
+        "displayName": "Amber Wash",
+        "purpose": "Light-mode highlight behind marked terms (42% amber).",
+        "tonalRamp": [
+          "#1b0400",
+          "#3d1c00",
+          "#623800",
+          "#8a5500",
+          "#b07600",
+          "#d19b00",
+          "#f1c257",
+          "#ffe995"
+        ],
+        "canonical": "rgb(255 194 14 / 0.42)"
+      },
+      "mark-ink-night": {
+        "role": "tertiary",
+        "displayName": "Mark Amber (dark)",
+        "purpose": "Dark-mode highlighted term text, with an amber underline.",
+        "tonalRamp": [
+          "#180600",
+          "#381f00",
+          "#5c3c00",
+          "#815a00",
+          "#a67b00",
+          "#c8a01a",
+          "#e8c666",
+          "#ffec9f"
+        ]
+      },
+      "masthead-rule": {
+        "role": "neutral",
+        "displayName": "Masthead Rule",
+        "purpose": "Bottom rule of the enamel band.",
+        "tonalRamp": [
+          "#040920",
+          "#192343",
+          "#324069",
+          "#4d5f92",
+          "#6d80b6",
+          "#8fa3da",
+          "#b6c8f9",
+          "#deeeff"
+        ]
+      },
+      "line-ahead": {
+        "role": "neutral",
+        "displayName": "Line Ahead",
+        "purpose": "Dimmed route line ahead on enamel.",
+        "tonalRamp": [
+          "#140515",
+          "#321b34",
+          "#533655",
+          "#765379",
+          "#98749b",
+          "#bc96bf",
+          "#debce1",
+          "#ffe3ff"
+        ]
+      },
+      "stop-ahead-ring": {
+        "role": "neutral",
+        "displayName": "Stop Ahead Ring",
+        "purpose": "Ring of route stops ahead.",
+        "tonalRamp": [
+          "#170314",
+          "#361831",
+          "#593252",
+          "#7e4f75",
+          "#a16f98",
+          "#c592bb",
+          "#e6b8dd",
+          "#ffe0ff"
+        ]
+      },
+      "station-label": {
+        "role": "neutral",
+        "displayName": "Station Label",
+        "purpose": "Passed station names on enamel.",
+        "tonalRamp": [
+          "#090a14",
+          "#222430",
+          "#3e414e",
+          "#5d616e",
+          "#7e8290",
+          "#a1a4b3",
+          "#c4c8d8",
+          "#eaeefe"
+        ]
+      },
+      "station-label-ahead": {
+        "role": "neutral",
+        "displayName": "Station Label Ahead",
+        "purpose": "Station names ahead on enamel.",
+        "tonalRamp": [
+          "#070a18",
+          "#1f2437",
+          "#3b4158",
+          "#59607a",
+          "#7a819d",
+          "#9ca4c1",
+          "#c0c8e5",
+          "#e6eeff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Station (scene) title in the panel; end-state heading at 2.3rem; practice legend at 1.65rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Lesson title in the masthead (1.3rem at 760px and below); sources heading at 700 1.35rem."
+      },
+      "title": {
+        "displayName": "Station Name",
+        "purpose": "Station names under route stops; current at 700 1.28rem."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Live slider value, tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base reading size (17px root); captions 1.125rem clamped to 5 lines; transcript 0.98rem/1.45."
+      },
+      "body-plate": {
+        "displayName": "Body on the Plate",
+        "purpose": "Explanation text on the plate, max 58ch."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All filled and outlined buttons, uppercase."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Functional uppercase labels only: step counter, transcript disclosure, slider label, line numbers (0.8rem)."
+      },
+      "math": {
+        "displayName": "Math (KaTeX)",
+        "purpose": "KaTeX Computer Modern from lesson TeX, 1.4rem on equation plates; product truth, never restyled."
+      }
+    },
+    "shadows": [
+      {
+        "name": "interchange-halo-route",
+        "value": "0 0 0 4px var(--enamel)",
+        "purpose": "Separates the current station's amber ring from the route line on the masthead."
+      },
+      {
+        "name": "interchange-halo-plate",
+        "value": "0 0 0 3px var(--plate)",
+        "purpose": "Separates the current plate stop's amber ring from the cobalt line."
+      },
+      {
+        "name": "selected-ring",
+        "value": "inset 0 0 0 1.5px var(--ink)",
+        "purpose": "Doubles a choice border when selected (green or amber-ink after answering)."
+      },
+      {
+        "name": "mark-underline",
+        "value": "inset 0 -2px 0 var(--mark-line)",
+        "purpose": "Dark-mode amber underline on highlighted terms."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid var(--focus); outline-offset: 2px",
+        "purpose": "Visible focus; enamel in light, porcelain in dark and on the masthead."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ride",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for the travelled line and arriving content."
+      },
+      {
+        "name": "route-travel",
+        "value": "width 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Travelled stretch of the route grows to the current station."
+      },
+      {
+        "name": "arrive",
+        "value": "0.35s cubic-bezier(0.16, 1, 0.3, 1), from opacity 0 and translateY(8px)",
+        "purpose": "New plate stops arrive; removed under prefers-reduced-motion."
+      },
+      {
+        "name": "stop-hover",
+        "value": "transform 0.2s ease-out, scale(1.1)",
+        "purpose": "Route stop hover; transition removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-bar",
+        "value": "480px",
+        "purpose": "Auto-play goes icon-only in the fixed control bar (accessible name kept)."
+      },
+      {
+        "name": "graph-stack",
+        "value": "560px",
+        "purpose": "Slider and readout stack."
+      },
+      {
+        "name": "route-numbers",
+        "value": "760px",
+        "purpose": "Station names hide, current name on its own line; masthead title wraps under wordmark."
+      },
+      {
+        "name": "stage-stack",
+        "value": "900px",
+        "purpose": "Stage becomes one column; panel not sticky; 20px padding, 16px gutters; Back / Continue / Auto-play become a bar fixed to the viewport bottom."
+      }
+    ],
+    "openItems": [
+      "A terminus treatment for the lesson's end state (not yet attempted; not part of the system).",
+      "Practice choices as stops on a line (not yet attempted; not part of the system)."
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Continue)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one scarlet action per view: Continue, or Finish on the last step.",
+      "html": "<button class=\"ds-btn-primary\">Continue<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18l6-6-6-6\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;min-height:3rem;padding:0 1.1rem;border-radius:3px;border:1.5px solid var(--ink,#0b1230);background:transparent;color:var(--ink,#0b1230);font:600 1.05rem/1 \"Barlow Condensed\",sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;background:var(--scarlet,#d11f2e);border-color:var(--scarlet,#d11f2e);color:#fff;} .ds-btn-primary:hover{background:var(--scarlet-hover,#b51926);border-color:var(--scarlet-hover,#b51926);} .ds-btn-primary:focus-visible{outline:3px solid var(--focus,#0b1230);outline-offset:2px;} .ds-btn-primary:disabled{opacity:0.4;cursor:not-allowed;}"
+    },
+    {
+      "name": "Secondary Button (Back)",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined ink button for Back and Start again.",
+      "html": "<button class=\"ds-btn-secondary\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 18l-6-6 6-6\"/></svg>Back</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;min-height:3rem;padding:0 1.1rem;border-radius:3px;border:1.5px solid var(--ink,#0b1230);background:transparent;color:var(--ink,#0b1230);font:600 1.05rem/1 \"Barlow Condensed\",sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;} .ds-btn-secondary:hover{background:var(--tint,#eef2ff);} .ds-btn-secondary:focus-visible{outline:3px solid var(--focus,#0b1230);outline-offset:2px;} .ds-btn-secondary:disabled{opacity:0.4;cursor:not-allowed;}"
+    },
+    {
+      "name": "Toggle Button (Auto-play)",
+      "kind": "button",
+      "refersTo": "button-toggle-pressed",
+      "description": "Rule-bordered toggle; inverts to ink when pressed.",
+      "html": "<button class=\"ds-btn-toggle\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 5.5v13l11-6.5z\"/></svg><span>Auto-play</span></button>",
+      "css": ".ds-btn-toggle{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;min-height:3rem;padding:0 1.1rem;border-radius:3px;border:1.5px solid var(--ink,#0b1230);background:transparent;color:var(--ink,#0b1230);font:600 1.05rem/1 \"Barlow Condensed\",sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border-color:var(--rule,#cdd0da);} .ds-btn-toggle:hover{background:var(--tint,#eef2ff);} .ds-btn-toggle[aria-pressed=\"true\"]{background:var(--ink,#0b1230);border-color:var(--ink,#0b1230);color:var(--plate,#fff);} .ds-btn-toggle:focus-visible{outline:3px solid var(--focus,#0b1230);outline-offset:2px;}"
+    },
+    {
+      "name": "Text Link Button",
+      "kind": "button",
+      "description": "Underlined regular-width link for Restart, Show more, go-to-scene.",
+      "html": "<button class=\"ds-btn-link\">Show more</button>",
+      "css": ".ds-btn-link{border:0;background:none;padding:0.25rem 0;border-radius:2px;color:var(--ink,#0b1230);font:600 0.95rem/1.3 \"Barlow\",sans-serif;text-decoration:underline;text-underline-offset:0.22em;cursor:pointer;} .ds-btn-link:hover{text-decoration-thickness:2px;} .ds-btn-link:focus-visible{outline:3px solid var(--focus,#0b1230);outline-offset:2px;}"
+    },
+    {
+      "name": "Route (masthead stations)",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Enamel band with the lesson route: travelled line scarlet, ahead dimmed, current stop an amber interchange ring.",
+      "html": "<nav class=\"ds-route\"><ol style=\"--n:4;--t:0.333\"><li><button class=\"ds-station passed\"><span class=\"ds-stop\">1</span><span class=\"ds-name\">The idea</span></button></li><li><button class=\"ds-station current\"><span class=\"ds-stop\">2</span><span class=\"ds-name\">Worked steps</span></button></li><li><button class=\"ds-station ahead\"><span class=\"ds-stop\">3</span><span class=\"ds-name\">Graph</span></button></li><li><button class=\"ds-station ahead\"><span class=\"ds-stop\">4</span><span class=\"ds-name\">Practice</span></button></li></ol></nav>",
+      "css": ".ds-route{background:#0b1230;padding:22px 24px;color:#f3f3ef;} .ds-route ol{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));} .ds-route ol::before,.ds-route ol::after{content:\"\";position:absolute;top:15px;height:8px;border-radius:4px;left:calc(50% / var(--n));transform:translateY(-50%);} .ds-route ol::before{right:calc(50% / var(--n));background:#4a2a4d;} .ds-route ol::after{width:calc((100% - 100% / var(--n)) * var(--t));background:#e21d2d;transition:width 0.6s cubic-bezier(0.16,1,0.3,1);} .ds-route li{position:relative;z-index:1;display:flex;justify-content:center;} .ds-station{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;color:inherit;cursor:pointer;padding:0 4px 2px;border-radius:3px;} .ds-station:focus-visible{outline:3px solid #f3f3ef;outline-offset:2px;} .ds-stop{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f3f3ef;color:#0b1230;border:5px solid #e21d2d;box-sizing:border-box;font:700 0.8rem/1 \"Barlow Condensed\",sans-serif;transition:transform 0.2s ease-out;} .ds-station.ahead .ds-stop{background:#0b1230;color:#c3c9de;border-color:#6b3d63;} .ds-station.current .ds-stop{width:40px;height:40px;margin-top:-5px;border:7px solid #ffc20e;box-shadow:0 0 0 4px #0b1230;} .ds-station:hover .ds-stop{transform:scale(1.1);} .ds-name{font:600 1.12rem/1.2 \"Barlow Condensed\",sans-serif;color:#d6daea;} .ds-station.ahead .ds-name{color:#a3abc8;} .ds-station.current .ds-name{color:#fff;font-weight:700;font-size:1.28rem;}"
+    },
+    {
+      "name": "Plate Stops",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Explanation and equation plates as a vertical cobalt route: filled passed stops, amber ring on the current stop, dimmed stops ahead, terminus bar at the foot.",
+      "html": "<ol class=\"ds-stops\"><li class=\"passed\">The parameter a scales every y-value.</li><li class=\"current\">When a is negative, the curve opens downward.</li><li class=\"ahead\"></li><li class=\"terminus\"></li></ol>",
+      "css": ".ds-stops{list-style:none;margin:0;padding:28px;display:flex;flex-direction:column;min-height:300px;background:var(--plate,#fff);border:1.5px solid var(--rule,#cdd0da);border-radius:4px;font:400 1.32rem/1.5 \"Barlow\",sans-serif;} .ds-stops li{position:relative;padding:0.35rem 0 1.1rem 2.6rem;color:var(--ink-2,#4b526b);} .ds-stops li::before{content:\"\";position:absolute;left:0.8rem;top:0;bottom:0;width:4px;transform:translateX(-50%);background:var(--line-cobalt,#1e5bff);} .ds-stops li:first-child::before{top:1.55rem;} .ds-stops li::after{content:\"\";position:absolute;left:0.8rem;top:1.55rem;width:16px;height:16px;border-radius:50%;box-sizing:border-box;transform:translate(-50%,-50%);background:var(--plate,#fff);border:4px solid var(--line-cobalt,#1e5bff);} .ds-stops li.passed::after{background:var(--line-cobalt,#1e5bff);} .ds-stops li.current{color:var(--ink,#0b1230);} .ds-stops li.current::after{width:24px;height:24px;border:6px solid var(--amber,#ffc20e);box-shadow:0 0 0 3px var(--plate,#fff);} .ds-stops li.ahead{flex:1 1 0;min-height:3.2rem;padding:0;} .ds-stops li.ahead::before,.ds-stops li.ahead::after{opacity:0.32;} .ds-stops li.terminus{flex:1 1 0;min-height:2.5rem;padding:0;} .ds-stops li.terminus::before{opacity:0.32;} .ds-stops li.terminus::after{top:auto;bottom:0;width:26px;height:6px;border:0;border-radius:0;background:var(--line-cobalt,#1e5bff);transform:translate(-50%,0);opacity:0.32;}"
+    },
+    {
+      "name": "Step Ticks",
+      "kind": "custom",
+      "description": "Miniature line in the panel: passed scarlet, current amber with ink ring, uppercase tabular counter.",
+      "html": "<div class=\"ds-ticks\"><ol><li class=\"passed\"></li><li class=\"here\"></li><li></li><li></li></ol><span>Step 2 of 4</span></div>",
+      "css": ".ds-ticks{display:flex;align-items:center;gap:14px;} .ds-ticks ol{list-style:none;display:flex;align-items:center;margin:0;padding:0;} .ds-ticks li{position:relative;width:12px;height:12px;margin-right:14px;border-radius:50%;box-sizing:border-box;border:2.5px solid var(--ink-2,#4b526b);background:var(--plate,#fff);} .ds-ticks li::after{content:\"\";position:absolute;left:calc(100% + 1px);top:50%;width:14px;height:2.5px;transform:translateY(-50%);background:var(--ink-2,#4b526b);} .ds-ticks li:last-child{margin-right:0;} .ds-ticks li:last-child::after{display:none;} .ds-ticks li.passed{background:var(--line-scarlet,#e21d2d);border-color:var(--line-scarlet,#e21d2d);} .ds-ticks li.passed::after{background:var(--line-scarlet,#e21d2d);} .ds-ticks li.here{width:18px;height:18px;border:4px solid var(--ink,#0b1230);background:var(--amber,#ffc20e);} .ds-ticks span{font:600 0.9rem/1.2 \"Barlow Condensed\",sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2,#4b526b);font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Source Excerpt with Locator Tag",
+      "kind": "chip",
+      "refersTo": "locator-tag",
+      "description": "From your notes: cobalt rule, cobalt locator tag, quote in ink-2.",
+      "html": "<div class=\"ds-sources\"><p class=\"ds-src-title\">Sample study notes</p><span class=\"ds-locator\">p. 3</span><blockquote>Multiplying by a stretches the parabola vertically.</blockquote></div>",
+      "css": ".ds-sources{border-top:2px solid var(--line-cobalt,#1e5bff);padding-top:14px;font:400 1rem/1.5 \"Barlow\",sans-serif;color:var(--ink,#0b1230);} .ds-src-title{margin:0 0 6px;font-size:0.98rem;} .ds-locator{display:inline-block;padding:0.15rem 0.5rem;border-radius:2px;background:var(--line-cobalt,#1e5bff);color:var(--tag-fg,#fff);font:700 0.82rem/1.3 \"Barlow Condensed\",sans-serif;letter-spacing:0.05em;text-transform:uppercase;} .ds-sources blockquote{margin:6px 0 0;font-size:0.95rem;color:var(--ink-2,#4b526b);}"
+    },
+    {
+      "name": "Practice Choice",
+      "kind": "input",
+      "refersTo": "choice",
+      "description": "Outlined answer row with native radio; selected doubles the border; green for correct, amber ink for not quite.",
+      "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"ds-q\" checked> The curve opens downward</label><label class=\"ds-choice right\"><input type=\"radio\" name=\"ds-q\"> It gets narrower</label><label class=\"ds-choice wrong\"><input type=\"radio\" name=\"ds-q\"> It moves up</label>",
+      "css": ".ds-choice{display:flex;align-items:center;gap:0.75rem;padding:0.8rem 1rem;margin-bottom:0.55rem;border:1.5px solid var(--rule,#cdd0da);border-radius:3px;cursor:pointer;font:400 1.05rem/1.4 \"Barlow\",sans-serif;color:var(--ink,#0b1230);} .ds-choice:hover{border-color:var(--ink,#0b1230);} .ds-choice:has(input:checked){border-color:var(--ink,#0b1230);box-shadow:inset 0 0 0 1.5px var(--ink,#0b1230);} .ds-choice:has(input:focus-visible){outline:3px solid var(--focus,#0b1230);outline-offset:2px;} .ds-choice input{width:1.15rem;height:1.15rem;accent-color:var(--scarlet,#d11f2e);} .ds-choice.right{border-color:var(--green,#1e9e46);box-shadow:inset 0 0 0 1.5px var(--green,#1e9e46);} .ds-choice.wrong{border-color:var(--amber-ink,#8a6400);box-shadow:inset 0 0 0 1.5px var(--amber-ink,#8a6400);}"
+    },
+    {
+      "name": "Feedback",
+      "kind": "card",
+      "description": "Outlined explanation with a status dot; never colour alone.",
+      "html": "<p class=\"ds-feedback right\">Right: a negative a flips the parabola, so it opens downward.</p><p class=\"ds-feedback wrong\">Not quite: changing a never moves the vertex up.</p>",
+      "css": ".ds-feedback{position:relative;margin:1rem 0 0;padding:0.85rem 1rem 0.85rem 2.5rem;border:1.5px solid;border-radius:3px;font:400 1rem/1.5 \"Barlow\",sans-serif;color:var(--ink,#0b1230);} .ds-feedback::before{content:\"\";position:absolute;left:1rem;top:1.2rem;width:12px;height:12px;border-radius:50%;} .ds-feedback.right{border-color:var(--green,#1e9e46);} .ds-feedback.right::before{background:var(--green,#1e9e46);} .ds-feedback.wrong{border-color:var(--amber-ink,#8a6400);} .ds-feedback.wrong::before{background:var(--amber,#ffc20e);box-shadow:0 0 0 2px var(--amber-ink,#8a6400);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Midnight Line",
+    "overview": "The lesson is a line you ride. Every scene is a station on one route drawn across a midnight-enamel masthead; the concept's own curves wear the line inks; and the reader always knows where they are and what comes next. The world is a transit diagram, not a course player: porcelain plates with thin outlines hold the content, stops sit on lines, the current position wears an amber interchange ring, and the stretch already travelled is bright while the line ahead stays dimmed.\n\nDensity is calm and placard-like. One dominant plate carries the live visual or the worked reasoning; a narrower panel carries the station title, one short placard of narration, the step ticks, the controls, the transcript and the student's own sources. Type is a condensed transit sans for anything that names or signs (stations, titles, buttons, labels) and its regular-width sibling for reading. Mathematics is set in KaTeX's Computer Modern, because lesson data carries TeX; that face is product truth, not a styling choice.\n\nLight and dark are both first-class and follow the device setting. In light, the enamel band sits over a porcelain ground with white plates; in dark, the ground itself becomes enamel and the plates a deeper midnight, with the line inks lifted so they still read as lit signal colours. The system rejects the course-player default of white cards, pill tabs and a blue primary button.",
+    "keyCharacteristics": [
+      "An enamel masthead band carrying the whole-lesson route, always visible above the stage.",
+      "Four line inks with fixed meanings: scarlet (your line, primary action), cobalt (reference, sources), amber (where you are, \"not quite\"), green (correct).",
+      "Outlined porcelain plates, flat, with 4px corners; no filled cards, no drop shadows.",
+      "Condensed uppercase signage for controls and labels; regular-width Barlow for reading.",
+      "Stops on lines everywhere position matters: the masthead route, the step ticks, and the explanation and equation plates.",
+      "Drawn 24px / 2px-stroke round-cap icons in currentColor."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Per Ink Rule",
+        "body": "Scarlet is your line and the action that moves you along it; cobalt is reference and source; amber is where you are or \"not quite\"; green is correct. A new element takes the ink of its meaning or stays neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lit Line Rule",
+        "body": "Position is shown by brightness on a line: passed is full ink, current wears the amber ring, ahead is dimmed (32% opacity on plates; the line-ahead and stop-ahead-ring values on the masthead). State follows position; visit history changes only the accessible name.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words Too Rule",
+        "body": "Correct and \"not quite\" are never colour alone; each pairs its ink with written feedback.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Mark Rule",
+        "body": "In dark mode a highlighted term is amber ink with a 2px amber underline (mark-ink-night), never a wash; a wash goes muddy on enamel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Condensed Barlow signs and names; regular Barlow is read. Running text is never condensed, and controls and station names are never regular width (the text-link button is the one exception: regular Barlow 600, underlined).",
+        "section": "typography"
+      },
+      {
+        "name": "The TeX Is Truth Rule",
+        "body": "Mathematics renders in KaTeX's own face from lesson TeX; never restyle it into the UI fonts.",
+        "section": "typography"
+      },
+      {
+        "name": "The Outline Not Lift Rule",
+        "body": "Surfaces separate by tone and a 1.5px rule. Nothing floats.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give every new element the ink of its meaning (scarlet = your line / act, cobalt = reference / source, amber = here / not quite, green = correct) or keep it neutral.",
+      "**Do** show position as stops on a line: passed full ink, current with the amber interchange ring, ahead dimmed.",
+      "**Do** separate surfaces with a 1.5px Rule outline on Plate, with 4px corners.",
+      "**Do** set signage (titles, station names, buttons, functional labels) in Barlow Condensed and reading text in Barlow.",
+      "**Do** keep exactly one Signal Scarlet primary action per view, and keep it in the first viewport.",
+      "**Do** draw new icons on the 24px grid at 2px round stroke in currentColor, decorative behind a text name.",
+      "**Do** keep lines at 90 degrees and chevrons at 45 degrees.",
+      "**Do** define both themes for any new colour, and honour prefers-reduced-motion by dropping the arrive animation and route transitions."
+    ],
+    "donts": [
+      "**Don't** fill panels as cards or lift them with drop shadows; the only shadows are halos and inset rings.",
+      "**Don't** make cobalt the action colour or use pill-shaped tabs; the primary action is scarlet and corners stay near-square.",
+      "**Don't** signal correct or \"not quite\" with colour alone.",
+      "**Don't** use an amber wash for highlights in dark mode; use amber ink with an amber underline.",
+      "**Don't** set running text in the condensed face, or restyle KaTeX output into the UI fonts.",
+      "**Don't** put uppercase labels above headings as decoration; uppercase is for functional labels and controls only."
+    ]
+  }
+}

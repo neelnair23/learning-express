@@ -10,7 +10,7 @@ const lesson = sample as unknown as Lesson;
 const stage = () => document.getElementById("scene-title")!.closest("section")!;
 // Where the student is: current stepper segment + step counter, e.g. "2 · Step 1 of 4".
 const progress = () =>
-  `${document.querySelector('.segment[aria-current="step"] [aria-hidden="true"]')!.textContent} · ${document.querySelector(".progress")!.textContent}`;
+  `${document.querySelector('.station[aria-current="step"] .stop')!.textContent} · ${document.querySelector(".progress")!.textContent}`;
 const continueBtn = () => screen.getByRole("button", { name: /^(Continue|Finish)$/ });
 const backBtn = () => screen.getByRole("button", { name: "Back" });
 const autoPlay = () => screen.getByRole("button", { name: "Auto-play" });
@@ -203,7 +203,7 @@ describe("finishing, resume, restart", () => {
     expect(document.querySelector(".progress")).toBeNull();
     expect(screen.queryByRole("button", { name: "Auto-play" })).toBeNull();
     expect(screen.getByText(/You skipped “Check your understanding”/)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Sources used in this lesson" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Everything from your notes" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Go back to it" }));
     expect(heading("Check your understanding")).toBeInTheDocument();

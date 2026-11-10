@@ -1,15 +1,22 @@
 import { Tex } from "../components/Tex";
 import type { EquationScene as Scene } from "../lesson/types";
 
+/** The derivation as stops on a vertical line; steps still ahead stay as empty stops. */
 export function EquationScene({ scene, stepIndex }: { scene: Scene; stepIndex: number }) {
   return (
-    <ol className="equations">
-      {scene.steps.slice(0, stepIndex + 1).map((step, i) => (
-        <li key={i} className={i === stepIndex ? "reveal current" : "reveal"}>
-          <Tex latex={step.latex} display />
-          {step.note && <p className="note">{step.note}</p>}
-        </li>
-      ))}
+    <ol className="stops equations">
+      {scene.steps.map((step, i) =>
+        i <= stepIndex ? (
+          <li key={i} className={i === stepIndex ? "reveal current" : "reveal passed"}>
+            <Tex latex={step.latex} display />
+            {step.note && <p className="note">{step.note}</p>}
+          </li>
+        ) : (
+          <li key={i} className="ahead" aria-hidden="true" />
+        ),
+      )}
+      {/* Terminus: the line always runs to the plate's foot and ends in a bar. */}
+      <li className="terminus" aria-hidden="true" />
     </ol>
   );
 }
