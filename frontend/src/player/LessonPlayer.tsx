@@ -79,6 +79,10 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
     <div className="player">
       <header className="lesson-header">
         <h1>{lesson.title}</h1>
+        <button type="button" className="link restart" onClick={() => dispatch({ type: "restart" })}>
+          <RestartIcon />
+          Restart lesson
+        </button>
       </header>
 
       <div className="layout">
@@ -110,39 +114,58 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                   practice={state.practice[scene.id]}
                   onPracticeChange={(s) => dispatch({ type: "setPractice", sceneId: scene.id, state: s })}
                 />
-                <Caption key={`${state.scene}-${state.step}`} text={narration} />
+                {/* On explanation scenes the stage text is the content; a caption would repeat it. */}
+                {scene.type !== "explanation" && <Caption key={`${state.scene}-${state.step}`} text={narration} />}
               </>
             )}
           </section>
 
           <div className="controls" role="group" aria-label="Lesson controls">
-            <button ref={backRef} type="button" className="secondary" onClick={() => dispatch({ type: "back" })} disabled={atStart}>
+            {/* Shortcuts live on the controls they trigger: a tooltip for pointer users,
+                aria-keyshortcuts for screen readers. */}
+            <button
+              ref={backRef}
+              type="button"
+              className="secondary"
+              onClick={() => dispatch({ type: "back" })}
+              disabled={atStart}
+              title="Back (←)"
+              aria-keyshortcuts="ArrowLeft"
+            >
               <ChevronLeft />
               Back
             </button>
             {!finished && (
-              <button ref={continueRef} type="button" className="primary" onClick={() => dispatch({ type: "continue" })}>
+              <button
+                ref={continueRef}
+                type="button"
+                className="primary"
+                onClick={() => dispatch({ type: "continue" })}
+                title={`${isLastStep(lesson, state) ? "Finish" : "Continue"} (→)`}
+                aria-keyshortcuts="ArrowRight"
+              >
                 {isLastStep(lesson, state) ? "Finish" : "Continue"}
                 <ChevronRight />
               </button>
             )}
-            <button
-              type="button"
-              className="toggle"
-              aria-pressed={autoPlay}
-              disabled={finished}
-              onClick={() => dispatch({ type: "toggleAutoPlay" })}
-            >
-              {autoPlay ? <PauseIcon /> : <PlayIcon />}
-              Auto-play
-            </button>
-            <span className="progress">
-              {finished ? "Lesson complete" : `Scene ${state.scene + 1} of ${sceneCount} · Step ${state.step + 1} of ${stepCount}`}
-            </span>
-            <button type="button" className="link restart" onClick={() => dispatch({ type: "restart" })}>
-              <RestartIcon />
-              Restart lesson
-            </button>
+            {!finished && (
+              <>
+                <button
+                  type="button"
+                  className="toggle"
+                  aria-pressed={autoPlay}
+                  onClick={() => dispatch({ type: "toggleAutoPlay" })}
+                  title="Auto-play (Space)"
+                  aria-keyshortcuts="Space"
+                >
+                  {autoPlay ? <PauseIcon /> : <PlayIcon />}
+                  Auto-play
+                </button>
+                <span className="progress">
+                  Step {state.step + 1} of {stepCount}
+                </span>
+              </>
+            )}
           </div>
 
           {!finished && (
@@ -154,9 +177,6 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
             />
           )}
 
-          <p className="hint">
-            Keyboard: <kbd>←</kbd> <kbd>→</kbd> move through steps, <kbd>Space</kbd> toggles auto-play.
-          </p>
           <p className="visually-hidden" aria-live="polite">
             {announcement}
           </p>

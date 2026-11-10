@@ -38,7 +38,7 @@ button, input, .line { font: inherit; }
 
 /* layout */
 .player { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-.lesson-header { margin-bottom: 1rem; }
+.lesson-header { margin-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
 .lesson-header h1 { font-size: 1.6rem; text-wrap: balance; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; }
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
@@ -85,6 +85,8 @@ button.link:hover:not(:disabled) { text-decoration-thickness: 2px; }
 .explanation p { font-size: 1.25rem; margin: 0 0 1rem; color: var(--muted); max-width: 40em; }
 .explanation p.current { color: var(--text); }
 mark { background: var(--highlight); color: inherit; padding: 0 .2em; border-radius: 4px; font-weight: 600; }
+/* Only the current paragraph's highlight competes for attention. */
+.explanation p:not(.current) mark { background: none; padding: 0; }
 
 .equations { list-style: none; padding: 0; margin: 0; }
 .equations li { padding: .5rem 1rem; border-left: 4px solid transparent; color: var(--muted); }
@@ -153,15 +155,13 @@ mark { background: var(--highlight); color: inherit; padding: 0 .2em; border-rad
 }
 .controls .primary { min-width: 8.5rem; }
 .progress { margin-left: auto; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.controls .restart { font-size: .9rem; }
-.hint { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
-kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 .3em; font-size: .8rem; background: var(--surface); }
+.restart { font-size: .9rem; }
 
 /* transcript (collapsed by default) */
-.transcript { margin-top: .75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.transcript summary { cursor: pointer; padding: .7rem 1rem; font-weight: 600; }
-.transcript ol { list-style: none; margin: 0; padding: 0 .5rem .5rem; display: grid; gap: .2rem; }
-.transcript-ahead { margin: 0; padding: 0 1rem .8rem; font-size: .9rem; }
+.transcript { margin-top: .5rem; }
+.transcript summary { cursor: pointer; padding: .4rem 0; font-weight: 600; width: fit-content; }
+.transcript ol { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; gap: .2rem; max-width: 65ch; }
+.transcript-ahead { margin: .4rem 0 0; padding: 0 .6rem; font-size: .9rem; }
 .line {
   display: block; width: 100%; text-align: left; border: 0; border-radius: 6px;
   background: none; padding: .45rem .6rem; color: var(--text); font-size: .95rem;

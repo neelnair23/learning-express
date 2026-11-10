@@ -138,8 +138,9 @@ export function GraphScene({ scene, value: target, onChange }: Props) {
           <li>
             <span className="swatch main" aria-hidden="true" />
             <Tex latex={`y = ${coefTex(shown)}x^2`} />
+            {shown === referenceValue && <span className="muted">(same as reference)</span>}
           </li>
-          {referenceValue != null && (
+          {referenceValue != null && shown !== referenceValue && (
             <li>
               <span className="swatch reference" aria-hidden="true" />
               <Tex latex={`y = ${coefTex(referenceValue)}x^2`} />

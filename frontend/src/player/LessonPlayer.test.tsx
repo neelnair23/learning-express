@@ -8,7 +8,9 @@ const lesson = sample as unknown as Lesson;
 // Sample lesson: 4 scenes with 3, 4, 5, 1 steps (explanation, equations, graph, practice).
 
 const stage = () => document.getElementById("scene-title")!.closest("section")!;
-const progress = () => document.querySelector(".progress")!.textContent;
+// Where the student is: current stepper segment + step counter, e.g. "2 · Step 1 of 4".
+const progress = () =>
+  `${document.querySelector('.segment[aria-current="step"] [aria-hidden="true"]')!.textContent} · ${document.querySelector(".progress")!.textContent}`;
 const continueBtn = () => screen.getByRole("button", { name: /^(Continue|Finish)$/ });
 const backBtn = () => screen.getByRole("button", { name: "Back" });
 const autoPlay = () => screen.getByRole("button", { name: "Auto-play" });
@@ -20,27 +22,41 @@ describe("LessonPlayer flow", () => {
     const user = userEvent.setup();
     render(<LessonPlayer lesson={lesson} />);
     expect(backBtn()).toBeDisabled();
-    expect(progress()).toBe("Scene 1 of 4 · Step 1 of 3");
+    expect(progress()).toBe("1 · Step 1 of 3");
 
     await user.click(continueBtn());
-    expect(progress()).toBe("Scene 1 of 4 · Step 2 of 3");
+    expect(progress()).toBe("1 · Step 2 of 3");
     await user.click(continueBtn());
     await user.click(continueBtn());
     expect(heading("Why it works: plug in a point")).toBeInTheDocument();
-    expect(progress()).toBe("Scene 2 of 4 · Step 1 of 4");
+    expect(progress()).toBe("2 · Step 1 of 4");
 
     await user.click(backBtn());
     expect(heading("One number, two jobs")).toBeInTheDocument();
-    expect(progress()).toBe("Scene 1 of 4 · Step 3 of 3");
+    expect(progress()).toBe("1 · Step 3 of 3");
+  });
+
+  it("controls advertise their shortcuts", () => {
+    render(<LessonPlayer lesson={lesson} />);
+    expect(continueBtn()).toHaveAttribute("aria-keyshortcuts", "ArrowRight");
+    expect(backBtn()).toHaveAttribute("aria-keyshortcuts", "ArrowLeft");
+    expect(autoPlay()).toHaveAttribute("aria-keyshortcuts", "Space");
+  });
+
+  it("merges the legend when the curve matches the reference", () => {
+    render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 2, step: 0 }} />);
+    const legend = screen.getByRole("list", { name: "Legend" });
+    expect(within(legend).getAllByRole("listitem")).toHaveLength(1);
+    expect(within(legend).getByText("(same as reference)")).toBeInTheDocument();
   });
 
   it("arrow keys step through the lesson; focus never strands on a disabled Back", async () => {
     const user = userEvent.setup();
     render(<LessonPlayer lesson={lesson} />);
     await user.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}");
-    expect(progress()).toBe("Scene 2 of 4 · Step 1 of 4");
+    expect(progress()).toBe("2 · Step 1 of 4");
     await user.keyboard("{ArrowLeft}");
-    expect(progress()).toBe("Scene 1 of 4 · Step 3 of 3");
+    expect(progress()).toBe("1 · Step 3 of 3");
 
     await user.click(backBtn());
     backBtn().focus();
@@ -59,11 +75,17 @@ describe("LessonPlayer flow", () => {
     expect(scene(2)).not.toHaveAccessibleName(/\(visited\)/);
   });
 
-  it("shows the current narration as a caption; the transcript lists only reached steps", async () => {
+  it("captions narration where the stage has no prose of its own", async () => {
     const user = userEvent.setup();
     render(<LessonPlayer lesson={lesson} />);
-    const caption = document.querySelector(".caption")!;
-    expect(caption).toHaveTextContent(/^Every graph of y equals a x squared/);
+    expect(document.querySelector(".caption")).toBeNull(); // explanation: the stage text is the content
+    await user.click(scene(3));
+    expect(document.querySelector(".caption")).toHaveTextContent(/^Here is y equals x squared/);
+  });
+
+  it("the transcript lists only reached steps and jumps back to them", async () => {
+    const user = userEvent.setup();
+    render(<LessonPlayer lesson={lesson} />);
     expect(screen.getByText("Transcript · 3 steps")).toBeInTheDocument();
     const transcript = document.querySelector("details.transcript") as HTMLElement;
     expect(within(transcript).getAllByRole("button")).toHaveLength(1);
@@ -72,7 +94,7 @@ describe("LessonPlayer flow", () => {
     await user.click(continueBtn());
     expect(within(transcript).getAllByRole("button")).toHaveLength(2);
     await user.click(within(transcript).getAllByRole("button")[0]!);
-    expect(progress()).toBe("Scene 1 of 4 · Step 1 of 3");
+    expect(progress()).toBe("1 · Step 1 of 3");
   });
 
   it("announces each revealed step, with the scene when crossing into one", async () => {
@@ -105,16 +127,16 @@ describe("auto-play", () => {
     fireEvent.click(autoPlay());
     expect(autoPlay()).toHaveAttribute("aria-pressed", "true");
     act(() => vi.advanceTimersByTime(5000)); // last equations step -> graph
-    expect(progress()).toBe("Scene 3 of 4 · Step 1 of 5");
+    expect(progress()).toBe("3 · Step 1 of 5");
     // Each step's timer is scheduled after the previous render, so advance one step at a time.
     for (let i = 0; i < 3; i++) act(() => vi.advanceTimersByTime(4500));
-    expect(progress()).toBe("Scene 3 of 4 · Step 4 of 5");
+    expect(progress()).toBe("3 · Step 4 of 5");
     expect(autoPlay()).toHaveAttribute("aria-pressed", "true");
     act(() => vi.advanceTimersByTime(4500));
-    expect(progress()).toBe("Scene 3 of 4 · Step 5 of 5");
+    expect(progress()).toBe("3 · Step 5 of 5");
     expect(autoPlay()).toHaveAttribute("aria-pressed", "false");
     for (let i = 0; i < 4; i++) act(() => vi.advanceTimersByTime(5000));
-    expect(progress()).toBe("Scene 3 of 4 · Step 5 of 5");
+    expect(progress()).toBe("3 · Step 5 of 5");
   });
 
   it("stops when the student drags the slider", () => {
@@ -123,7 +145,7 @@ describe("auto-play", () => {
     fireEvent.change(screen.getByRole("slider", { name: "Coefficient a" }), { target: { value: "-2" } });
     expect(autoPlay()).toHaveAttribute("aria-pressed", "false");
     act(() => vi.advanceTimersByTime(10000));
-    expect(progress()).toBe("Scene 3 of 4 · Step 1 of 5");
+    expect(progress()).toBe("3 · Step 1 of 5");
   });
 
   it("Space toggles it when focus is not on a control", () => {
@@ -145,6 +167,7 @@ describe("graph and practice state", () => {
     expect(screen.getByText("a = -2", { selector: "output" })).toBeInTheDocument();
     expect(screen.getByText(/Opens downward, narrower than/)).toBeInTheDocument();
     expect(curve()).not.toBe(before);
+    expect(screen.queryByText("(same as reference)")).toBeNull();
 
     await user.click(scene(4));
     await user.click(scene(3));
@@ -177,6 +200,8 @@ describe("finishing, resume, restart", () => {
     render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
     await user.click(screen.getByRole("button", { name: "Finish" }));
     expect(heading("Lesson complete")).toHaveFocus();
+    expect(document.querySelector(".progress")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Auto-play" })).toBeNull();
     expect(screen.getByText(/You skipped “Check your understanding”/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Sources used in this lesson" })).toBeInTheDocument();
 
@@ -193,10 +218,10 @@ describe("finishing, resume, restart", () => {
     first.unmount();
 
     render(<LessonPlayer lesson={lesson} />);
-    expect(progress()).toBe("Scene 1 of 4 · Step 3 of 3");
+    expect(progress()).toBe("1 · Step 3 of 3");
 
     await user.click(screen.getByRole("button", { name: "Restart lesson" }));
-    expect(progress()).toBe("Scene 1 of 4 · Step 1 of 3");
+    expect(progress()).toBe("1 · Step 1 of 3");
     expect(window.location.search).toBe("?scene=1&step=1");
   });
 });

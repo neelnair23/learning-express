@@ -42,8 +42,10 @@ or a practice scene, and whenever the student acts (Space toggles it). Practice
 can be skipped, and the end state says so. Position, slider values and practice
 answers persist in localStorage per lesson. The URL mirrors `?scene=&step=`, and
 an explicit URL position wins over saved state. The current narration shows as
-a caption under the stage. The transcript is a collapsed section that lists only
-steps already reached.
+a caption under the stage, except on explanation scenes, where the stage text is
+the content. The transcript is a collapsed section that lists only steps already
+reached. Shortcuts are advertised on their controls (tooltip plus
+`aria-keyshortcuts`), not in a separate hint line.
 
 Scene types:
 - `explanation`: each step reveals one paragraph of `segments` (`highlight: true` renders as `<mark>`).
