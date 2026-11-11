@@ -104,6 +104,12 @@ describe("auto-play", () => {
     expect([s.scene, s.autoPlay]).toEqual([3, false]);
   });
 
+  it("never runs on a practice question (advancing would skip it)", () => {
+    const atPractice = run(started(), { type: "goToScene", index: 3 });
+    expect(run(atPractice, { type: "setAutoPlay", on: true }).autoPlay).toBe(false);
+    expect(run(atPractice, { type: "toggleAutoPlay" }).autoPlay).toBe(false);
+  });
+
   it("turns off when the student acts", () => {
     const on = run(started(), { type: "setAutoPlay", on: true });
     expect(run(on, { type: "back" }).autoPlay).toBe(false);

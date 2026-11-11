@@ -47,8 +47,12 @@ Lesson flow (student-paced): **Continue** is the primary control. It moves to
 the next step, carries on into the next scene, and reads **Finish** on the last
 step. Back mirrors it, and ←/→ do the same. Auto-play is an optional toggle that
 waits each step's `durationMs`. It stops on reaching a graph scene's last step
-or a practice scene, and whenever the student acts (Space toggles it). Practice
-can be skipped, and the end state says so. Position, slider values and practice
+or a practice scene, and whenever the student acts (Space toggles it). It is
+hidden, and can't be turned on, on practice scenes. On a practice question,
+**Check answer** is the primary action until it's answered correctly. Until
+then, the advance control is a secondary **Skip question**, and after a correct
+answer it goes back to being Continue/Finish. After a check, focus moves to the
+feedback. Practice can be skipped, and the end state says so. Position, slider values and practice
 answers persist in localStorage per lesson. The URL mirrors `?scene=&step=`, and
 an explicit URL position wins over saved state. The current narration shows as
 a caption under the stage, except on explanation scenes, where the stage text is

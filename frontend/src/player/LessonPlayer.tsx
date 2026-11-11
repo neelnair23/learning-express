@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon, RestartIcon } from "../components/icons";
 import type { Lesson } from "../lesson/types";
+import { isAnsweredCorrectly } from "../scenes/PracticeScene";
 import { SceneView } from "../scenes/SceneView";
 import { Departure } from "./Departure";
 import { EndState } from "./EndState";
-import { graphValue, isLastStep, type Position } from "./flow";
+import { graphValue, isLastStep, onPractice, type Position } from "./flow";
 import { SceneStepper } from "./SceneStepper";
 import { SourcePanel } from "./SourcePanel";
 import { Transcript } from "./Transcript";
@@ -82,7 +83,17 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
     ? lesson.sources
     : lesson.sources.filter((s) => scene.sourceRefs.includes(s.id));
   const narration = scene.steps[state.step]!.narration;
-  const continueLabel = intro ? "Start the lesson" : isLastStep(lesson, state) ? "Finish" : "Continue";
+  // On an unanswered (or not-yet-right) practice question, the question is the task:
+  // the advance control steps back to a secondary "Skip question".
+  const skippingPractice =
+    !intro && !finished && scene.type === "practice" && !isAnsweredCorrectly(scene, state.practice[scene.id]);
+  const continueLabel = intro
+    ? "Start the lesson"
+    : skippingPractice
+      ? "Skip question"
+      : isLastStep(lesson, state)
+        ? "Finish"
+        : "Continue";
 
   return (
     <div className="player">
@@ -172,7 +183,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                 <button
                   ref={continueRef}
                   type="button"
-                  className="primary"
+                  className={skippingPractice ? "secondary" : "primary"}
                   onClick={() => dispatch({ type: "continue" })}
                   title={`${continueLabel} (→)`}
                   aria-keyshortcuts="ArrowRight"
@@ -181,7 +192,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                   <ChevronRight />
                 </button>
               )}
-              {!finished && (
+              {!finished && !onPractice(lesson, state) && (
                 <button
                   type="button"
                   className="toggle"

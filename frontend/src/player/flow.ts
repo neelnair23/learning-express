@@ -49,6 +49,11 @@ export function isStopPoint(lesson: Lesson, { scene, step }: Position): boolean 
   return s.type === "graph" && step === s.steps.length - 1;
 }
 
+/** On a practice scene (past the departure board): the student answers, nothing plays. */
+export function onPractice(lesson: Lesson, state: { scene: number; intro: boolean }): boolean {
+  return !state.intro && lesson.scenes[state.scene]!.type === "practice";
+}
+
 export function isLastStep(lesson: Lesson, { scene, step }: Position): boolean {
   return scene === lesson.scenes.length - 1 && step === lesson.scenes[scene]!.steps.length - 1;
 }
@@ -131,10 +136,11 @@ export function makeReducer(lesson: Lesson) {
         const step = clamp(action.step, 0, lesson.scenes[scene]!.steps.length - 1);
         return { ...moveTo(lesson, state, scene, step), autoPlay: false };
       }
+      // Auto-play never runs on a practice question: advancing there would skip it.
       case "setAutoPlay":
-        return state.finished ? state : { ...state, autoPlay: action.on };
+        return state.finished || onPractice(lesson, state) ? state : { ...state, autoPlay: action.on };
       case "toggleAutoPlay":
-        return state.finished ? state : { ...state, autoPlay: !state.autoPlay };
+        return state.finished || onPractice(lesson, state) ? state : { ...state, autoPlay: !state.autoPlay };
       case "setGraph":
         return { ...state, autoPlay: false, graph: { ...state.graph, [action.sceneId]: action.value } };
       case "setPractice":

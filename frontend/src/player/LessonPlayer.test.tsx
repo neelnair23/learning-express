@@ -259,16 +259,33 @@ describe("finishing, resume, restart", () => {
     render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
     await user.click(screen.getByLabelText("Wider and opens upward"));
     await user.click(screen.getByRole("button", { name: "Check answer" }));
-    await user.click(screen.getByRole("button", { name: "Finish" }));
+    // Not right yet: the question stays the task, so the way on is still "Skip question".
+    await user.click(screen.getByRole("button", { name: "Skip question" }));
     expect(screen.getByText(/wasn't right yet/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Try it again" }));
     expect(heading("Check your understanding")).toBeInTheDocument();
   });
 
-  it("practice can be skipped; Finish reaches an end state that says so", async () => {
+  it("on practice, Check answer leads until answered correctly; then Finish takes over", async () => {
     const user = userEvent.setup();
     render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
-    await user.click(screen.getByRole("button", { name: "Finish" }));
+    expect(screen.getByRole("button", { name: "Check answer" })).toHaveClass("primary");
+    expect(screen.getByRole("button", { name: "Skip question" })).toHaveClass("secondary");
+    expect(screen.queryByRole("button", { name: "Finish" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Auto-play" })).toBeNull(); // nothing plays on a question
+
+    await user.click(screen.getByLabelText("Narrower and opens downward"));
+    await user.click(screen.getByRole("button", { name: "Check answer" }));
+    // Focus follows the result instead of falling to the page when the button disables.
+    expect(document.activeElement).toHaveClass("feedback");
+    expect(screen.getByRole("button", { name: "Check answer" })).toHaveClass("secondary");
+    expect(screen.getByRole("button", { name: "Finish" })).toHaveClass("primary");
+  });
+
+  it("practice can be skipped; Skip question reaches an end state that says so", async () => {
+    const user = userEvent.setup();
+    render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
+    await user.click(screen.getByRole("button", { name: "Skip question" }));
     expect(heading("Lesson complete")).toHaveFocus();
     expect(document.querySelector(".progress")).toBeNull();
     expect(screen.queryByRole("button", { name: "Auto-play" })).toBeNull();
