@@ -106,10 +106,15 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
             </span>
             {lesson.title}
           </h1>
-          <button type="button" className="link restart" onClick={() => dispatch({ type: "restart" })}>
-            <RestartIcon />
-            Restart lesson
-          </button>
+          <div className="masthead-actions">
+            <button type="button" className="link restart" onClick={() => dispatch({ type: "restart" })}>
+              <RestartIcon />
+              Restart lesson
+            </button>
+            <a className="masthead-link" href="/">
+              New lesson
+            </a>
+          </div>
         </div>
         <SceneStepper
           scenes={lesson.scenes}

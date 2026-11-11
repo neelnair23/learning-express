@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchLesson, LessonLoadError, type LoadFailure } from "./lesson/api";
+import { CreateLesson } from "./create/CreateLesson";
 import type { Lesson } from "./lesson/types";
 import type { Position } from "./player/flow";
 import { LessonErrorBoundary } from "./player/LessonErrorBoundary";
@@ -15,7 +16,7 @@ type State =
 
 /** What the student can do about each failure. */
 const ADVICE: Record<LoadFailure, string> = {
-  "not-found": "Check the link, or open the sample lesson instead.",
+  "not-found": "Check the link, create a new lesson, or open the sample lesson.",
   invalid: "The file needs fixing before it can be shown. The problems are listed below.",
   unsupported: "Update Visual Tutor, then try again.",
   offline: "Make sure the Visual Tutor lesson server is running on this computer, then try again.",
@@ -23,10 +24,15 @@ const ADVICE: Record<LoadFailure, string> = {
   server: "Try again. If it keeps happening, restart the lesson server.",
 };
 
+/** The bare URL is "create a lesson"; ?lesson=<id> opens one in the player. */
 export function App() {
   const params = new URLSearchParams(window.location.search);
-  const lessonId = params.get("lesson") ?? DEFAULT_LESSON;
-  const urlPosition = readUrlPosition(params);
+  const lessonId = params.get("lesson");
+  if (!lessonId) return <CreateLesson />;
+  return <LessonRoute lessonId={lessonId} urlPosition={readUrlPosition(params)} />;
+}
+
+function LessonRoute({ lessonId, urlPosition }: { lessonId: string; urlPosition?: Partial<Position> }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => {
@@ -82,8 +88,11 @@ export function App() {
               Try again
             </button>
           )}
+          <a className="button-link" href="/">
+            Create a lesson
+          </a>
           {lessonId !== DEFAULT_LESSON && (
-            <a className="button-link" href="/">
+            <a className="button-link" href={`/?lesson=${DEFAULT_LESSON}`}>
               Open the sample lesson
             </a>
           )}

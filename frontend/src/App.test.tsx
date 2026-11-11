@@ -8,7 +8,16 @@ const json = (status: number, body: unknown) =>
 
 afterEach(() => vi.unstubAllGlobals());
 
+describe("App routing", () => {
+  it("opens the Create page at the bare URL", () => {
+    render(<App />);
+    expect(screen.getByRole("heading", { level: 1, name: "Create a lesson" })).toBeInTheDocument();
+  });
+});
+
 describe("App load states", () => {
+  beforeEach(() => window.history.replaceState(null, "", "/?lesson=some-lesson"));
+
   it("explains an invalid lesson and lists what failed, without a pointless retry", async () => {
     vi.stubGlobal("fetch", () =>
       json(422, { detail: "Lesson failed validation", errors: [{ loc: "scenes.1.steps.0.latex", msg: "Field required" }] }),

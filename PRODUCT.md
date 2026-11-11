@@ -33,9 +33,10 @@ lesson on how `a` changes `y = ax²`).
   checked against what the course actually says.
 - **Visual explanations computed from the maths itself.** Graphs are calculated in code from
   real parameters the student can manipulate, never generated images.
-- **Local-first and private.** It runs on the student's machine with local models
-  (Ollama for language, Kokoro for speech) and local files. There are no paid AI APIs and
-  coursework never leaves the machine.
+- **Free, and light on the student's laptop.** Lessons are written by Gemini's free
+  tier, which reads PDFs and screenshots directly, so no model runs locally. There are no
+  paid AI APIs. The trade-off is that uploads go to Google, and the app says so
+  where files are added. Lessons and progress are stored locally.
 - **Lessons are validated data, not generated code.** The model writes lesson
   JSON against a strict schema, and fixed, reviewed components render it.
 
@@ -49,9 +50,8 @@ lesson on how `a` changes `y = ax²`).
   practice question with explanatory feedback for every choice. Each scene has
   timed steps with narration that the student can play, pause, step through or jump to
   from the transcript.
-- Later milestones: lesson generation via Ollama from pasted text and a
-  question (milestone 2), study-material extraction from PDFs/text (milestone 3), and
-  Kokoro narration audio (milestone 4).
+- Lessons are generated from a question plus uploaded notes, PDFs, screenshots
+  or pasted text (milestone 2, built). Kokoro narration audio comes later (milestone 4).
 
 ## Capabilities and Constraints
 
@@ -89,7 +89,8 @@ None yet. There is no confirmed name, logo, voice guide or visual identity.
    student's control. Automation assists and never forces the pace.
 4. **Honest feedback.** Practice explains why an answer is right or wrong rather
    than just scoring it.
-5. **Private by default.** Nothing a student studies needs to leave their machine.
+5. **Honest about where data goes.** Say plainly, at the point of upload, that study
+   materials are sent to Gemini's free tier. Never imply more privacy than the app has.
 
 ## Accessibility & Inclusion
 

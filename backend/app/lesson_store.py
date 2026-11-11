@@ -32,7 +32,7 @@ class LessonInvalid(Exception):
 _SCENE_TAGS = {"explanation", "equations", "graph", "practice"}
 
 
-def _describe(err: ValidationError) -> list[dict[str, str]]:
+def describe_validation_error(err: ValidationError) -> list[dict[str, str]]:
     # "scenes.2.steps.0.durationMs" style locations, matching the JSON keys.
     out = []
     for e in err.errors(include_url=False):
@@ -64,4 +64,16 @@ class LessonStore:
         try:
             return Lesson.model_validate(data)
         except ValidationError as exc:
-            raise LessonInvalid(lesson_id, _describe(exc)) from None
+            raise LessonInvalid(lesson_id, describe_validation_error(exc)) from None
+
+    def save(self, lesson: Lesson) -> Path:
+        """Write a validated lesson as <id>.json (camelCase keys, the same shape the API serves)."""
+        if not _SAFE_ID.match(lesson.id):
+            raise ValueError(f"unsafe lesson id {lesson.id!r}")
+        self.root.mkdir(parents=True, exist_ok=True)
+        path = self.root / f"{lesson.id}.json"
+        data = lesson.model_dump(mode="json", by_alias=True, exclude_none=True)
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.replace(path)  # atomic: a half-written lesson is never visible
+        return path

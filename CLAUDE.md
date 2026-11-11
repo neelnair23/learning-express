@@ -1,27 +1,46 @@
 # Visual Tutor — project notes for Claude
 
-A local-first interactive visual tutor. A student supplies study materials and
-a question, and the app teaches one concept through short visual scenes,
-narration, and a practice question. Multi-subject eventually; it starts with algebra.
+An interactive visual tutor. A student supplies study materials (notes, PDFs,
+screenshots) and a question, and the app teaches one concept through short
+visual scenes, narration, and a practice question. Multi-subject eventually; it
+starts with algebra.
 
 ## Status
 
-**Milestone 1 (done):** a lesson player that renders one hand-authored sample
-lesson (`backend/data/lessons/quadratic-parameter.json`, which teaches how `a` changes `y = ax²`).
-There are no model calls, PDF upload, or speech yet. Don't add them unless a later milestone asks.
+**Milestone 1 (done):** a lesson player for the hand-authored sample lesson
+(`backend/data/lessons/quadratic-parameter.json`, how `a` changes `y = ax²`).
+
+**Milestone 2 (done):** lesson generation. The Create page (the bare URL)
+takes a question, uploaded PDFs, images or text files, pasted screenshots and
+pasted notes. The backend sends them to **Google Gemini's free tier**, which
+reads the files directly. The answer is validated against `Lesson` (with one
+retry that feeds back the validation errors), saved, and opened in the player.
+
+There's no speech yet (Kokoro, milestone 4).
 
 ## Architecture
 
 ```
 backend/ (Python 3.11+, FastAPI)
   app/lesson_schema.py   Pydantic lesson schema: SOURCE OF TRUTH for lesson JSON
-  app/lesson_store.py    Local-file storage: data/lessons/<id>.json, validated on load
-  app/main.py            HTTP API: GET /api/health, /api/lessons, /api/lessons/{id}
-  data/lessons/          Lesson documents (JSON, camelCase keys)
-  tests/                 pytest: schema accepts the samples, rejects bad lessons, API works
+  app/lesson_store.py    Local-file storage: data/lessons/<id>.json, validated on load, atomic save()
+  app/main.py            HTTP API: GET /api/health, /api/lessons, /api/lessons/{id};
+                         POST /api/lessons/generate (question, notes, base64 files in JSON)
+  app/config.py          Env settings; reads backend/.env (git-ignored) for GEMINI_API_KEY
+  app/generation/        Model access, kept independent of the rest:
+    providers.py           LessonModel protocol + GeminiProvider (HTTPS, model fallback chain,
+                           one retry on 500/503; 429 → next model; 401/403 → "bad key")
+    schema.py              Lesson schema as the model sees it (min 3 scenes) + Gemini adaptation
+                           (const → enum, oneOf → anyOf, no discriminator)
+    prompt.py              Instructions (generic across subjects; graph only for quadratic)
+    service.py             generate → validate → retry with errors → assign id → save
+  data/lessons/          Lesson documents (JSON, camelCase keys); generated ones are git-ignored
+  tests/                 pytest: schema, API, generation pipeline (fake model, no network)
 frontend/ (React + TypeScript + Vite)
   src/lesson/types.ts    TS mirror of the schema (keep it in sync by hand)
-  src/lesson/api.ts      fetches /api/lessons/{id} (Vite proxies /api to :8000)
+  src/lesson/api.ts      fetchLesson + generateLesson (Vite proxies /api to :8000)
+  src/create/            CreateLesson page: question, file picker/drop zone, clipboard paste,
+                         notes, progress + Stop, errors
   src/player/            LessonPlayer layout; flow.ts (pure navigation/auto-play/resume rules) +
                          useLessonFlow (timer, localStorage, URL sync); SceneStepper, Transcript,
                          SourcePanel, EndState
@@ -67,10 +86,13 @@ Scene types:
   defines the slider, and each step sets the parameter `value`. The curve is computed in code and drawn as SVG.
 - `practice`: multiple choice with a `feedback` explanation for every choice.
 
-Planned module boundaries (not built yet). Keep each one independent:
-- model access (Ollama) → produces lesson JSON only, validated by `Lesson`
-- document extraction (study materials → `sources` excerpts)
-- narration (Kokoro TTS: step narration → audio files)
+Module boundaries. Keep each one independent:
+- model access (`app/generation/`, built): the `LessonModel` protocol, implemented by
+  `GeminiProvider`. It produces lesson JSON only, which is validated by `Lesson`. Swapping
+  providers (e.g. back to Ollama) means a new class behind the same protocol.
+- document extraction: for now Gemini reads the files directly and writes the `sources`
+  excerpts itself. There's no separate extraction step.
+- narration (Kokoro TTS: step narration → audio files; not built yet)
 - rendering (frontend, consumes validated lessons only)
 
 ## Constraints (do not violate)
@@ -81,7 +103,12 @@ Planned module boundaries (not built yet). Keep each one independent:
 - Validate every lesson against `Lesson` (Pydantic, `extra="forbid"`) before serving it.
 - Math graphs are computed from parameters in code. Never use generated images for graphs.
 - KaTeX runs with `trust: false`. Keep it that way, since lesson LaTeX is untrusted input.
-- Local only: Ollama for LLMs, Kokoro for TTS, local files for storage. No paid AI APIs.
+- Free only, no paid AI APIs. Lesson generation uses **Gemini's free tier**: the
+  student's uploads and question go to Google, and the Create page says so. Keep
+  the API key server-side only, in `backend/.env`, sent in the `x-goog-api-key`
+  header (never in a URL, the frontend, logs or git). Kokoro (local) for TTS, local files for storage.
+- Model output is untrusted: validate it, never trust its `id` (the server assigns
+  ids), and keep the graph registry the only source of graph behaviour.
 - Accessibility: native controls, labelled inputs, visible focus, `aria-live`
   for feedback, honour `prefers-reduced-motion`. Keyboard shortcuts must not
   fire while focus is in a form control.
@@ -107,6 +134,11 @@ python -m venv .venv
 .venv\Scripts\python -m pytest -q
 ```
 
+Lesson generation needs a free Gemini API key (https://aistudio.google.com/apikey) in
+`backend/.env` as `GEMINI_API_KEY=...`. Restart the backend after adding it; without a key,
+`POST /api/lessons/generate` returns 503 with setup advice. An optional `GEMINI_MODELS`
+(comma-separated) overrides the fallback chain in `app/config.py`. Tests never call Gemini.
+
 Frontend (run from `frontend/`):
 ```
 npm install
@@ -116,8 +148,9 @@ npm run typecheck   # tsc, strict
 npm run build       # typecheck + production build
 ```
 
-URL options: `?lesson=<id>` picks a lesson (default `quadratic-parameter`).
-`?scene=<n>&step=<m>` opens that position, counting from 1. Saved progress lives
+URL options: the bare URL is the Create page. `?lesson=<id>` opens a lesson in the
+player (the sample is `?lesson=quadratic-parameter`; generated lessons get
+`<title-slug>-<6 hex>` ids). `?scene=<n>&step=<m>` opens that position, counting from 1. Saved progress lives
 in localStorage under `visual-tutor:lesson:<id>`. Use "Restart lesson" or clear
 site data to reset it.
 
@@ -127,6 +160,11 @@ site data to reset it.
   for a file that isn't valid JSON or fails the schema. The 422 body is
   `{"detail": ..., "errors": [{"loc": "scenes.1.steps.0.latex", "msg": ...}]}`,
   with JSON-style paths (scene-type tags stripped).
+- **Generation:** `POST /api/lessons/generate` returns 400 (no notes or files,
+  bad base64), 415 (file type), 413 (over 18 MB total), 503 (no key, bad key,
+  Gemini unreachable or every model busy) and 502 with `errors` when the model's
+  lesson still fails validation after the retry. The Create page shows the
+  `detail` (and `errors` under a disclosure) and keeps the student's inputs.
 - **Frontend:** `fetchLesson` turns every failure into a `LessonLoadError` with a
   `kind` (`not-found`, `invalid`, `unsupported`, `offline`, `timeout` after 15s,
   `server`). `App.tsx` shows a student-facing `StatusScreen` for each kind, with
@@ -148,3 +186,15 @@ site data to reset it.
   while the Vite dev server is running. Vite can pick up the half-written file
   and keep serving that broken module until the file changes again.
 - pytest prints a Starlette deprecation warning about `httpx` in TestClient. It's harmless.
+- Gemini's free tier often answers 503 "high demand". The provider retries once and
+  then falls through the model chain; a full lesson takes roughly 5-30 s.
+- Gemini rejects the whole request with a bare "400 Request contains an invalid
+  argument" when the `scenes` array has `maxItems` ≥ 5. So the schema sent to it has
+  only `minItems: 3`, and "at most 6 scenes" is asked for in the prompt.
+- Default model order is 3.6-flash → 3.8-flash → 3.5-flash-lite. 3.8-flash is usually at
+  capacity and can exceed the 120 s timeout when it does answer.
+- Generation steps (each model tried, HTTP errors with Gemini's message, timings,
+  validation failures) are logged to the uvicorn terminal; the key never is.
+- Gemini ignores JSON Schema `const`, so `schema.for_gemini` rewrites it to a one-value
+  `enum`. Without that it invents graph functions like `"a * x^2"`.
+- Uploads travel as base64 JSON, not multipart, to avoid adding `python-multipart`.

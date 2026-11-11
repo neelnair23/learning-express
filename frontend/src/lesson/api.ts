@@ -61,3 +61,84 @@ export async function fetchLesson(id: string, signal?: AbortSignal): Promise<Les
   }
   return lesson;
 }
+
+// --- generation ------------------------------------------------------------------
+
+/** What the backend's generate endpoint accepts (mirrors app/main.py). */
+export const ACCEPTED_TYPES = [
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "text/plain",
+  "text/markdown",
+];
+export const MAX_UPLOAD_BYTES = 18 * 1024 * 1024;
+
+export interface GeneratedLesson {
+  id: string;
+  title: string;
+  model: string;
+}
+
+export class GenerateError extends Error {
+  constructor(
+    message: string,
+    readonly details: string[] = [],
+  ) {
+    super(message);
+    this.name = "GenerateError";
+  }
+}
+
+/** Browsers report .md files as "" or text/x-markdown; normalise to what the backend accepts. */
+export function mimeTypeOf(file: File): string {
+  const type = file.type.toLowerCase();
+  if (type) return type === "text/x-markdown" ? "text/markdown" : type;
+  if (/\.md$|\.markdown$/i.test(file.name)) return "text/markdown";
+  if (/\.txt$/i.test(file.name)) return "text/plain";
+  return "application/octet-stream";
+}
+
+function base64Of(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",", 2)[1] ?? "");
+    reader.onerror = () => reject(new GenerateError(`Couldn't read “${file.name}”.`));
+    reader.readAsDataURL(file);
+  });
+}
+
+/** Send a question + materials; the backend generates, validates and saves the lesson. */
+export async function generateLesson(
+  input: { question: string; notes: string; files: File[] },
+  signal?: AbortSignal,
+): Promise<GeneratedLesson> {
+  const files = await Promise.all(
+    input.files.map(async (f) => ({ name: f.name, mimeType: mimeTypeOf(f), data: await base64Of(f) })),
+  );
+  let res: Response;
+  try {
+    res = await fetch("/api/lessons/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: input.question, notes: input.notes, files }),
+      signal,
+    });
+  } catch (err) {
+    if (signal?.aborted) throw err;
+    throw new GenerateError("Couldn't reach the lesson server. Make sure it's running, then try again.");
+  }
+  const body = (await res.json().catch(() => ({}))) as {
+    detail?: unknown;
+    errors?: string[];
+  } & Partial<GeneratedLesson>;
+  if (!res.ok) {
+    const detail = typeof body.detail === "string" ? body.detail : `The lesson server had a problem (HTTP ${res.status}).`;
+    throw new GenerateError(detail, Array.isArray(body.errors) ? body.errors : []);
+  }
+  if (!body.id) throw new GenerateError("The lesson server didn't return a lesson.");
+  return { id: body.id, title: body.title ?? "", model: body.model ?? "" };
+}
