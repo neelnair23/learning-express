@@ -173,7 +173,13 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px 24px 56px; }
 .plate { padding: 28px; align-self: stretch; display: flex; flex-direction: column; min-width: 0; }  /* one dominant field: never shorter than the panel */
 .plate > .stops { flex: 1; }
 .plate > .departure, .plate > .end-state { flex: 1; display: flex; flex-direction: column; }
-.panel { position: sticky; top: 20px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; }
+.panel { position: sticky; top: 20px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; container-type: inline-size; }
+/* A narrow panel (e.g. 1024px windows) can't fit Back / Continue / Auto-play with labels:
+   Continue keeps its words, Auto-play keeps its icon and its accessible name. */
+@container (max-width: 420px) {
+  .controls .toggle { padding: 0 0.9rem; }
+  .toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 #scene-title { font: 700 2.1rem/1.05 "Barlow Condensed", sans-serif; letter-spacing: -0.005em; text-wrap: balance; }
 @media (max-width: 900px) {
   main { padding: 20px 16px 40px; }
@@ -322,7 +328,10 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
 .curve.reference { stroke: var(--line-cobalt); stroke-width: 2.5; stroke-dasharray: 7 6; }
 .marker { fill: var(--plate); stroke: var(--ink); stroke-width: 3; }
 .marker-guide { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 4; }
-.graph .marker-label { fill: var(--ink); font: 700 15px "Barlow Condensed", sans-serif; }
+.graph .marker-label {
+  fill: var(--ink); font: 700 15px "Barlow Condensed", sans-serif;
+  paint-order: stroke; stroke: var(--plate); stroke-width: 5px; stroke-linejoin: round;   /* halo off the curve */
+}
 .graph-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 28px; align-items: end; }
 @media (max-width: 560px) { .graph-side { grid-template-columns: 1fr; } }
 .legend { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
@@ -397,4 +406,5 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
   .stops li::before, .step-ticks li::after { background: CanvasText; }
   .swatch.reference { background: none; border-top: 3px dashed CanvasText; height: 0; }
   .locator { border: 1px solid CanvasText; }
+  .stops li.terminus::after { background: CanvasText; }
 }

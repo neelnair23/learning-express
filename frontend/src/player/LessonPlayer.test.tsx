@@ -192,6 +192,7 @@ describe("graph and practice state", () => {
     await user.click(screen.getByLabelText("Wider and opens upward"));
     await user.click(check);
     expect(screen.getByRole("status")).toHaveTextContent(/Not quite.*narrower/);
+    expect(screen.getByRole("button", { name: "Check answer" })).toBeDisabled(); // nothing new to check
     await user.click(screen.getByLabelText("Narrower and opens downward"));
     expect(screen.getByRole("status")).toHaveTextContent("");
     await user.click(screen.getByRole("button", { name: "Check answer" }));

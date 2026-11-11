@@ -232,7 +232,7 @@ Responsive steps:
 - **900px and below:** the stage collapses to one column with a 20px gap, plate and panel padding drop to 20px, gutters to 16px, and the panel stops being sticky. The Back / Continue / Auto-play row becomes a bar fixed to the viewport bottom (plate background, 2px line-scarlet top rule, safe-area padding), and `main` reserves matching bottom padding so nothing hides under it.
 - **760px and below:** the masthead row becomes title-under-wordmark; station names hide and stops show numbers, with the current scene's name on its own centred line beneath the route.
 - **560px and below:** the graph's slider and readout stack.
-- **480px and below:** in the fixed bar, Auto-play goes icon-only (its label stays as visually-hidden text, so the accessible name is unchanged) so Continue keeps its width.
+- **480px and below, or whenever the panel is narrower than 420px** (a container query, e.g. 1024px windows): Auto-play goes icon-only (its label stays as visually-hidden text, so the accessible name is unchanged) so Continue keeps its width.
 
 ## Elevation & Depth
 

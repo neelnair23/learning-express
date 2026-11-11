@@ -8,7 +8,6 @@ import {
   makeReducer,
   restore,
   serialize,
-  skippedPractice,
   type FlowAction,
   type FlowState,
 } from "./flow";
@@ -117,12 +116,12 @@ describe("auto-play", () => {
 });
 
 describe("practice", () => {
-  it("can be skipped and reports it", () => {
+  it("can be skipped: Finish works without an answer, and an answer is kept once checked", () => {
     let s = run(started(), { type: "goToScene", index: 3 }, ...cont(1));
     expect(s.finished).toBe(true);
-    expect(skippedPractice(lesson, s)).toEqual([3]);
+    expect(s.practice.check).toBeUndefined();
     s = run(s, { type: "setPractice", sceneId: "check", state: { selected: 0, checked: true } });
-    expect(skippedPractice(lesson, s)).toEqual([]);
+    expect(s.practice.check).toEqual({ selected: 0, checked: true });
   });
 });
 

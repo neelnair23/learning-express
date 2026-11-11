@@ -241,8 +241,3 @@ export function initialState(lesson: Lesson, saved: string | null, urlPosition?:
   // Entering from a link counts as arriving, so a student's slider value is kept.
   return moveTo(lesson, { ...base, finished: true }, scene, step);
 }
-
-/** Practice scenes the student never checked an answer for. */
-export function skippedPractice(lesson: Lesson, state: FlowState): number[] {
-  return lesson.scenes.flatMap((s, i) => (s.type === "practice" && !state.practice[s.id]?.checked ? [i] : []));
-}

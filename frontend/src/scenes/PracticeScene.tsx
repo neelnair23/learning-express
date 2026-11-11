@@ -35,7 +35,8 @@ export function PracticeScene({ scene, state, onChange }: Props) {
           </label>
         ))}
       </fieldset>
-      <button type="submit" className="secondary" disabled={selected === null}>
+      {/* Nothing new to check until the answer changes. */}
+      <button type="submit" className="secondary" disabled={selected === null || checked}>
         Check answer
       </button>
       <div role="status" aria-live="polite" className="feedback-region">

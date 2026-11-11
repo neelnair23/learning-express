@@ -87,7 +87,7 @@ export function GraphScene({ scene, value: target, onChange }: Props) {
         className="graph"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Graph of y = ${formatNumber(shown)} x squared. ${describe(shown, referenceValue)}`}
+        aria-label={`Graph of ${fn.spoken(shown)}. ${describe(shown, referenceValue)}`}
       >
         <defs>
           <clipPath id={clipId}>
@@ -125,7 +125,14 @@ export function GraphScene({ scene, value: target, onChange }: Props) {
             <>
               <line className="marker-guide" x1={sx(1)} x2={sx(1)} y1={sy(0)} y2={sy(markerY)} />
               <circle className="marker" cx={sx(1)} cy={sy(markerY)} r={5} />
-              <text className="marker-label" x={sx(1) + 9} y={sy(markerY) + (markerY >= 0 ? -6 : 16)}>
+              {/* Inside the bowl, away from the x-axis: up-left of the point when a ≥ 0,
+                  down-left when a < 0. Haloed in the plate colour so it never sits on a stroke. */}
+              <text
+                className="marker-label"
+                x={sx(1) - 10}
+                y={sy(markerY) + (markerY >= 0 ? -9 : 19)}
+                textAnchor="end"
+              >
                 (1, {formatNumber(shown)})
               </text>
             </>
@@ -137,13 +144,13 @@ export function GraphScene({ scene, value: target, onChange }: Props) {
         <ul className="legend" aria-label="Legend">
           <li>
             <span className="swatch main" aria-hidden="true" />
-            <Tex latex={`y = ${coefTex(shown)}x^2`} />
+            <Tex latex={fn.equation(shown)} />
             {shown === referenceValue && <span className="muted">(same as reference)</span>}
           </li>
           {referenceValue != null && shown !== referenceValue && (
             <li>
               <span className="swatch reference" aria-hidden="true" />
-              <Tex latex={`y = ${coefTex(referenceValue)}x^2`} />
+              <Tex latex={fn.equation(referenceValue)} />
               <span className="muted">(reference)</span>
             </li>
           )}
@@ -182,11 +189,6 @@ export function GraphScene({ scene, value: target, onChange }: Props) {
       </div>
     </div>
   );
-}
-
-/** Coefficient as LaTeX: 1 -> "", -1 -> "-", 2.5 -> "2.5\,". */
-function coefTex(v: number): string {
-  return v === 1 ? "" : v === -1 ? "-" : `${formatNumber(v)}\\,`;
 }
 
 function range(from: number, to: number, step: number): number[] {
