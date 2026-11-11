@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from .lesson_schema import Lesson
 
 DEFAULT_LESSON_DIR = Path(__file__).resolve().parent.parent / "data" / "lessons"
@@ -14,6 +16,31 @@ _SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 class LessonNotFound(Exception):
     pass
+
+
+class LessonInvalid(Exception):
+    """The lesson file exists but isn't a valid lesson (bad JSON or schema errors)."""
+
+    def __init__(self, lesson_id: str, errors: list[dict[str, str]]) -> None:
+        super().__init__(f"lesson {lesson_id!r} is invalid")
+        self.lesson_id = lesson_id
+        self.errors = errors
+
+
+# Pydantic puts the discriminated-union tag into error paths
+# ("scenes.0.explanation.steps..."); lesson authors think in JSON paths.
+_SCENE_TAGS = {"explanation", "equations", "graph", "practice"}
+
+
+def _describe(err: ValidationError) -> list[dict[str, str]]:
+    # "scenes.2.steps.0.durationMs" style locations, matching the JSON keys.
+    out = []
+    for e in err.errors(include_url=False):
+        loc = list(e["loc"])
+        if len(loc) > 2 and loc[0] == "scenes" and isinstance(loc[1], int) and loc[2] in _SCENE_TAGS:
+            del loc[2]
+        out.append({"loc": ".".join(str(part) for part in loc), "msg": e["msg"]})
+    return out
 
 
 class LessonStore:
@@ -30,5 +57,11 @@ class LessonStore:
         path = self.root / f"{lesson_id}.json"
         if not path.is_file():
             raise LessonNotFound(lesson_id)
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return Lesson.model_validate(data)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise LessonInvalid(lesson_id, [{"loc": "(file)", "msg": f"Not valid JSON: {exc}"}]) from None
+        try:
+            return Lesson.model_validate(data)
+        except ValidationError as exc:
+            raise LessonInvalid(lesson_id, _describe(exc)) from None

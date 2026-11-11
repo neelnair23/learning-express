@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "id": "stress-test",
+  "title": "A synthetic stress-test lesson with a long title — ünïcödé 📈",
+  "subject": "Ünusual subject",
+  "concept": "Every layout path under worst-case content (synthetic)",
+  "sources": [
+    {
+      "id": "src-1",
+      "title": "Synthetic course reader: Functions, transformations and the very long subtitle of chapter 1",
+      "locator": "Chapter 1, section 1.3, pages 10–17",
+      "excerpt": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+    },
+    {
+      "id": "src-2",
+      "title": "Synthetic course reader: Functions, transformations and the very long subtitle of chapter 2",
+      "locator": "Chapter 2, section 2.4, pages 20–27",
+      "excerpt": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+    },
+    {
+      "id": "src-3",
+      "title": "Synthetic course reader: Functions, transformations and the very long subtitle of chapter 3",
+      "locator": "Chapter 3, section 3.5, pages 30–37",
+      "excerpt": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+    },
+    {
+      "id": "src-4",
+      "title": "Synthetic course reader: Functions, transformations and the very long subtitle of chapter 4",
+      "locator": "Chapter 4, section 4.6, pages 40–47",
+      "excerpt": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+    },
+    {
+      "id": "src-5",
+      "title": "Synthetic course reader: Functions, transformations and the very long subtitle of chapter 5",
+      "locator": "Chapter 5, section 5.7, pages 50–57",
+      "excerpt": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+    },
+    {
+      "id": "src-6",
+      "title": "Synthetic course reader: Functions, transformations and the very long subtitle of chapter 6",
+      "locator": "Chapter 6, section 6.8, pages 60–67",
+      "excerpt": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+    },
+    {
+      "id": "src-7",
+      "title": "Synthetic course reader: Functions, transformations and the very long subtitle of chapter 7",
+      "locator": "Chapter 7, section 7.9, pages 70–77",
+      "excerpt": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1-explanation",
+      "type": "explanation",
+      "title": "A deliberately long scene title that keeps going to test how stations, headings and tabs cope",
+      "sourceRefs": [
+        "src-1",
+        "src-2",
+        "src-3"
+      ],
+      "steps": [
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 3000,
+          "segments": [
+            {
+              "text": "Paragraph 1: "
+            },
+            {
+              "text": "a highlighted phrase that is itself fairly long",
+              "highlight": true
+            },
+            {
+              "text": " Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+            }
+          ]
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 3000,
+          "segments": [
+            {
+              "text": "Paragraph 2: "
+            },
+            {
+              "text": "a highlighted phrase that is itself fairly long",
+              "highlight": true
+            },
+            {
+              "text": " Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+            }
+          ]
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 3000,
+          "segments": [
+            {
+              "text": "Paragraph 3: "
+            },
+            {
+              "text": "a highlighted phrase that is itself fairly long",
+              "highlight": true
+            },
+            {
+              "text": " Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+            }
+          ]
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 3000,
+          "segments": [
+            {
+              "text": "Paragraph 4: "
+            },
+            {
+              "text": "a highlighted phrase that is itself fairly long",
+              "highlight": true
+            },
+            {
+              "text": " Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+            }
+          ]
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 3000,
+          "segments": [
+            {
+              "text": "Paragraph 5: "
+            },
+            {
+              "text": "a highlighted phrase that is itself fairly long",
+              "highlight": true
+            },
+            {
+              "text": " Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+            }
+          ]
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 3000,
+          "segments": [
+            {
+              "text": "Paragraph 6: "
+            },
+            {
+              "text": "a highlighted phrase that is itself fairly long",
+              "highlight": true
+            },
+            {
+              "text": " Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-equations",
+      "type": "equations",
+      "title": "Very wide derivation",
+      "sourceRefs": [
+        "src-4"
+      ],
+      "steps": [
+        {
+          "narration": "Start.",
+          "durationMs": 2000,
+          "latex": "y = a x^2"
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 2000,
+          "latex": "\\sum_{k=1}^{n} \\left( a_k x_k^2 + b_k x_k + c_k \\right) = \\frac{1}{2} x^{1} + \\frac{2}{3} x^{2} + \\frac{3}{4} x^{3} + \\frac{4}{5} x^{4} + \\frac{5}{6} x^{5} + \\frac{6}{7} x^{6} + \\frac{7}{8} x^{7} + \\frac{8}{9} x^{8} + \\frac{9}{10} x^{9} + \\frac{10}{11} x^{10} + \\frac{11}{12} x^{11} + \\frac{12}{13} x^{12} + \\frac{13}{14} x^{13} + \\frac{14}{15} x^{14} + \\frac{15}{16} x^{15}",
+          "note": "A note under a very wide equation that should scroll sideways inside its stop."
+        },
+        {
+          "narration": "Finish.",
+          "durationMs": 2000,
+          "latex": "\\Rightarrow\\; y = 4a"
+        }
+      ]
+    },
+    {
+      "id": "s3-graph",
+      "type": "graph",
+      "title": "Graph with long narration",
+      "sourceRefs": [
+        "src-5"
+      ],
+      "function": "quadratic",
+      "parameter": {
+        "name": "a",
+        "label": "Coefficient a (a deliberately long slider label)",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "initial": 1
+      },
+      "xRange": [
+        -4,
+        4
+      ],
+      "yRange": [
+        -8,
+        8
+      ],
+      "referenceValue": 1,
+      "steps": [
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 2000,
+          "value": 1
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 2000,
+          "value": 3
+        },
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 2000,
+          "value": -2
+        }
+      ]
+    },
+    {
+      "id": "s4-uncited",
+      "type": "explanation",
+      "title": "A scene that cites none of your notes",
+      "sourceRefs": [],
+      "steps": [
+        {
+          "narration": "No sources here.",
+          "durationMs": 2000,
+          "segments": [
+            {
+              "text": "This scene has no source references."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-extra",
+      "type": "explanation",
+      "title": "Extra station 5 — 🚉 with emoji",
+      "sourceRefs": [
+        "src-6"
+      ],
+      "steps": [
+        {
+          "narration": "Short.",
+          "durationMs": 2000,
+          "segments": [
+            {
+              "text": "Short scene 5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-extra",
+      "type": "explanation",
+      "title": "Extra station 6 — 🚉 with emoji",
+      "sourceRefs": [
+        "src-6"
+      ],
+      "steps": [
+        {
+          "narration": "Short.",
+          "durationMs": 2000,
+          "segments": [
+            {
+              "text": "Short scene 6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7-extra",
+      "type": "explanation",
+      "title": "Extra station 7 — 🚉 with emoji",
+      "sourceRefs": [
+        "src-6"
+      ],
+      "steps": [
+        {
+          "narration": "Short.",
+          "durationMs": 2000,
+          "segments": [
+            {
+              "text": "Short scene 7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8-practice",
+      "type": "practice",
+      "title": "Practice with six long choices",
+      "sourceRefs": [
+        "src-7",
+        "src-1"
+      ],
+      "prompt": "Which of these deliberately long statements about the parabola y = ax² is true? Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+      "choices": [
+        {
+          "text": "Choice 1: a long answer option that wraps onto a second line on narrow screens",
+          "feedback": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+        },
+        {
+          "text": "Choice 2: a long answer option that wraps onto a second line on narrow screens",
+          "feedback": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+        },
+        {
+          "text": "Choice 3: a long answer option that wraps onto a second line on narrow screens",
+          "feedback": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+        },
+        {
+          "text": "Choice 4: a long answer option that wraps onto a second line on narrow screens",
+          "feedback": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+        },
+        {
+          "text": "Choice 5: a long answer option that wraps onto a second line on narrow screens",
+          "feedback": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+        },
+        {
+          "text": "Choice 6: a long answer option that wraps onto a second line on narrow screens",
+          "feedback": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈."
+        }
+      ],
+      "correctIndex": 3,
+      "steps": [
+        {
+          "narration": "Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈. Synthetic stress text: this sentence is intentionally long so the layout has to wrap it across many lines, keep the measure readable, and never push controls out of reach — même avec des accents, ünïcödé, and an emoji 📈.",
+          "durationMs": 2000
+        }
+      ]
+    }
+  ]
+}

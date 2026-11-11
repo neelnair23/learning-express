@@ -1,18 +1,38 @@
-import { useEffect, useState } from "react";
-import { fetchLesson } from "./lesson/api";
+import { useCallback, useEffect, useState } from "react";
+import { fetchLesson, LessonLoadError, type LoadFailure } from "./lesson/api";
 import type { Lesson } from "./lesson/types";
 import type { Position } from "./player/flow";
+import { LessonErrorBoundary } from "./player/LessonErrorBoundary";
 import { LessonPlayer } from "./player/LessonPlayer";
+import { StatusScreen } from "./StatusScreen";
 
 const DEFAULT_LESSON = "quadratic-parameter";
 
-type State = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; lesson: Lesson };
+type State =
+  | { status: "loading" }
+  | { status: "error"; kind: LoadFailure; message: string; details: string[] }
+  | { status: "ready"; lesson: Lesson };
+
+/** What the student can do about each failure. */
+const ADVICE: Record<LoadFailure, string> = {
+  "not-found": "Check the link, or open the sample lesson instead.",
+  invalid: "The file needs fixing before it can be shown. The problems are listed below.",
+  unsupported: "Update Visual Tutor, then try again.",
+  offline: "Make sure the Visual Tutor lesson server is running on this computer, then try again.",
+  timeout: "The lesson server may be busy. Try again in a moment.",
+  server: "Try again. If it keeps happening, restart the lesson server.",
+};
 
 export function App() {
   const params = new URLSearchParams(window.location.search);
   const lessonId = params.get("lesson") ?? DEFAULT_LESSON;
   const urlPosition = readUrlPosition(params);
   const [state, setState] = useState<State>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => {
+    setState({ status: "loading" });
+    setAttempt((n) => n + 1);
+  }, []);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -20,20 +40,63 @@ export function App() {
       .then((lesson) => setState({ status: "ready", lesson }))
       .catch((err: unknown) => {
         if (ctrl.signal.aborted) return;
-        setState({ status: "error", message: err instanceof Error ? err.message : String(err) });
+        if (err instanceof LessonLoadError) {
+          setState({ status: "error", kind: err.kind, message: err.message, details: err.details });
+        } else {
+          setState({ status: "error", kind: "server", message: "Something went wrong opening this lesson.", details: [] });
+        }
       });
     return () => ctrl.abort();
-  }, [lessonId]);
+  }, [lessonId, attempt]);
 
-  if (state.status === "loading") return <p className="status-msg">Loading lesson…</p>;
-  if (state.status === "error")
+  if (state.status === "loading") {
     return (
-      <div className="status-msg" role="alert">
-        <p>{state.message}</p>
-        <p className="muted">Is the backend running on http://127.0.0.1:8000? See README.md.</p>
-      </div>
+      <StatusScreen title="Opening your lesson…" busy>
+        <p className="status-lead">Fetching it from the lesson server on this computer.</p>
+      </StatusScreen>
     );
-  return <LessonPlayer lesson={state.lesson} urlPosition={urlPosition} />;
+  }
+
+  if (state.status === "error") {
+    return (
+      <StatusScreen title="This lesson couldn't be opened">
+        <div role="alert">
+          <p className="status-lead">{state.message}</p>
+          <p className="status-advice">{ADVICE[state.kind]}</p>
+        </div>
+        {state.details.length > 0 && (
+          <details className="status-details">
+            <summary>What failed ({state.details.length})</summary>
+            <ul>
+              {state.details.map((d, i) => (
+                <li key={i}>
+                  <code>{d}</code>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <div className="status-actions">
+          {state.kind !== "not-found" && state.kind !== "invalid" && (
+            <button type="button" className="primary" onClick={retry}>
+              Try again
+            </button>
+          )}
+          {lessonId !== DEFAULT_LESSON && (
+            <a className="button-link" href="/">
+              Open the sample lesson
+            </a>
+          )}
+        </div>
+      </StatusScreen>
+    );
+  }
+
+  return (
+    <LessonErrorBoundary lessonId={state.lesson.id}>
+      <LessonPlayer lesson={state.lesson} urlPosition={urlPosition} />
+    </LessonErrorBoundary>
+  );
 }
 
 /** ?scene=&step= are 1-based; absent or invalid means "no URL position". */

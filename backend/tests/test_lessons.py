@@ -69,3 +69,40 @@ def _scene(data, type_):
 def test_invalid_lessons_are_rejected(mutation):
     with pytest.raises(ValidationError):
         Lesson.model_validate(_mutate(mutation))
+
+
+# --- error responses ------------------------------------------------------------
+
+FIXTURES = __import__("pathlib").Path(__file__).parent / "fixtures"
+
+
+def test_stress_fixture_validates():
+    # The worst-case lesson the frontend is hardened against must itself be a valid lesson.
+    Lesson.model_validate(json.loads((FIXTURES / "stress-lesson.json").read_text(encoding="utf-8")))
+
+
+@pytest.fixture
+def temp_store(tmp_path, monkeypatch):
+    import app.main as main
+    from app.lesson_store import LessonStore
+
+    monkeypatch.setattr(main, "store", LessonStore(tmp_path))
+    return tmp_path
+
+
+def test_invalid_lesson_returns_422_with_field_errors(temp_store):
+    data = sample()
+    data["scenes"][0]["steps"][0]["durationMs"] = 5
+    (temp_store / "broken.json").write_text(json.dumps(data), encoding="utf-8")
+    res = client.get("/api/lessons/broken")
+    assert res.status_code == 422
+    body = res.json()
+    assert body["detail"] == "Lesson failed validation"
+    assert {"loc": "scenes.0.steps.0.durationMs", "msg": "Input should be greater than or equal to 500"} in body["errors"]
+
+
+def test_malformed_json_returns_422(temp_store):
+    (temp_store / "garbled.json").write_text("{ not json", encoding="utf-8")
+    res = client.get("/api/lessons/garbled")
+    assert res.status_code == 422
+    assert res.json()["errors"][0]["loc"] == "(file)"

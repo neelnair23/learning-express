@@ -117,8 +117,30 @@ URL options: `?lesson=<id>` picks a lesson (default `quadratic-parameter`).
 in localStorage under `visual-tutor:lesson:<id>`. Use "Restart lesson" or clear
 site data to reset it.
 
+## Failure handling
+
+- **Backend:** `GET /api/lessons/{id}` returns 404 for unknown ids and **422**
+  for a file that isn't valid JSON or fails the schema. The 422 body is
+  `{"detail": ..., "errors": [{"loc": "scenes.1.steps.0.latex", "msg": ...}]}`,
+  with JSON-style paths (scene-type tags stripped).
+- **Frontend:** `fetchLesson` turns every failure into a `LessonLoadError` with a
+  `kind` (`not-found`, `invalid`, `unsupported`, `offline`, `timeout` after 15s,
+  `server`). `App.tsx` shows a student-facing `StatusScreen` for each kind, with
+  advice, the validator's field errors, and Try again where retrying can help.
+  `LessonErrorBoundary` catches render crashes and offers "Start this lesson
+  over", which clears that lesson's saved state.
+- **Stress fixture:** `backend/tests/fixtures/stress-lesson.json` is a synthetic
+  worst-case lesson: 8 scenes, near-limit text, a very wide equation, 6
+  choices, an uncited scene, unicode and emoji. pytest validates it, and
+  `frontend/src/player/stress.test.tsx` renders it. To eyeball it, copy it to
+  `backend/data/lessons/stress-test.json`, open `?lesson=stress-test`, then
+  delete the copy.
+
 ## Gotchas
 
 - Vite listens on `localhost` (may be IPv6 `::1`), so `curl 127.0.0.1:5173` fails. Use `localhost`.
-- The frontend test imports the sample lesson JSON straight from `backend/data/`.
+- The frontend tests import lesson JSON straight from `backend/data/` and `backend/tests/fixtures/`.
+- Don't write source files with a non-atomic shell redirect (`cat > file`)
+  while the Vite dev server is running. Vite can pick up the half-written file
+  and keep serving that broken module until the file changes again.
 - pytest prints a Starlette deprecation warning about `httpx` in TestClient. It's harmless.

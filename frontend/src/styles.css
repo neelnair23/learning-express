@@ -72,7 +72,21 @@ button, input { font: inherit; color: inherit; }
 }
 .muted { color: var(--ink-2); }
 .icon { width: 1.15em; height: 1.15em; flex: none; }
-.status-msg { max-width: 40rem; margin: 4rem auto; padding: 0 1rem; }
+/* Loading and error screens: the masthead plus one plate. */
+.status-plate { max-width: 44rem; margin: 0 auto; padding: 32px; }
+.status-plate h1 { font: 700 2.1rem/1.1 "Barlow Condensed", sans-serif; text-wrap: balance; }
+.status-lead { margin-top: 0.75rem; font-size: 1.15rem; }
+.status-advice { margin-top: 0.5rem; color: var(--ink-2); }
+.status-details { margin-top: 1.25rem; border-top: 2px solid var(--line-cobalt); padding-top: 12px; }
+.status-details summary { cursor: pointer; width: fit-content; font: 600 0.9rem/1.2 "Barlow Condensed", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.status-details ul { margin: 10px 0 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.status-details code { font-size: 0.85rem; overflow-wrap: anywhere; }
+.status-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+a.button-link {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.1rem; border: 1.5px solid var(--ink); border-radius: 3px;
+  color: inherit; text-decoration: none; font: 600 1.05rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+}
+a.button-link:hover { background: var(--tint); }
 
 /* ---------- masthead: enamel band with the route ---------- */
 .masthead {
@@ -156,14 +170,14 @@ button, input { font: inherit; color: inherit; }
 main { max-width: 1280px; margin: 0 auto; padding: 28px 24px 56px; }
 .stage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); gap: 28px; align-items: start; }
 .plate, .panel { background: var(--plate); border: 1.5px solid var(--rule); border-radius: 4px; }
-.plate { padding: 28px; align-self: stretch; display: flex; flex-direction: column; }  /* one dominant field: never shorter than the panel */
+.plate { padding: 28px; align-self: stretch; display: flex; flex-direction: column; min-width: 0; }  /* one dominant field: never shorter than the panel */
 .plate > .stops { flex: 1; }
 .plate > .departure, .plate > .end-state { flex: 1; display: flex; flex-direction: column; }
 .panel { position: sticky; top: 20px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; }
 #scene-title { font: 700 2.1rem/1.05 "Barlow Condensed", sans-serif; letter-spacing: -0.005em; text-wrap: balance; }
 @media (max-width: 900px) {
   main { padding: 20px 16px 40px; }
-  .stage { grid-template-columns: 1fr; gap: 20px; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .plate { padding: 20px; }
   .panel { position: static; padding: 20px; }
   main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
@@ -257,7 +271,7 @@ button.link:hover { text-decoration-thickness: 2px; }
    Reached stops are filled, the current one wears the amber interchange ring,
    stops still ahead stay on the line (dimmed) so the route runs the plate's height. */
 .stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.stops li { position: relative; padding: 0.35rem 0 1.1rem 2.6rem; color: var(--ink-2); }
+.stops li { position: relative; min-width: 0; padding: 0.35rem 0 1.1rem 2.6rem; color: var(--ink-2); }
 .stops li::before {
   content: ""; position: absolute; left: 0.8rem; top: 0; bottom: 0; width: 4px;
   transform: translateX(-50%); background: var(--line-cobalt);
@@ -283,7 +297,16 @@ button.link:hover { text-decoration-thickness: 2px; }
 mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 -2px 0 var(--mark-line); padding: 0 0.2em; border-radius: 3px; font-weight: 600; }
 .explanation li:not(.current) mark { background: none; color: inherit; box-shadow: none; padding: 0; }
 
-.equations .katex-display { margin: 0.2rem 0; font-size: 1.4rem; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.equations .katex-display {
+  margin: 0.2rem 0; font-size: 1.4rem; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0;
+  /* Scroll shadows: an edge darkens only when there is more equation beyond it. */
+  background:
+    linear-gradient(to right, var(--plate) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--plate) 40%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(11 18 48 / 0.22), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(11 18 48 / 0.22), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+.equations .katex-display[tabindex]:focus-visible { outline-offset: 0; }
 .equations .katex-display > .katex { text-align: left; }
 .equations .note { font-size: 1rem; color: var(--ink-2); }
 .equations li.current .note { color: var(--ink); }
@@ -314,7 +337,7 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
 
 /* Practice: green = correct, amber = not quite (with words, never colour alone). */
 .practice fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
-.practice legend { padding: 0; margin-bottom: 1rem; font: 700 1.65rem/1.15 "Barlow Condensed", sans-serif; text-wrap: balance; }
+.practice legend { padding: 0; margin-bottom: 1rem; font: 700 clamp(1.3rem, 1.05rem + 0.9vw, 1.65rem)/1.18 "Barlow Condensed", sans-serif; text-wrap: balance; }
 .choice {
   display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; margin-bottom: 0.55rem;
   border: 1.5px solid var(--rule); border-radius: 3px; cursor: pointer; font-size: 1.05rem;
@@ -361,4 +384,17 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
 @media (prefers-reduced-motion: reduce) {
   .reveal { animation: none; }
   .stations::after, .stop { transition: none; }
+}
+
+/* Windows High Contrast / forced colors: backgrounds are dropped, so the route,
+   stops and swatches are redrawn with system colours. */
+@media (forced-colors: active) {
+  .stations::before { background: GrayText; }
+  .stations::after, .step-ticks li.passed, .step-ticks li.passed::after, .swatch { background: Highlight; }
+  .stop, .stops li::after, .step-ticks li { forced-color-adjust: none; background: Canvas; border-color: CanvasText; color: CanvasText; }
+  .station.current .stop, .stops li.current::after, .step-ticks li.here { border-color: Highlight; }
+  .stops li.passed::after { background: CanvasText; }
+  .stops li::before, .step-ticks li::after { background: CanvasText; }
+  .swatch.reference { background: none; border-top: 3px dashed CanvasText; height: 0; }
+  .locator { border: 1px solid CanvasText; }
 }
