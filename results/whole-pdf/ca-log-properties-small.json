@@ -1,0 +1,209 @@
+{
+ "case": "ca-log-properties",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 12,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 34.76,
+ "prompt_tokens": 6841,
+ "output_tokens": 4812,
+ "quotes": [
+  {
+   "id": "product-rule-src",
+   "status": "verified",
+   "score": 91.6,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "quotient-rule-src",
+   "status": "verified",
+   "score": 94.5,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "power-rule-src",
+   "status": "verified",
+   "score": 97.1,
+   "page": 3,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the unique correct answer, as applying the product rule yields log_b(x^3) + log_b(y) and applying the power rule then yields 3 log_b(x) + log_b(y).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "logarithm-rules-product-quotient-and-power-9cb5ab",
+  "title": "Logarithm Rules: Product, Quotient, and Power",
+  "subject": "Algebra",
+  "concept": "Expanding and simplifying logarithmic expressions using fundamental log rules",
+  "sources": [
+   {
+    "id": "product-rule-src",
+    "title": "Logarithmic Properties",
+    "locator": "page 3, section 6.5",
+    "excerpt": "The product rule for logarithms can be used to simplify a logarithm of a product by rewriting it as a sum of individual logarithms: log_b(MN) = log_b(M) + log_b(N) for b > 0"
+   },
+   {
+    "id": "quotient-rule-src",
+    "title": "Logarithmic Properties",
+    "locator": "page 4, section 6.5",
+    "excerpt": "The quotient rule for logarithms can be used to simplify a logarithm or a quotient by rewriting it as the difference of individual logarithms: log_b(M/N) = log_b(M) - log_b(N)"
+   },
+   {
+    "id": "power-rule-src",
+    "title": "Logarithmic Properties",
+    "locator": "page 5, section 6.5",
+    "excerpt": "The power rule for logarithms can be used to simplify the logarithm of a power by rewriting it as the product of the exponent times the logarithm of the base: log_b(M^n) = n log_b(M)"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-log-rules",
+    "title": "Overview of Logarithm Rules",
+    "sourceRefs": [
+     "product-rule-src",
+     "quotient-rule-src",
+     "power-rule-src"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Logarithms behave like exponents because a logarithm represents an exponent. Consequently, multiplying inputs inside a logarithm corresponds to adding logarithms.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Logarithms are exponents, so ",
+        "highlight": false
+       },
+       {
+        "text": "multiplying arguments corresponds to adding logarithms",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Dividing inputs inside a logarithm corresponds to subtracting the individual logarithms.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Similarly, ",
+        "highlight": false
+       },
+       {
+        "text": "dividing arguments corresponds to subtracting logarithms",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Raising an argument to a power brings that exponent out front as a multiplying factor.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Finally, ",
+        "highlight": false
+       },
+       {
+        "text": "raising an argument to a power multiplies the log by that exponent",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "algebraic-rules",
+    "title": "The Three Fundamental Logarithm Laws",
+    "sourceRefs": [
+     "product-rule-src",
+     "quotient-rule-src",
+     "power-rule-src"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The Product Rule converts the logarithm of a product into a sum of logarithms.",
+      "durationMs": 4500,
+      "latex": "\\log_b(MN) = \\log_b(M) + \\log_b(N)",
+      "note": "Product Rule"
+     },
+     {
+      "narration": "The Quotient Rule converts the logarithm of a fraction into a difference of logarithms.",
+      "durationMs": 4500,
+      "latex": "\\log_b\\left(\\frac{M}{N}\\right) = \\log_b(M) - \\log_b(N)",
+      "note": "Quotient Rule"
+     },
+     {
+      "narration": "The Power Rule brings the exponent of an argument out front as a coefficient.",
+      "durationMs": 4500,
+      "latex": "\\log_b(M^n) = n \\log_b(M)",
+      "note": "Power Rule"
+     }
+    ]
+   },
+   {
+    "id": "practice-log-rules",
+    "title": "Practice: Expanding Logarithmic Expressions",
+    "sourceRefs": [
+     "product-rule-src",
+     "power-rule-src"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following is equivalent to expanding log_b(x^3 * y) completely?",
+    "choices": [
+     {
+      "text": "3 log_b(x) + log_b(y)",
+      "feedback": "Correct! Applying the product rule gives log_b(x^3) + log_b(y), and applying the power rule gives 3 log_b(x) + log_b(y)."
+     },
+     {
+      "text": "3 log_b(x * y)",
+      "feedback": "Incorrect. The exponent 3 applies only to x, not to y."
+     },
+     {
+      "text": "log_b(3x) + log_b(y)",
+      "feedback": "Incorrect. The power rule moves the exponent 3 to become a multiplier of the logarithm, not of x."
+     },
+     {
+      "text": "log_b(x^3) * log_b(y)",
+      "feedback": "Incorrect. The logarithm of a product becomes a sum of logarithms, not a product of logarithms."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "First split the product inside the log into a sum using the product rule, then move the exponent on x to the front using the power rule.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "case": "ca-quadratic-vertex",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 19,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 44.73,
+ "prompt_tokens": 10486,
+ "output_tokens": 4417,
+ "quotes": [
+  {
+   "id": "vertex-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "vertex-formula",
+   "status": "unverified",
+   "score": 83.3,
+   "page": 3,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) correctly identifies the vertex at (2, 7) and determines that it represents a maximum because the coefficient a is negative.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-the-vertex-of-a-quadratic-function-1d915b",
+  "title": "Finding the Vertex of a Quadratic Function",
+  "subject": "Algebra",
+  "concept": "Finding the vertex of a quadratic function and interpreting its maximum or minimum value",
+  "sources": [
+   {
+    "id": "vertex-definition",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 390",
+    "excerpt": "If the parabola opens up, the vertex represents the lowest point on the graph, or the minimum value of the quadratic function. If the parabola opens down, the vertex represents the highest point on the graph, or the maximum value."
+   },
+   {
+    "id": "vertex-formula",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 393",
+    "excerpt": "The general form of a quadratic function is f(x) = ax^2 + bx + c. The vertex (h, k) is located at h = -b / (2a), k = f(h)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-explanation",
+    "title": "Understanding the Vertex",
+    "sourceRefs": [
+     "vertex-definition"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The vertex of a parabola is its turning point, representing either the maximum or minimum value of the quadratic function.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The vertex is the turning point of a parabola and represents its ",
+        "highlight": false
+       },
+       {
+        "text": "minimum or maximum value",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When the leading coefficient a is positive, the parabola opens upward and the vertex is a minimum; when a is negative, it opens downward and the vertex is a maximum.",
+      "durationMs": 6000,
+      "segments": [
+       {
+        "text": "If a > 0, the vertex is a minimum; if a < 0, the vertex is a maximum, providing the ",
+        "highlight": false
+       },
+       {
+        "text": "extreme output value",
+        "highlight": true
+       },
+       {
+        "text": " of the quadratic function.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-equations",
+    "title": "Calculating the Vertex",
+    "sourceRefs": [
+     "vertex-formula"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To find the vertex from general form, start with f(x) equals a x squared plus b x plus c.",
+      "durationMs": 4500,
+      "latex": "f(x) = ax^2 + bx + c",
+      "note": "General form of a quadratic function"
+     },
+     {
+      "narration": "Calculate the horizontal x-coordinate of the vertex, h, using negative b divided by 2a.",
+      "durationMs": 5000,
+      "latex": "h = -\\frac{b}{2a}",
+      "note": "X-coordinate of the vertex"
+     },
+     {
+      "narration": "Evaluate the function at h to find the vertical y-coordinate of the vertex, k.",
+      "durationMs": 5000,
+      "latex": "k = f(h) = f\\left(-\\frac{b}{2a}\\right)",
+      "note": "Y-coordinate of the vertex"
+     },
+     {
+      "narration": "For f(x) = 2x^2 - 6x + 7, sub in a = 2 and b = -6 to get h = 1.5, then evaluate f(1.5) = 2.5.",
+      "durationMs": 6000,
+      "latex": "h = -\\frac{-6}{2(2)} = 1.5 \\implies k = f(1.5) = 2.5",
+      "note": "Vertex is at (1.5, 2.5)"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Practice Finding the Vertex",
+    "sourceRefs": [
+     "vertex-formula",
+     "vertex-definition"
+    ],
+    "type": "practice",
+    "prompt": "For the quadratic function f(x) = -x^2 + 4x + 3, what is the vertex and does it represent a maximum or minimum value?",
+    "choices": [
+     {
+      "text": "(2, 7), which is a maximum value",
+      "feedback": "Correct! Since a = -1 is negative, the parabola opens downward, so the vertex is a maximum. Calculating h = -4/(2(-1)) = 2 and k = f(2) = -(2)^2 + 4(2) + 3 = 7."
+     },
+     {
+      "text": "(2, 7), which is a minimum value",
+      "feedback": "Incorrect. Because a = -1 is negative, the parabola opens downward, meaning the vertex is a maximum rather than a minimum."
+     },
+     {
+      "text": "(-2, -9), which is a maximum value",
+      "feedback": "Incorrect. Remember that h = -b / (2a). With b = 4 and a = -1, h = -4 / (-2) = 2, not -2."
+     },
+     {
+      "text": "(4, 3), which is a minimum value",
+      "feedback": "Incorrect. Use the vertex formula h = -b / (2a) to find the x-coordinate instead of using the given constants directly."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the values of a, b, and c, compute h using negative b over 2a, evaluate f of h for k, and check the sign of a.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

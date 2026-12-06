@@ -1,0 +1,580 @@
+{
+  "description": "25 questions over 5 OpenStax textbooks (CC BY 4.0). Page numbers are 0-based PDF indices.",
+  "source": "https://openstax.org",
+  "cases": [
+    {
+      "id": "ca-quadratic-vertex",
+      "book": "college-algebra-2e",
+      "section": "5.1",
+      "question": "How do I find the vertex of a quadratic function, and what does it tell me?",
+      "key_facts": [
+        "Vertex (standard) form f(x) = a(x - h)^2 + k has vertex (h, k)",
+        "For f(x) = ax^2 + bx + c the vertex's x-coordinate is h = -b/(2a)",
+        "The vertex is a minimum if a > 0 and a maximum if a < 0"
+      ],
+      "small_pages": [
+        398,
+        416
+      ],
+      "large_pages": [
+        347,
+        466
+      ],
+      "gold_pages": [
+        398,
+        416
+      ]
+    },
+    {
+      "id": "ca-transformations",
+      "book": "college-algebra-2e",
+      "section": "3.5",
+      "question": "How do vertical and horizontal shifts change the graph of a function?",
+      "key_facts": [
+        "g(x) = f(x) + k shifts the graph vertically by k (up if k > 0)",
+        "g(x) = f(x - h) shifts the graph horizontally by h (right if h > 0)",
+        "A horizontal shift moves the graph in the direction opposite to the sign inside the input"
+      ],
+      "small_pages": [
+        257,
+        287
+      ],
+      "large_pages": [
+        212,
+        331
+      ],
+      "gold_pages": [
+        257,
+        287
+      ]
+    },
+    {
+      "id": "ca-log-properties",
+      "book": "college-algebra-2e",
+      "section": "6.5",
+      "question": "How do the product, quotient and power rules for logarithms work?",
+      "key_facts": [
+        "Product rule: log_b(MN) = log_b(M) + log_b(N)",
+        "Quotient rule: log_b(M/N) = log_b(M) - log_b(N)",
+        "Power rule: log_b(M^n) = n log_b(M)"
+      ],
+      "small_pages": [
+        599,
+        610
+      ],
+      "large_pages": [
+        545,
+        664
+      ],
+      "gold_pages": [
+        599,
+        610
+      ]
+    },
+    {
+      "id": "ca-inverse-functions",
+      "book": "college-algebra-2e",
+      "section": "3.7",
+      "question": "How do I find the inverse of a function and check that it's right?",
+      "key_facts": [
+        "Only one-to-one functions have inverses",
+        "To find the inverse, swap x and y and solve for y",
+        "f^-1(f(x)) = x and f(f^-1(x)) = x confirm an inverse",
+        "The graph of the inverse is the reflection of the graph across the line y = x"
+      ],
+      "small_pages": [
+        296,
+        311
+      ],
+      "large_pages": [
+        244,
+        363
+      ],
+      "gold_pages": [
+        296,
+        311
+      ]
+    },
+    {
+      "id": "ca-complex-numbers",
+      "book": "college-algebra-2e",
+      "section": "2.4",
+      "question": "What is a complex number, and how do I multiply two complex numbers?",
+      "key_facts": [
+        "The imaginary unit i is defined by i^2 = -1 (i = sqrt(-1))",
+        "A complex number has the form a + bi with real part a and imaginary part b",
+        "Multiply like binomials (distribute/FOIL) and replace i^2 with -1"
+      ],
+      "small_pages": [
+        131,
+        139
+      ],
+      "large_pages": [
+        75,
+        194
+      ],
+      "gold_pages": [
+        131,
+        139
+      ]
+    },
+    {
+      "id": "calc-chain-rule",
+      "book": "calculus-volume-1",
+      "section": "3.6",
+      "question": "How do I use the chain rule to differentiate a composite function?",
+      "key_facts": [
+        "d/dx f(g(x)) = f'(g(x)) * g'(x)",
+        "Differentiate the outer function evaluated at the inner function, then multiply by the derivative of the inner function"
+      ],
+      "small_pages": [
+        257,
+        265
+      ],
+      "large_pages": [
+        201,
+        320
+      ],
+      "gold_pages": [
+        257,
+        265
+      ]
+    },
+    {
+      "id": "calc-limit-laws",
+      "book": "calculus-volume-1",
+      "section": "2.3",
+      "question": "How do the limit laws let me evaluate limits?",
+      "key_facts": [
+        "The limit of a sum, difference or product is the sum, difference or product of the limits",
+        "The limit of a quotient is the quotient of the limits if the denominator's limit is not zero",
+        "Limits of polynomial (and rational, where defined) functions can be found by direct substitution"
+      ],
+      "small_pages": [
+        147,
+        161
+      ],
+      "large_pages": [
+        94,
+        213
+      ],
+      "gold_pages": [
+        147,
+        161
+      ]
+    },
+    {
+      "id": "calc-mean-value-theorem",
+      "book": "calculus-volume-1",
+      "section": "4.4",
+      "question": "What does the Mean Value Theorem say, and when does it apply?",
+      "key_facts": [
+        "f must be continuous on [a, b] and differentiable on (a, b)",
+        "Then there is a c in (a, b) with f'(c) = (f(b) - f(a)) / (b - a)",
+        "Rolle's theorem is the special case f(a) = f(b), giving f'(c) = 0"
+      ],
+      "small_pages": [
+        336,
+        345
+      ],
+      "large_pages": [
+        281,
+        400
+      ],
+      "gold_pages": [
+        336,
+        345
+      ]
+    },
+    {
+      "id": "calc-ftc",
+      "book": "calculus-volume-1",
+      "section": "5.3",
+      "question": "What is the Fundamental Theorem of Calculus?",
+      "key_facts": [
+        "Part 1: if F(x) is the integral of f(t) from a to x, then F'(x) = f(x)",
+        "Part 2: the integral of f from a to b equals F(b) - F(a) for any antiderivative F of f",
+        "It connects differentiation and integration as inverse processes"
+      ],
+      "small_pages": [
+        479,
+        494
+      ],
+      "large_pages": [
+        427,
+        546
+      ],
+      "gold_pages": [
+        479,
+        494
+      ]
+    },
+    {
+      "id": "calc-related-rates",
+      "book": "calculus-volume-1",
+      "section": "4.1",
+      "question": "How do I solve a related rates problem?",
+      "key_facts": [
+        "Write an equation relating the quantities, then differentiate both sides with respect to time t",
+        "Use the chain rule (implicit differentiation) since each quantity depends on time",
+        "Substitute the known values only after differentiating"
+      ],
+      "small_pages": [
+        303,
+        314
+      ],
+      "large_pages": [
+        249,
+        368
+      ],
+      "gold_pages": [
+        303,
+        314
+      ]
+    },
+    {
+      "id": "stats-clt",
+      "book": "introductory-statistics-2e",
+      "section": "7.1",
+      "question": "What does the Central Limit Theorem say about sample means?",
+      "key_facts": [
+        "As the sample size n increases, the distribution of sample means approaches a normal distribution",
+        "The mean of the sample means equals the population mean mu",
+        "The standard deviation of the sample means is sigma / sqrt(n)"
+      ],
+      "small_pages": [
+        377,
+        380
+      ],
+      "large_pages": [
+        346,
+        465
+      ],
+      "gold_pages": [
+        377,
+        380
+      ]
+    },
+    {
+      "id": "stats-binomial",
+      "book": "introductory-statistics-2e",
+      "section": "4.3",
+      "question": "When is a situation binomial, and how do I find its probabilities?",
+      "key_facts": [
+        "There is a fixed number n of independent trials",
+        "Each trial has two outcomes (success/failure) with the same probability p",
+        "The mean is np and the standard deviation is sqrt(npq), q = 1 - p"
+      ],
+      "small_pages": [
+        248,
+        252
+      ],
+      "large_pages": [
+        190,
+        309
+      ],
+      "gold_pages": [
+        248,
+        252
+      ]
+    },
+    {
+      "id": "stats-t-interval",
+      "book": "introductory-statistics-2e",
+      "section": "8.2",
+      "question": "When should I use the Student's t-distribution for a confidence interval?",
+      "key_facts": [
+        "Use it when the population standard deviation is unknown and the sample standard deviation s is used",
+        "Degrees of freedom are n - 1",
+        "The t-distribution has thicker tails than the standard normal and approaches it as df grows"
+      ],
+      "small_pages": [
+        427,
+        430
+      ],
+      "large_pages": [
+        376,
+        495
+      ],
+      "gold_pages": [
+        427,
+        430
+      ]
+    },
+    {
+      "id": "stats-independent-vs-exclusive",
+      "book": "introductory-statistics-2e",
+      "section": "3.2",
+      "question": "What's the difference between independent events and mutually exclusive events?",
+      "key_facts": [
+        "Independent: P(A AND B) = P(A)P(B), equivalently P(A|B) = P(A)",
+        "Mutually exclusive: A and B cannot happen together, so P(A AND B) = 0"
+      ],
+      "small_pages": [
+        183,
+        189
+      ],
+      "large_pages": [
+        126,
+        245
+      ],
+      "gold_pages": [
+        183,
+        189
+      ]
+    },
+    {
+      "id": "stats-standard-deviation",
+      "book": "introductory-statistics-2e",
+      "section": "2.7",
+      "question": "How is standard deviation calculated, and what does it measure?",
+      "key_facts": [
+        "Standard deviation measures how spread out data values are from the mean",
+        "It is the square root of the variance",
+        "The sample variance divides the sum of squared deviations by n - 1"
+      ],
+      "small_pages": [
+        118,
+        128
+      ],
+      "large_pages": [
+        63,
+        182
+      ],
+      "gold_pages": [
+        118,
+        128
+      ]
+    },
+    {
+      "id": "bio-glycolysis",
+      "book": "biology-2e",
+      "section": "7.2",
+      "question": "What happens during glycolysis?",
+      "key_facts": [
+        "Glycolysis breaks one glucose molecule into two pyruvate molecules",
+        "It takes place in the cytoplasm and does not require oxygen",
+        "It yields a net gain of 2 ATP and 2 NADH per glucose"
+      ],
+      "small_pages": [
+        211,
+        213
+      ],
+      "large_pages": [
+        180,
+        245
+      ],
+      "gold_pages": [
+        211,
+        213
+      ]
+    },
+    {
+      "id": "bio-osmosis",
+      "book": "biology-2e",
+      "section": "5.2",
+      "question": "How does osmosis work, and what do hypertonic and hypotonic mean?",
+      "key_facts": [
+        "Osmosis is the diffusion of water across a semipermeable membrane",
+        "Water moves from lower solute concentration to higher solute concentration",
+        "In a hypotonic solution cells gain water; in a hypertonic solution they lose water"
+      ],
+      "small_pages": [
+        157,
+        164
+      ],
+      "large_pages": [
+        137,
+        184
+      ],
+      "gold_pages": [
+        157,
+        164
+      ]
+    },
+    {
+      "id": "bio-enzymes",
+      "book": "biology-2e",
+      "section": "6.5",
+      "question": "How do enzymes speed up chemical reactions?",
+      "key_facts": [
+        "Enzymes lower the activation energy of a reaction",
+        "The substrate binds to the enzyme's active site (induced fit)",
+        "Enzymes are not consumed or changed by the reaction"
+      ],
+      "small_pages": [
+        193,
+        200
+      ],
+      "large_pages": [
+        172,
+        220
+      ],
+      "gold_pages": [
+        193,
+        200
+      ]
+    },
+    {
+      "id": "bio-meiosis",
+      "book": "biology-2e",
+      "section": "11.1",
+      "question": "How is meiosis different from mitosis?",
+      "key_facts": [
+        "Meiosis has two rounds of division and produces four haploid cells",
+        "Homologous chromosomes pair and cross over in prophase I",
+        "Homologous chromosomes separate in meiosis I; sister chromatids separate in meiosis II"
+      ],
+      "small_pages": [
+        310,
+        319
+      ],
+      "large_pages": [
+        283,
+        345
+      ],
+      "gold_pages": [
+        310,
+        319
+      ]
+    },
+    {
+      "id": "bio-translation",
+      "book": "biology-2e",
+      "section": "15.5",
+      "question": "How does translation build a protein from mRNA?",
+      "key_facts": [
+        "Ribosomes read mRNA three nucleotides (one codon) at a time",
+        "tRNAs with matching anticodons bring the amino acids",
+        "Translation starts at the AUG start codon and ends at a stop codon"
+      ],
+      "small_pages": [
+        421,
+        428
+      ],
+      "large_pages": [
+        378,
+        457
+      ],
+      "gold_pages": [
+        421,
+        428
+      ]
+    },
+    {
+      "id": "micro-elasticity",
+      "book": "principles-microeconomics-3e",
+      "section": "5.1",
+      "question": "How do I calculate price elasticity of demand, and what does it mean?",
+      "key_facts": [
+        "Elasticity = percentage change in quantity / percentage change in price",
+        "The midpoint method uses average values to compute percentage changes",
+        "Elastic if greater than 1, inelastic if less than 1, unitary if equal to 1"
+      ],
+      "small_pages": [
+        121,
+        125
+      ],
+      "large_pages": [
+        96,
+        165
+      ],
+      "gold_pages": [
+        121,
+        125
+      ]
+    },
+    {
+      "id": "micro-demand-shifts",
+      "book": "principles-microeconomics-3e",
+      "section": "3.2",
+      "question": "What makes a demand curve shift, versus a movement along the curve?",
+      "key_facts": [
+        "A change in the good's own price causes a movement along the demand curve",
+        "Changes in income, tastes, population, expectations or prices of related goods shift the curve",
+        "For a normal good higher income raises demand; for an inferior good it lowers demand"
+      ],
+      "small_pages": [
+        65,
+        74
+      ],
+      "large_pages": [
+        38,
+        119
+      ],
+      "gold_pages": [
+        65,
+        74
+      ]
+    },
+    {
+      "id": "micro-price-ceiling",
+      "book": "principles-microeconomics-3e",
+      "section": "3.4",
+      "question": "What happens when the government sets a price ceiling?",
+      "key_facts": [
+        "A price ceiling is a legal maximum price",
+        "It is binding when set below the equilibrium price",
+        "A binding ceiling causes a shortage: quantity demanded exceeds quantity supplied"
+      ],
+      "small_pages": [
+        81,
+        84
+      ],
+      "large_pages": [
+        38,
+        119
+      ],
+      "gold_pages": [
+        81,
+        84
+      ]
+    },
+    {
+      "id": "micro-ppf",
+      "book": "principles-microeconomics-3e",
+      "section": "2.2",
+      "question": "What does the production possibilities frontier show?",
+      "key_facts": [
+        "It shows the combinations of two goods a society can produce with its resources",
+        "Its slope reflects opportunity cost; the bowed-out shape reflects increasing opportunity cost",
+        "Points on the frontier are productively efficient; points inside are inefficient"
+      ],
+      "small_pages": [
+        45,
+        49
+      ],
+      "large_pages": [
+        20,
+        95
+      ],
+      "gold_pages": [
+        45,
+        49
+      ]
+    },
+    {
+      "id": "micro-monopoly-output",
+      "book": "principles-microeconomics-3e",
+      "section": "9.2",
+      "question": "How does a monopoly decide how much to produce and what price to charge?",
+      "key_facts": [
+        "A monopoly produces the quantity where marginal revenue equals marginal cost",
+        "It charges the price on the demand curve at that quantity",
+        "Price is above marginal cost, so output is lower than in perfect competition (allocative inefficiency)"
+      ],
+      "small_pages": [
+        232,
+        242
+      ],
+      "large_pages": [
+        198,
+        269
+      ],
+      "gold_pages": [
+        232,
+        242
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+ "case": "ca-inverse-functions",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 47.83,
+ "prompt_tokens": 63005,
+ "output_tokens": 4331,
+ "quotes": [
+  {
+   "id": "steps-to-find-inverse",
+   "status": "verified",
+   "score": 100.0,
+   "page": 60,
+   "on_gold": true
+  },
+  {
+   "id": "inverse-verification-rule",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the unique correct inverse of f(x) = 3x - 6, which is found by solving y = 3x - 6 for x to get x = (y + 6)/3.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-verifying-inverse-functions-221667",
+  "title": "Finding and Verifying Inverse Functions",
+  "subject": "Algebra",
+  "concept": "Finding the Inverse of a Function Algebraically and Verifying by Composition",
+  "sources": [
+   {
+    "id": "steps-to-find-inverse",
+    "title": "Inverse Functions",
+    "locator": "Page 295, Section 3.7",
+    "excerpt": "Given a function represented by a formula, find the inverse. 1. Make sure f is a one-to-one function. 2. Solve for x. 3. Interchange x and y. 4. Replace y with f^-1(x)."
+   },
+   {
+    "id": "inverse-verification-rule",
+    "title": "Inverse Functions",
+    "locator": "Page 289, Section 3.7",
+    "excerpt": "Given a function f(x), we can verify whether some other function g(x) is the inverse of f(x) by checking if both g(f(x)) = x and f(g(x)) = x are true."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-inverse-overview",
+    "title": "Steps to Find and Verify Inverse Functions",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "An inverse function reverses the operation of the original function, swapping its inputs and outputs.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "An inverse function reverses the operation of the original function, ",
+        "highlight": false
+       },
+       {
+        "text": "swapping inputs and outputs",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To find an inverse algebraically, replace f of x with y, solve for x, and then swap x and y.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To find an inverse algebraically, replace f(x) with y, ",
+        "highlight": false
+       },
+       {
+        "text": "solve for x in terms of y",
+        "highlight": true
+       },
+       {
+        "text": ", and swap the variables.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To verify that your result is correct, check that f of f inverse of x equals x and f inverse of f of x equals x.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "To verify your result, check that ",
+        "highlight": false
+       },
+       {
+        "text": "f(f^{-1}(x)) = x and f^{-1}(f(x)) = x",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "finding-inverse-example",
+    "title": "Finding the Inverse Formula",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us find the inverse of f of x equals 2 x plus 3. Start by replacing f of x with y.",
+      "durationMs": 4500,
+      "latex": "y = 2x + 3",
+      "note": "Set y equal to f(x)"
+     },
+     {
+      "narration": "Next, isolate x by subtracting 3 from both sides and then dividing by 2.",
+      "durationMs": 5000,
+      "latex": "x = \\frac{y - 3}{2}",
+      "note": "Solve for x in terms of y"
+     },
+     {
+      "narration": "Finally, swap x and y to write the inverse function in terms of x.",
+      "durationMs": 5000,
+      "latex": "f^{-1}(x) = \\frac{x - 3}{2}",
+      "note": "Interchange x and y"
+     }
+    ]
+   },
+   {
+    "id": "verifying-inverse-example",
+    "title": "Verifying the Inverse by Composition",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To verify our answer, evaluate f of f inverse of x by substituting the inverse function into f.",
+      "durationMs": 5000,
+      "latex": "f(f^{-1}(x)) = 2\\left(\\frac{x - 3}{2}\\right) + 3",
+      "note": "Substitute f^{-1}(x) into f(x)"
+     },
+     {
+      "narration": "The factor of 2 cancels, leaving x minus 3 plus 3, which simplifies directly to x.",
+      "durationMs": 5000,
+      "latex": "f(f^{-1}(x)) = (x - 3) + 3 = x",
+      "note": "First composition equals x"
+     },
+     {
+      "narration": "Now check the reverse composition, f inverse of f of x, to confirm it also simplifies to x.",
+      "durationMs": 5500,
+      "latex": "f^{-1}(f(x)) = \\frac{(2x + 3) - 3}{2} = \\frac{2x}{2} = x",
+      "note": "Both compositions yield x"
+     }
+    ]
+   },
+   {
+    "id": "practice-inverse",
+    "title": "Practice: Finding an Inverse Function",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "What is the inverse function f^{-1}(x) for f(x) = 3x - 6?",
+    "choices": [
+     {
+      "text": "f^{-1}(x) = \\frac{x + 6}{3}",
+      "feedback": "Correct! Setting y = 3x - 6 gives y + 6 = 3x, so x = (y + 6)/3. Swapping variables yields f^{-1}(x) = (x + 6)/3."
+     },
+     {
+      "text": "f^{-1}(x) = \\frac{x - 6}{3}",
+      "feedback": "Incorrect. Remember to add 6 to both sides when isolating x in y = 3x - 6."
+     },
+     {
+      "text": "f^{-1}(x) = 3x + 6",
+      "feedback": "Incorrect. Don't forget to divide by 3 after adding 6 to isolate x."
+     },
+     {
+      "text": "f^{-1}(x) = \\frac{1}{3x - 6}",
+      "feedback": "Incorrect. This is the reciprocal of f(x), not its inverse function."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Set y equal to 3x minus 6, solve for x, and interchange x and y.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -10,6 +10,7 @@ import base64
 import http.client
 import json
 import logging
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -71,6 +72,12 @@ class GeminiProvider:
         self._timeout = timeout
         self._open = opener
         self._sleep = sleep
+        self._local = threading.local()
+
+    @property
+    def last_usage(self) -> dict[str, Any]:
+        """Gemini's usageMetadata (token counts) for this thread's most recent answer."""
+        return getattr(self._local, "usage", {})
 
     def generate(self, *, instructions, attachments, schema, feedback=None):
         parts: list[dict[str, Any]] = [
@@ -151,6 +158,7 @@ class GeminiProvider:
         if not candidates:
             reason = (payload.get("promptFeedback") or {}).get("blockReason", "no candidates")
             raise _EmptyResponse(f"declined ({reason})")
+        self._local.usage = payload.get("usageMetadata") or {}
         text = "".join(p.get("text", "") for p in (candidates[0].get("content") or {}).get("parts", []))
         if not text.strip():
             raise _EmptyResponse(f"empty answer ({candidates[0].get('finishReason', 'unknown')})")

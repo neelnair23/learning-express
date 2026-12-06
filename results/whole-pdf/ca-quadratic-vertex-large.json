@@ -1,0 +1,191 @@
+{
+ "case": "ca-quadratic-vertex",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 60.78,
+ "prompt_tokens": 63006,
+ "output_tokens": 4325,
+ "quotes": [
+  {
+   "id": "vertex-formula-def",
+   "status": "too_short",
+   "score": 0.0,
+   "page": null,
+   "on_gold": false
+  },
+  {
+   "id": "vertex-min-max",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly identifies the vertex of f(x) = -x^2 + 4x + 1 as (2, 5) and determines that it is a maximum because the leading coefficient is negative.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-the-vertex-of-a-quadratic-function-44157c",
+  "title": "Finding the Vertex of a Quadratic Function",
+  "subject": "Algebra",
+  "concept": "Finding the vertex of a quadratic function and interpreting its maximum or minimum value",
+  "sources": [
+   {
+    "id": "vertex-formula-def",
+    "title": "College Algebra",
+    "locator": "Page 393",
+    "excerpt": "The vertex (h, k) is located at h = -b / (2a), k = f(h)."
+   },
+   {
+    "id": "vertex-min-max",
+    "title": "College Algebra",
+    "locator": "Page 392",
+    "excerpt": "If a > 0, the parabola opens upward and the vertex is a minimum. If a < 0, the parabola opens downward, and the vertex is a maximum."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-vertex-concept",
+    "title": "Understanding the Vertex",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The vertex is the turning point of a parabola, representing either its highest or lowest point on the graph.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The vertex is the turning point of a parabola, representing its ",
+        "highlight": false
+       },
+       {
+        "text": "highest or lowest point",
+        "highlight": true
+       },
+       {
+        "text": " on the graph.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "For a quadratic function in general form, we calculate the horizontal coordinate h using negative b over two a.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "For general form f(x) = ax^2 + bx + c, find the x-coordinate of the vertex using ",
+        "highlight": false
+       },
+       {
+        "text": "h = -b / (2a)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To find the vertical coordinate k, evaluate the function at h, which gives the function's maximum or minimum value.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "To find the y-coordinate k, evaluate the function at h to get ",
+        "highlight": false
+       },
+       {
+        "text": "k = f(h)",
+        "highlight": true
+       },
+       {
+        "text": ", which is the extreme value of the function.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-vertex-example",
+    "title": "Finding the Vertex Step-by-Step",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us find the vertex of the quadratic function f of x equals two x squared minus six x plus seven.",
+      "durationMs": 5000,
+      "latex": "f(x) = 2x^2 - 6x + 7",
+      "note": "Identify a = 2, b = -6, c = 7"
+     },
+     {
+      "narration": "First, calculate the horizontal coordinate h by substituting a equals two and b equals negative six into negative b over two a.",
+      "durationMs": 6000,
+      "latex": "h = -\\frac{b}{2a} = -\\frac{-6}{2(2)} = \\frac{3}{2}",
+      "note": "Horizontal coordinate h = 3/2"
+     },
+     {
+      "narration": "Next, substitute three-halves back into the function to calculate the vertical coordinate k.",
+      "durationMs": 6000,
+      "latex": "k = f\\left(\\frac{3}{2}\\right) = 2\\left(\\frac{3}{2}\\right)^2 - 6\\left(\\frac{3}{2}\\right) + 7 = \\frac{5}{2}",
+      "note": "Vertical coordinate k = 5/2"
+     },
+     {
+      "narration": "The vertex is at three-halves, five-halves, representing the minimum value because a is positive.",
+      "durationMs": 5000,
+      "latex": "(h, k) = \\left(\\frac{3}{2}, \\frac{5}{2}\\right)",
+      "note": "Vertex position (h, k)"
+     }
+    ]
+   },
+   {
+    "id": "practice-vertex",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Given the quadratic function f(x) = -x^2 + 4x + 1, what is the vertex and does it represent a maximum or a minimum?",
+    "choices": [
+     {
+      "text": "(2, 5), which is a maximum",
+      "feedback": "Correct! h = -4 / (2*(-1)) = 2, and f(2) = 5. Since a = -1 is negative, the parabola opens downward, so the vertex is a maximum."
+     },
+     {
+      "text": "(2, 5), which is a minimum",
+      "feedback": "Incorrect. While (2, 5) is the correct point, since a = -1 is negative, the parabola opens downward, making the vertex a maximum."
+     },
+     {
+      "text": "(-2, -11), which is a maximum",
+      "feedback": "Incorrect. Remember that h = -b / (2a). Here a = -1 and b = 4, so h = -4 / (-2) = 2, not -2."
+     },
+     {
+      "text": "(-2, -11), which is a minimum",
+      "feedback": "Incorrect. Check your calculation for h = -b / (2a) and recall that a negative leading coefficient means the parabola opens downward to form a maximum."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Use h = negative b over 2a to find the x-coordinate of the vertex, then evaluate f of h for the y-coordinate. Check the sign of a to see if it opens up or down.",
+      "durationMs": 6000
+     }
+    ]
+   }
+  ]
+ }
+}
