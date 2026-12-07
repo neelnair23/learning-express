@@ -1,0 +1,193 @@
+{
+ "case": "calc-limit-laws",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   60,
+   54,
+   59,
+   30,
+   97,
+   82,
+   56,
+   67,
+   55
+  ],
+  "scores": [
+   0.626,
+   0.618,
+   0.61,
+   0.61,
+   0.601,
+   0.584,
+   0.584,
+   0.581,
+   0.562,
+   0.561
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.02,
+ "prompt_tokens": 5948,
+ "output_tokens": 4004,
+ "quotes": [
+  {
+   "id": "limit-existence-requirement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "polynomial-rational-direct-sub",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately states that direct substitution applies to any polynomial function when taking limits, and the remaining options are false.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-using-limit-laws-5d113a",
+  "title": "Evaluating Limits Using Limit Laws",
+  "subject": "Calculus",
+  "concept": "Evaluating limits using basic limit laws and direct substitution",
+  "sources": [
+   {
+    "id": "limit-existence-requirement",
+    "title": "2.3 The Limit Laws",
+    "locator": "141",
+    "excerpt": "We need to keep in mind the requirement that, at each application of a limit law, the new limits must exist for the limit law to be applied."
+   },
+   {
+    "id": "polynomial-rational-direct-sub",
+    "title": "2.3 The Limit Laws",
+    "locator": "142",
+    "excerpt": "This is not always true, but it does hold for all polynomials for any choice of a and for all rational functions at all values of a for which the rational function is defined."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-limit-laws",
+    "title": "How Limit Laws Work",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to break complicated limits down into simpler algebraic steps.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws break down complex limits into ",
+        "highlight": false
+       },
+       {
+        "text": "individual arithmetic operations",
+        "highlight": true
+       },
+       {
+        "text": " such as sums, products, and quotients.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "For polynomials and rational functions defined at a point, combining these laws justifies direct substitution.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For polynomials and defined rational functions, applying these laws simplifies evaluation to ",
+        "highlight": false
+       },
+       {
+        "text": "direct substitution",
+        "highlight": true
+       },
+       {
+        "text": " of the limit point.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "applying-limit-laws-example",
+    "title": "Step-by-Step Limit Evaluation",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, we apply the difference law to split the polynomial limit into separate limits.",
+      "durationMs": 5000,
+      "latex": "\\lim_{x \\to 2} (3x^2 - 5) = \\lim_{x \\to 2} (3x^2) - \\lim_{x \\to 2} 5",
+      "note": "Apply the Difference Law"
+     },
+     {
+      "narration": "Next, we pull out the constant factor and apply the power law to move the limit inside the square.",
+      "durationMs": 5000,
+      "latex": "= 3 \\cdot \\left(\\lim_{x \\to 2} x\\right)^2 - \\lim_{x \\to 2} 5",
+      "note": "Apply Constant Multiple and Power Laws"
+     },
+     {
+      "narration": "Finally, we replace the basic limits with their values and simplify to get seven.",
+      "durationMs": 5000,
+      "latex": "= 3(2)^2 - 5 = 7",
+      "note": "Substitute basic limit results and evaluate"
+     }
+    ]
+   },
+   {
+    "id": "limit-laws-practice",
+    "title": "Practice Evaluating Limits",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which of the following statements correctly explains how limit laws apply to polynomial functions?",
+    "choices": [
+     {
+      "text": "Limit laws guarantee that for any polynomial p(x), the limit as x approaches a is equal to p(a).",
+      "feedback": "Correct! Applying sum, product, and power laws to any polynomial shows that the limit as x approaches a is simply p(a)."
+     },
+     {
+      "text": "Limit laws allow direct substitution only when the denominator of a rational function equals zero.",
+      "feedback": "Incorrect. The quotient law requires the denominator limit to be non-zero to evaluate directly."
+     },
+     {
+      "text": "Direct substitution can never be used; every limit must be evaluated graphically.",
+      "feedback": "Incorrect. Limit laws algebraically prove that direct substitution works for polynomials and defined rational functions."
+     },
+     {
+      "text": "Limit laws only apply to constant functions, not powers or sums.",
+      "feedback": "Incorrect. Limit laws exist for sums, differences, products, quotients, powers, and roots."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall how combining sum, product, and power laws simplifies the evaluation of polynomial limits.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

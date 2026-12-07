@@ -1,0 +1,212 @@
+{
+ "case": "stats-clt",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   30,
+   39,
+   54,
+   72,
+   44,
+   71,
+   52,
+   59,
+   45
+  ],
+  "scores": [
+   0.625,
+   0.619,
+   0.617,
+   0.559,
+   0.553,
+   0.552,
+   0.535,
+   0.526,
+   0.52,
+   0.511
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.73,
+ "prompt_tokens": 6145,
+ "output_tokens": 4056,
+ "quotes": [
+  {
+   "id": "clt-bell-shape",
+   "status": "verified",
+   "score": 100.0,
+   "page": 30,
+   "on_gold": false
+  },
+  {
+   "id": "clt-approx-normal",
+   "status": "verified",
+   "score": 100.0,
+   "page": 53,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately describes the Central Limit Theorem, while options (B), (C), and (D) are incorrect statements.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "central-limit-theorem-for-sample-means-e7d92c",
+  "title": "Central Limit Theorem for Sample Means",
+  "subject": "Statistics",
+  "concept": "Central Limit Theorem for Sample Means",
+  "sources": [
+   {
+    "id": "clt-bell-shape",
+    "title": "7 • Introduction",
+    "locator": "365",
+    "excerpt": "The first alternative says that if we collect samples of size n with a \"large enough n,\" calculate each sample's mean, and create a histogram of those means, then the resulting histogram will tend to have an approximate normal bell shape."
+   },
+   {
+    "id": "clt-approx-normal",
+    "title": "7 • Key Terms",
+    "locator": "388",
+    "excerpt": "In a population whose distribution may be known or unknown, if the size (n) of samples is sufficiently large, the distribution of the sample means will be approximately normal."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "clt-explanation",
+    "title": "Distribution of Sample Means",
+    "sourceRefs": [
+     "clt-bell-shape",
+     "clt-approx-normal"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When drawing sufficiently large random samples from any population, the sample means form a distinct distribution.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Regardless of the population shape, sample means tend to form a ",
+        "highlight": false
+       },
+       {
+        "text": "normal bell shape",
+        "highlight": true
+       },
+       {
+        "text": " when sample size n is sufficiently large.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The center of this sampling distribution aligns exactly with the population mean.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The mean of the sample means equals the ",
+        "highlight": false
+       },
+       {
+        "text": "true population mean",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "As the size of each sample grows larger, the variability of the sample means decreases.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The standard deviation of sample means shrinks as the ",
+        "highlight": false
+       },
+       {
+        "text": "sample size increases",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clt-math-form",
+    "title": "Mathematical Representation",
+    "sourceRefs": [
+     "clt-approx-normal"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The central limit theorem defines the normal distribution for the sample mean.",
+      "durationMs": 5000,
+      "latex": "\\bar{X} \\sim N\\left(\\mu, \\frac{\\sigma}{\\sqrt{n}}\\right)",
+      "note": "Distribution of the sample mean"
+     },
+     {
+      "narration": "The standard deviation of the sample means is called the standard error of the mean.",
+      "durationMs": 5000,
+      "latex": "\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}",
+      "note": "Standard error formula"
+     }
+    ]
+   },
+   {
+    "id": "clt-practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "clt-approx-normal"
+    ],
+    "type": "practice",
+    "prompt": "According to the Central Limit Theorem, what happens to the distribution of sample means as the sample size n becomes sufficiently large?",
+    "choices": [
+     {
+      "text": "It becomes approximately normal regardless of the population distribution shape.",
+      "feedback": "Correct! The CLT guarantees that sample means approach a normal distribution for large sample sizes."
+     },
+     {
+      "text": "It matches the exact shape of the original population distribution.",
+      "feedback": "Incorrect. The sampling distribution approaches a normal distribution even if the original population is not normal."
+     },
+     {
+      "text": "Its standard deviation increases proportional to the square root of n.",
+      "feedback": "Incorrect. The standard error is divided by the square root of n, so it decreases as n increases."
+     },
+     {
+      "text": "Its mean moves away from the population mean.",
+      "feedback": "Incorrect. The mean of the sample means always equals the population mean."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about how increasing the sample size affects the shape and variability of the sampling distribution.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

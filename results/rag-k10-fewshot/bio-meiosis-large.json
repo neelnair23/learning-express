@@ -1,0 +1,224 @@
+{
+ "case": "bio-meiosis",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 63,
+ "retrieval": {
+  "pages": [
+   35,
+   36,
+   37,
+   29,
+   34,
+   41,
+   3,
+   6,
+   4,
+   24
+  ],
+  "scores": [
+   0.723,
+   0.716,
+   0.705,
+   0.69,
+   0.651,
+   0.642,
+   0.605,
+   0.604,
+   0.602,
+   0.59
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.56,
+ "prompt_tokens": 6141,
+ "output_tokens": 3580,
+ "quotes": [
+  {
+   "id": "mitosis-division",
+   "status": "verified",
+   "score": 100.0,
+   "page": 35,
+   "on_gold": true
+  },
+  {
+   "id": "meiosis-division",
+   "status": "verified",
+   "score": 100.0,
+   "page": 35,
+   "on_gold": true
+  },
+  {
+   "id": "reduction-division",
+   "status": "verified",
+   "score": 100.0,
+   "page": 36,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is factually correct because meiosis consists of two divisions reducing ploidy while mitosis consists of one, and none of the other options are correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "comparing-meiosis-and-mitosis-16e40e",
+  "title": "Comparing Meiosis and Mitosis",
+  "subject": "Biology",
+  "concept": "Key differences between mitotic and meiotic cell division",
+  "sources": [
+   {
+    "id": "mitosis-division",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "page 299",
+    "excerpt": "Mitosis is a single nuclear division that results in two nuclei that are usually partitioned into two new cells."
+   },
+   {
+    "id": "meiosis-division",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "page 299",
+    "excerpt": "In contrast, meiosis consists of two nuclear divisions resulting in four nuclei that are usually partitioned into four new, genetically distinct cells."
+   },
+   {
+    "id": "reduction-division",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "page 300",
+    "excerpt": "For this reason, meiosis I is referred to as a reductional division. There is no such reduction in ploidy level during mitosis."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "mitosis-vs-meiosis-overview",
+    "title": "Number of Divisions and Daughter Cells",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis consists of a single nuclear division that produces two daughter cells that are genetically identical to the parent cell.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis consists of a ",
+        "highlight": false
+       },
+       {
+        "text": "single nuclear division producing two identical cells",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In contrast, meiosis involves two rounds of nuclear division, ultimately yielding four genetically distinct daughter cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis includes ",
+        "highlight": false
+       },
+       {
+        "text": "two nuclear divisions resulting in four unique cells",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "reductional-division",
+    "title": "Ploidy and Chromosome Reduction",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "During meiosis one, homologous chromosomes pair up and separate, reducing the overall ploidy level of the cell.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis I acts as a ",
+        "highlight": false
+       },
+       {
+        "text": "reductional division that halves the chromosome sets",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Mitosis preserves the original ploidy level without reducing the number of chromosome sets.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis maintains the ",
+        "highlight": false
+       },
+       {
+        "text": "original ploidy level without reduction",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meiosis-mitosis-quiz",
+    "title": "Practice Quiz",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which of the following correctly describes a major distinction between mitosis and meiosis?",
+    "choices": [
+     {
+      "text": "Mitosis produces four haploid cells, while meiosis produces two diploid cells.",
+      "feedback": "Incorrect. Mitosis produces two genetically identical daughter cells, whereas meiosis produces four unique haploid cells."
+     },
+     {
+      "text": "Meiosis includes two nuclear divisions and reduces the ploidy level, whereas mitosis involves one division.",
+      "feedback": "Correct! Meiosis consists of two nuclear divisions that reduce ploidy to produce four haploid cells, while mitosis is a single division."
+     },
+     {
+      "text": "Homologous chromosomes pair up and undergo crossover during mitotic prophase.",
+      "feedback": "Incorrect. Synapsis and crossover between homologous chromosomes occur exclusively during meiosis I."
+     },
+     {
+      "text": "DNA replication occurs twice prior to meiosis, but only once before mitosis.",
+      "feedback": "Incorrect. DNA replication occurs only once during S-phase prior to both mitosis and meiosis."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about the number of nuclear divisions and how the chromosome count in daughter cells changes.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

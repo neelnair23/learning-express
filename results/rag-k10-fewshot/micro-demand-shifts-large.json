@@ -1,0 +1,224 @@
+{
+ "case": "micro-demand-shifts",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {
+  "pages": [
+   32,
+   31,
+   29,
+   23,
+   30,
+   36,
+   33,
+   74,
+   43,
+   41
+  ],
+  "scores": [
+   0.748,
+   0.678,
+   0.656,
+   0.655,
+   0.629,
+   0.627,
+   0.617,
+   0.611,
+   0.59,
+   0.579
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.02,
+ "prompt_tokens": 6148,
+ "output_tokens": 4376,
+ "quotes": [
+  {
+   "id": "price-causes-movement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 32,
+   "on_gold": true
+  },
+  {
+   "id": "non-price-causes-shift",
+   "status": "verified",
+   "score": 100.0,
+   "page": 31,
+   "on_gold": true
+  },
+  {
+   "id": "quantity-demanded-point",
+   "status": "verified",
+   "score": 100.0,
+   "page": 23,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (C) is correct because a decrease in price leads to a higher quantity demanded, corresponding to a movement down along the existing downward-sloping demand curve.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "demand-shift-vs-movement-along-the-curve-4eb4c1",
+  "title": "Demand Shift vs. Movement Along the Curve",
+  "subject": "Economics",
+  "concept": "Distinguishing between a movement along a demand curve and a shift of the demand curve",
+  "sources": [
+   {
+    "id": "price-causes-movement",
+    "title": "Demand and Supply",
+    "locator": "page 59",
+    "excerpt": "A change in the price of a good or service causes a movement along a specific demand curve, and it typically leads to some change in the quantity demanded, but it does not shift the demand curve."
+   },
+   {
+    "id": "non-price-causes-shift",
+    "title": "Demand and Supply",
+    "locator": "page 58",
+    "excerpt": "Therefore, a shift in demand happens when a change in some economic factor (other than price) causes a different quantity to be demanded at every price."
+   },
+   {
+    "id": "quantity-demanded-point",
+    "title": "Demand and Supply",
+    "locator": "page 50",
+    "excerpt": "When economists talk about quantity demanded, they mean only a certain point on the demand curve, or one quantity on the demand schedule."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "movement-along-curve",
+    "title": "Movement Along the Demand Curve",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When the price of the product itself changes, we move from one point to another on the same demand curve.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "When the price of a good changes, it causes a ",
+        "highlight": false
+       },
+       {
+        "text": "movement along a specific demand curve",
+        "highlight": true
+       },
+       {
+        "text": " rather than shifting the curve.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Quantity demanded describes a single specific quantity at a given price point on the schedule.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In economic terms, quantity demanded refers to ",
+        "highlight": false
+       },
+       {
+        "text": "a specific point on the demand curve",
+        "highlight": true
+       },
+       {
+        "text": " at a particular price.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "shift-of-demand-curve",
+    "title": "Shifts in the Demand Curve",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A shift occurs when an economic factor other than price changes, such as consumer preferences or income levels.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Changes in non-price factors like income or tastes ",
+        "highlight": false
+       },
+       {
+        "text": "cause a shift in demand",
+        "highlight": true
+       },
+       {
+        "text": " to an entirely new curve.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When demand shifts, buyers are willing to purchase a different quantity at every price point across the graph.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A shift in demand means a ",
+        "highlight": false
+       },
+       {
+        "text": "different quantity is demanded at every price",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-shift-vs-movement",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "If the price of coffee drops from $5 to $3 per cup, what happens on the demand graph for coffee?",
+    "choices": [
+     {
+      "text": "The entire demand curve shifts to the right.",
+      "feedback": "Incorrect. A change in the price of the good itself does not shift the demand curve; it only moves along the existing curve."
+     },
+     {
+      "text": "The entire demand curve shifts to the left.",
+      "feedback": "Incorrect. Price changes for the product itself cause movements along the curve, not shifts."
+     },
+     {
+      "text": "There is a movement down along the existing demand curve.",
+      "feedback": "Correct! A lower price increases quantity demanded, which corresponds to moving to a lower point along the same curve."
+     },
+     {
+      "text": "The demand curve rotates counterclockwise.",
+      "feedback": "Incorrect. Price changes lead to movements along a fixed curve rather than rotating or shifting the curve."
+     }
+    ],
+    "correctIndex": 2,
+    "steps": [
+     {
+      "narration": "Recall whether a change in the product's own price shifts the entire curve or simply moves along it.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

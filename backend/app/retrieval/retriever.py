@@ -9,6 +9,12 @@ Stage 2 (cross-encoder, optional): the top CANDIDATES chunks are re-scored by a 
 that reads (question, chunk) together. More accurate, too slow to run on every chunk,
 which is why it only reranks stage 1's shortlist.
 
+Hybrid search (embedder="hybrid") ranks chunks twice, by meaning (MiniLM) and by
+keywords (BM25), and merges the two rankings with reciprocal rank fusion (RRF):
+score = sum over rankings of 1 / (RRF_K + rank). Keywords catch exact terms
+("hypotonic", "midpoint method") that embeddings can blur; embeddings catch
+paraphrases that keywords miss. RRF needs no score scaling or weights.
+
 Models are loaded once per process and kept (loading takes seconds; inference on a
 120-page upload takes well under a second for MiniLM-sized models on CPU).
 
@@ -41,6 +47,7 @@ QUERY_PREFIX: dict[str, str] = {
 RERANKER = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 CANDIDATES = 20
+RRF_K = 60  # the constant from Cormack et al. (2009); dampens the weight of top ranks
 _load_lock = threading.Lock()
 
 _TOKEN = re.compile(r"[a-z0-9]+")
@@ -90,6 +97,24 @@ def _reranker():
         return CrossEncoder(RERANKER, device="cpu")
 
 
+def dense_scores(embedder: str, question: str, texts: Sequence[str]) -> np.ndarray:
+    """Cosine similarity between the question and each text (bi-encoder embeddings)."""
+    model = _embedder(embedder)
+    q = model.encode([QUERY_PREFIX.get(embedder, "") + question], normalize_embeddings=True)
+    c = model.encode(list(texts), normalize_embeddings=True, batch_size=32)
+    return (c @ q.T).ravel()
+
+
+def rrf(score_lists: Sequence[np.ndarray], k: int = RRF_K) -> np.ndarray:
+    """Reciprocal rank fusion: each list votes 1/(k + rank) for every item (rank 1 = best)."""
+    fused = np.zeros(len(score_lists[0]))
+    for scores in score_lists:
+        ranks = np.empty(len(scores), dtype=int)
+        ranks[np.argsort(-scores, kind="stable")] = np.arange(1, len(scores) + 1)
+        fused += 1.0 / (k + ranks)
+    return fused
+
+
 @dataclass(frozen=True)
 class Hit:
     chunk: Chunk
@@ -113,13 +138,13 @@ class Retriever:
         chunks = chunk_pages(pages, self.strategy)
         if not chunks:
             return RetrievalResult([])
+        texts = [ch.text for ch in chunks]
         if self.embedder == "bm25":
-            sims = bm25_scores(question, [ch.text for ch in chunks])
+            sims = bm25_scores(question, texts)
+        elif self.embedder == "hybrid":
+            sims = rrf([dense_scores("minilm", question, texts), bm25_scores(question, texts)])
         else:
-            model = _embedder(self.embedder)
-            q = model.encode([QUERY_PREFIX.get(self.embedder, "") + question], normalize_embeddings=True)
-            c = model.encode([ch.text for ch in chunks], normalize_embeddings=True, batch_size=32)
-            sims = (c @ q.T).ravel()
+            sims = dense_scores(self.embedder, question, texts)
         order = np.argsort(-sims)[: CANDIDATES if self.rerank else self.k]
         hits = [Hit(chunks[i], float(sims[i])) for i in order]
 

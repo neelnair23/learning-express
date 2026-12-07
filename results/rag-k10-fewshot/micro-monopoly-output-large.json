@@ -1,0 +1,244 @@
+{
+ "case": "micro-monopoly-output",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 72,
+ "retrieval": {
+  "pages": [
+   34,
+   55,
+   42,
+   39,
+   35,
+   41,
+   47,
+   38,
+   43,
+   60
+  ],
+  "scores": [
+   0.649,
+   0.637,
+   0.605,
+   0.604,
+   0.601,
+   0.578,
+   0.576,
+   0.553,
+   0.54,
+   0.532
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 23.67,
+ "prompt_tokens": 6149,
+ "output_tokens": 4731,
+ "quotes": [
+  {
+   "id": "mr-mc-rule",
+   "status": "verified",
+   "score": 100.0,
+   "page": 39,
+   "on_gold": true
+  },
+  {
+   "id": "price-from-demand",
+   "status": "verified",
+   "score": 100.0,
+   "page": 41,
+   "on_gold": true
+  },
+  {
+   "id": "mr-below-demand",
+   "status": "verified",
+   "score": 100.0,
+   "page": 42,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because a monopolist sets its price based on the demand curve at the quantity where MR equals MC, which is $50.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-a-monopoly-chooses-output-and-price-615c6e",
+  "title": "How a Monopoly Chooses Output and Price",
+  "subject": "Economics",
+  "concept": "How a Profit-Maximizing Monopoly Chooses Output and Price",
+  "sources": [
+   {
+    "id": "mr-mc-rule",
+    "title": "How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "226",
+    "excerpt": "Thus, a profit-maximizing monopoly should follow the rule of producing up to the quantity where marginal revenue is equal to marginal cost—that is, MR = MC."
+   },
+   {
+    "id": "price-from-demand",
+    "title": "How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "228",
+    "excerpt": "The monopolist then decides what price to charge by looking at the demand curve it faces."
+   },
+   {
+    "id": "mr-below-demand",
+    "title": "How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "229",
+    "excerpt": "The marginal revenue curve for a monopolist always lies beneath the market demand curve."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-explanation-output",
+    "title": "Choosing Output",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A monopoly determines its output by comparing marginal revenue and marginal cost at each level of production.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A monopolist selects its output level where marginal revenue equals marginal cost, or ",
+        "highlight": false
+       },
+       {
+        "text": "MR equals MC",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Once output is chosen, the firm looks at its demand curve to find the maximum price buyers will pay.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The price is then determined by projecting up from that quantity to the ",
+        "highlight": false
+       },
+       {
+        "text": "perceived demand curve",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-equations-profit-max",
+    "title": "Profit Maximization Rule",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To maximize profit, the monopoly produces where the revenue from one more unit equals its cost.",
+      "durationMs": 5000,
+      "latex": "\\text{MR} = \\text{MC}",
+      "note": "Profit-maximizing output condition"
+     },
+     {
+      "narration": "Overall profit is calculated as total revenue minus total cost at this optimal output level.",
+      "durationMs": 5000,
+      "latex": "\\text{Profit} = \\text{TR} - \\text{TC} = (P - \\text{AC}) \\times Q",
+      "note": "Economic profit equation"
+     }
+    ]
+   },
+   {
+    "id": "scene-explanation-price",
+    "title": "Price and Profitability",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Because a monopolist must lower its price to sell more units, its marginal revenue curve lies below the demand curve.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because selling additional units requires price cuts on all units, the ",
+        "highlight": false
+       },
+       {
+        "text": "marginal revenue curve lies below demand",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If the market price exceeds average total cost at this quantity, the monopolist earns positive economic profits.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The firm earns positive economic profits, protected from competitors by ",
+        "highlight": false
+       },
+       {
+        "text": "barriers to entry",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "A monopolist finds that MR equals MC at an output of 100 units. At this output, the demand curve indicates price is $50, while average cost is $30. What price will the monopolist charge?",
+    "choices": [
+     {
+      "text": "$50",
+      "feedback": "Correct! The monopolist chooses output where MR equals MC and then charges the price on the demand curve for that quantity, which is $50."
+     },
+     {
+      "text": "$30",
+      "feedback": "Incorrect. $30 is the average cost per unit, not the market price given by the demand curve."
+     },
+     {
+      "text": "$20",
+      "feedback": "Incorrect. $20 is the profit per unit ($50 price minus $30 average cost), not the price charged."
+     },
+     {
+      "text": "$80",
+      "feedback": "Incorrect. Market price is read directly from the demand curve at $50, not calculated by adding price to cost."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Remember the two-step process: find quantity where MR equals MC, then use the demand curve to find price.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

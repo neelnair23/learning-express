@@ -1,0 +1,201 @@
+{
+ "case": "stats-clt",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   30,
+   39,
+   54,
+   72,
+   44,
+   71,
+   52,
+   59,
+   45
+  ],
+  "scores": [
+   0.625,
+   0.619,
+   0.617,
+   0.559,
+   0.553,
+   0.552,
+   0.535,
+   0.526,
+   0.52,
+   0.511
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.31,
+ "prompt_tokens": 5949,
+ "output_tokens": 3882,
+ "quotes": [
+  {
+   "id": "clt-sample-means-distribution",
+   "status": "verified",
+   "score": 100.0,
+   "page": 53,
+   "on_gold": false
+  },
+  {
+   "id": "standard-error-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 53,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) accurately describes the Central Limit Theorem for sample means, while choices (B), (C), and (D) contain incorrect statements about the distribution's shape or parameters.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "central-limit-theorem-for-sample-means-dd58c9",
+  "title": "Central Limit Theorem for Sample Means",
+  "subject": "Statistics",
+  "concept": "The Central Limit Theorem for Sample Means",
+  "sources": [
+   {
+    "id": "clt-sample-means-distribution",
+    "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+    "locator": "388",
+    "excerpt": "In a population whose distribution may be known or unknown, if the size (n) of samples is sufficiently large, the distribution of the sample means will be approximately normal."
+   },
+   {
+    "id": "standard-error-definition",
+    "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+    "locator": "388",
+    "excerpt": "The standard deviation of the distribution of the sample means, called the standard error of the mean, is equal to the population standard deviation divided by the square root of the sample size (n)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "clt-explanation-scene",
+    "title": "Understanding the Central Limit Theorem",
+    "sourceRefs": [
+     "clt-sample-means-distribution"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The Central Limit Theorem states that if you draw sufficiently large samples from any population, the sample means will follow an approximately normal distribution.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Regardless of the original population distribution shape, the sample means will form an ",
+        "highlight": false
+       },
+       {
+        "text": "approximately normal distribution",
+        "highlight": true
+       },
+       {
+        "text": " when the sample size is large enough.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This holds true whether the underlying population distribution is known or unknown, symmetric or skewed.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Even if individual data points are not normal, sample means exhibit ",
+        "highlight": false
+       },
+       {
+        "text": "predictable bell-shaped behavior",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clt-formulas-scene",
+    "title": "Parameters of the Sample Means Distribution",
+    "sourceRefs": [
+     "clt-sample-means-distribution",
+     "standard-error-definition"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The mean of the distribution of sample means equals the population mean mu.",
+      "durationMs": 4500,
+      "latex": "\\mu_{\\bar{x}} = \\mu",
+      "note": "Mean of the sample means"
+     },
+     {
+      "narration": "The standard deviation of the sample means is called the standard error of the mean.",
+      "durationMs": 5500,
+      "latex": "\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}",
+      "note": "Standard error of the mean"
+     },
+     {
+      "narration": "Together, these define the sampling distribution of the sample mean under the Central Limit Theorem.",
+      "durationMs": 5500,
+      "latex": "\\bar{X} \\sim N\\left(\\mu, \\frac{\\sigma}{\\sqrt{n}}\\right)",
+      "note": "Distribution of sample means"
+     }
+    ]
+   },
+   {
+    "id": "clt-practice-scene",
+    "title": "Test Your Knowledge",
+    "sourceRefs": [
+     "clt-sample-means-distribution",
+     "standard-error-definition"
+    ],
+    "type": "practice",
+    "prompt": "According to the Central Limit Theorem for sample means, what happens to the distribution of sample means as sample size n becomes sufficiently large?",
+    "choices": [
+     {
+      "text": "It becomes approximately normal, centered at mu with standard error sigma / sqrt(n).",
+      "feedback": "Correct! The distribution of sample means approaches a normal distribution with mean mu and standard error sigma / sqrt(n)."
+     },
+     {
+      "text": "It retains the exact shape of the original population distribution.",
+      "feedback": "Incorrect. The distribution of sample means becomes bell-shaped regardless of the original population distribution shape."
+     },
+     {
+      "text": "It becomes skewed with standard deviation equal to n times sigma.",
+      "feedback": "Incorrect. The sample means distribution becomes normal, and its standard deviation decreases as n increases."
+     },
+     {
+      "text": "It approaches a uniform distribution centered at zero.",
+      "feedback": "Incorrect. The sample means approach a normal distribution centered at the original population mean mu."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall what shape the sample means approach and how their mean and standard deviation relate to the population parameters.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

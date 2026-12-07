@@ -1,0 +1,257 @@
+{
+ "case": "ca-quadratic-vertex",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   54,
+   68,
+   59,
+   55,
+   58,
+   64,
+   63,
+   62,
+   53,
+   52
+  ],
+  "scores": [
+   0.713,
+   0.66,
+   0.657,
+   0.647,
+   0.64,
+   0.62,
+   0.587,
+   0.586,
+   0.571,
+   0.547
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 29.31,
+ "prompt_tokens": 5956,
+ "output_tokens": 5278,
+ "quotes": [
+  {
+   "id": "vertex-extreme-point",
+   "status": "verified",
+   "score": 100.0,
+   "page": 52,
+   "on_gold": true
+  },
+  {
+   "id": "vertex-min-value",
+   "status": "verified",
+   "score": 100.0,
+   "page": 52,
+   "on_gold": true
+  },
+  {
+   "id": "vertex-output-max-min",
+   "status": "verified",
+   "score": 100.0,
+   "page": 59,
+   "on_gold": true
+  },
+  {
+   "id": "vertex-form-name",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the unique correct answer because the vertex form f(x) = 2(x - 3)^2 + 5 directly gives the vertex (3, 5), and since a = 2 > 0, the vertex represents a minimum.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-understanding-the-vertex-of-a-parabo-38e833",
+  "title": "Finding and Understanding the Vertex of a Parabola",
+  "subject": "Algebra",
+  "concept": "Finding the vertex of a quadratic function and interpreting it as a maximum or minimum",
+  "sources": [
+   {
+    "id": "vertex-extreme-point",
+    "title": "Quadratic Functions",
+    "locator": "390",
+    "excerpt": "One important feature of the graph is that it has an extreme point, called the vertex."
+   },
+   {
+    "id": "vertex-min-value",
+    "title": "Quadratic Functions",
+    "locator": "390",
+    "excerpt": "If the parabola opens up, the vertex represents the lowest point on the graph, or the minimum value of the quadratic function."
+   },
+   {
+    "id": "vertex-output-max-min",
+    "title": "Quadratic Functions",
+    "locator": "397",
+    "excerpt": "The output of the quadratic function at the vertex is the maximum or minimum value of the function, depending on the orientation of the parabola."
+   },
+   {
+    "id": "vertex-form-name",
+    "title": "Quadratic Functions",
+    "locator": "392",
+    "excerpt": "Because the vertex appears in the standard form of the quadratic function, this form is also known as the vertex form of a quadratic function."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-the-vertex",
+    "title": "What is the Vertex?",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The vertex is the turning point of a parabola and serves as its main extreme point.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The vertex is the turning point of a parabola, serving as the ",
+        "highlight": false
+       },
+       {
+        "text": "extreme point",
+        "highlight": true
+       },
+       {
+        "text": " on the graph.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When a parabola opens upward, the vertex represents the lowest point and minimum output value.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "If the parabola opens upward, the vertex represents the ",
+        "highlight": false
+       },
+       {
+        "text": "minimum value",
+        "highlight": true
+       },
+       {
+        "text": " of the function.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When a parabola opens downward, the y-coordinate at the vertex provides the maximum value.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "If the parabola opens downward, the y-coordinate of the vertex gives the ",
+        "highlight": false
+       },
+       {
+        "text": "maximum value",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vertex-from-general-form",
+    "title": "Finding the Vertex from General Form",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "In general form, a quadratic function is written as a x squared plus b x plus c.",
+      "durationMs": 5000,
+      "latex": "f(x) = ax^2 + bx + c",
+      "note": "General form of a quadratic function"
+     },
+     {
+      "narration": "Calculate the x-coordinate of the vertex using negative b divided by 2 a.",
+      "durationMs": 5000,
+      "latex": "h = -\\frac{b}{2a}",
+      "note": "x-coordinate of the vertex"
+     },
+     {
+      "narration": "Evaluate the function at h to find the y-coordinate of the vertex.",
+      "durationMs": 5000,
+      "latex": "k = f(h) = f\\left(-\\frac{b}{2a}\\right)",
+      "note": "y-coordinate of the vertex"
+     }
+    ]
+   },
+   {
+    "id": "vertex-from-standard-form",
+    "title": "Finding the Vertex from Standard Form",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "In standard or vertex form, the equation is written as a times x minus h squared plus k.",
+      "durationMs": 5000,
+      "latex": "f(x) = a(x - h)^2 + k",
+      "note": "Standard form (vertex form)"
+     },
+     {
+      "narration": "The coordinates of the vertex can be read directly from the parameters h and k.",
+      "durationMs": 5000,
+      "latex": "\\text{Vertex} = (h, k)",
+      "note": "Vertex coordinates are read directly"
+     }
+    ]
+   },
+   {
+    "id": "vertex-practice-question",
+    "title": "Practice: Finding the Vertex",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "What is the vertex of the quadratic function f(x) = 2(x - 3)^2 + 5, and does it represent a minimum or a maximum value?",
+    "choices": [
+     {
+      "text": "(3, 5), which is a minimum",
+      "feedback": "Correct! Comparing to f(x) = a(x - h)^2 + k gives (h, k) = (3, 5). Since a = 2 is positive, the parabola opens upward, making the vertex a minimum."
+     },
+     {
+      "text": "(-3, 5), which is a maximum",
+      "feedback": "Incorrect. Standard form uses (x - h), so (x - 3) means h = 3, not -3. Also, since a = 2 > 0, the parabola opens upward to form a minimum."
+     },
+     {
+      "text": "(3, 5), which is a maximum",
+      "feedback": "Incorrect. The vertex (3, 5) is correct, but because the leading coefficient a = 2 is positive, the graph opens upward and the vertex is a minimum."
+     },
+     {
+      "text": "(2, 5), which is a minimum",
+      "feedback": "Incorrect. The coefficient a is 2, but the horizontal coordinate h comes from (x - 3), so h = 3."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Compare the equation to standard form f(x) = a(x - h)^2 + k to identify the vertex (h, k), then check the sign of a.",
+      "durationMs": 6000
+     }
+    ]
+   }
+  ]
+ }
+}

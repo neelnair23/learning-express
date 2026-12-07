@@ -1,0 +1,214 @@
+{
+ "case": "ca-quadratic-vertex",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   54,
+   68,
+   59,
+   55,
+   58,
+   64,
+   63,
+   62,
+   53,
+   52
+  ],
+  "scores": [
+   0.713,
+   0.66,
+   0.657,
+   0.647,
+   0.64,
+   0.62,
+   0.587,
+   0.586,
+   0.571,
+   0.547
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 24.7,
+ "prompt_tokens": 6152,
+ "output_tokens": 4656,
+ "quotes": [
+  {
+   "id": "vertex-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 52,
+   "on_gold": true
+  },
+  {
+   "id": "axis-of-symmetry",
+   "status": "verified",
+   "score": 100.0,
+   "page": 53,
+   "on_gold": true
+  },
+  {
+   "id": "vertex-output",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) is correct because calculating h = -(-4)/(2*1) = 2 and k = f(2) = 2^2 - 4(2) + 5 = 1 gives the vertex coordinates (2, 1).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-the-vertex-of-a-quadratic-function-43fa02",
+  "title": "Finding the Vertex of a Quadratic Function",
+  "subject": "Algebra",
+  "concept": "Finding and interpreting the vertex of a parabola",
+  "sources": [
+   {
+    "id": "vertex-definition",
+    "title": "5.1 Quadratic Functions",
+    "locator": "p. 390",
+    "excerpt": "If the parabola opens up, the vertex represents the lowest point on the graph, or the minimum value of the quadratic function."
+   },
+   {
+    "id": "axis-of-symmetry",
+    "title": "5.1 Quadratic Functions",
+    "locator": "p. 391",
+    "excerpt": "We can use the general form of a parabola to find the equation for the axis of symmetry."
+   },
+   {
+    "id": "vertex-output",
+    "title": "5.1 Quadratic Functions",
+    "locator": "p. 393",
+    "excerpt": "In practice, though, it is usually easier to remember that k is the output value of the function when the input is h"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-vertex",
+    "title": "What is the Vertex?",
+    "sourceRefs": [
+     "vertex-definition"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The vertex is the turning point of a parabola, representing either its lowest or highest point.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "When a parabola opens upward, the vertex represents the ",
+        "highlight": false
+       },
+       {
+        "text": "minimum value",
+        "highlight": true
+       },
+       {
+        "text": " of the quadratic function.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If the parabola opens downward, the vertex gives the maximum value instead.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "When a parabola opens downward, the vertex represents the ",
+        "highlight": false
+       },
+       {
+        "text": "maximum value",
+        "highlight": true
+       },
+       {
+        "text": " of the function.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "finding-vertex-coordinates",
+    "title": "Calculating the Vertex Coordinates",
+    "sourceRefs": [
+     "axis-of-symmetry",
+     "vertex-output"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To find the horizontal position h of the vertex from general form, calculate negative b divided by two a.",
+      "durationMs": 5000,
+      "latex": "h = -\\frac{b}{2a}",
+      "note": "x-coordinate of the vertex"
+     },
+     {
+      "narration": "To find the vertical position k, evaluate the function using the input h.",
+      "durationMs": 5000,
+      "latex": "k = f(h) = f\\left(-\\frac{b}{2a}\\right)",
+      "note": "y-coordinate of the vertex"
+     },
+     {
+      "narration": "Together, h and k give the vertex point used in standard form.",
+      "durationMs": 5000,
+      "latex": "f(x) = a(x - h)^2 + k",
+      "note": "Standard vertex form"
+     }
+    ]
+   },
+   {
+    "id": "vertex-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "axis-of-symmetry",
+     "vertex-output"
+    ],
+    "type": "practice",
+    "prompt": "For the quadratic function f(x) = x^2 - 4x + 5, what are the coordinates of the vertex (h, k)?",
+    "choices": [
+     {
+      "text": "(2, 1)",
+      "feedback": "Correct! h = -(-4)/(2*1) = 2, and evaluating f(2) gives 2^2 - 4(2) + 5 = 1."
+     },
+     {
+      "text": "(-2, 17)",
+      "feedback": "Incorrect. Remember that h = -b/(2a), so h = -(-4)/2 = +2."
+     },
+     {
+      "text": "(4, 5)",
+      "feedback": "Incorrect. Divide -b by 2a to find h, which gives h = 4/2 = 2."
+     },
+     {
+      "text": "(2, 5)",
+      "feedback": "Incorrect. You found h correctly, but make sure to calculate k = f(2) = 4 - 8 + 5 = 1."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify a and b in the general form, compute h using negative b over two a, then evaluate f at h to find k.",
+      "durationMs": 6000
+     }
+    ]
+   }
+  ]
+ }
+}

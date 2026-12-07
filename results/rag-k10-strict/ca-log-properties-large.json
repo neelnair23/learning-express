@@ -1,0 +1,241 @@
+{
+ "case": "ca-log-properties",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   57,
+   59,
+   60,
+   118,
+   56,
+   61,
+   65,
+   63,
+   66
+  ],
+  "scores": [
+   0.768,
+   0.749,
+   0.725,
+   0.721,
+   0.707,
+   0.667,
+   0.654,
+   0.643,
+   0.621,
+   0.598
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.88,
+ "prompt_tokens": 5951,
+ "output_tokens": 3275,
+ "quotes": [
+  {
+   "id": "product-rule",
+   "status": "verified",
+   "score": 100.0,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "quotient-rule",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  },
+  {
+   "id": "power-rule",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly applies the quotient and power rules to expand log_2(x^3 / y), and all distractors are incorrect.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "properties-of-logarithms-8bc1bc",
+  "title": "Properties of Logarithms",
+  "subject": "Algebra",
+  "concept": "Expanding logarithmic expressions using product, quotient, and power rules",
+  "sources": [
+   {
+    "id": "product-rule",
+    "title": "Logarithmic Properties",
+    "locator": "Page 592",
+    "excerpt": "The product rule for logarithms can be used to simplify a logarithm of a product by rewriting it as a sum of individual logarithms."
+   },
+   {
+    "id": "quotient-rule",
+    "title": "Logarithmic Properties",
+    "locator": "Page 593",
+    "excerpt": "The quotient rule for logarithms can be used to simplify a logarithm or a quotient by rewriting it as the difference of individual logarithms."
+   },
+   {
+    "id": "power-rule",
+    "title": "Logarithmic Properties",
+    "locator": "Page 594",
+    "excerpt": "The power rule for logarithms can be used to simplify the logarithm of a power by rewriting it as the product of the exponent times the logarithm of the base."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-rules",
+    "title": "The Three Main Logarithmic Rules",
+    "sourceRefs": [
+     "product-rule",
+     "quotient-rule",
+     "power-rule"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The product rule allows us to break down the logarithm of a product into a sum of logarithms.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "The product rule transforms a logarithm of a product into a ",
+        "highlight": false
+       },
+       {
+        "text": "sum of individual logarithms",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The quotient rule handles division inside a logarithm by rewriting it as subtraction between logarithms.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "The quotient rule rewrites a logarithm of a fraction as a ",
+        "highlight": false
+       },
+       {
+        "text": "difference of logarithms",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The power rule moves an exponent inside the logarithm to become a multiplying factor out front.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "The power rule brings the exponent out front as a ",
+        "highlight": false
+       },
+       {
+        "text": "multiplier of the logarithm",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-expansion",
+    "title": "Expanding a Complex Logarithm",
+    "sourceRefs": [
+     "product-rule",
+     "quotient-rule",
+     "power-rule"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us expand an algebraic logarithmic expression step by step.",
+      "durationMs": 4000,
+      "latex": "\\ln\\left(\\frac{x^4 y}{7}\\right)",
+      "note": "Original Expression"
+     },
+     {
+      "narration": "First, apply the quotient rule to separate numerator and denominator.",
+      "durationMs": 4500,
+      "latex": "= \\ln(x^4 y) - \\ln(7)",
+      "note": "Apply Quotient Rule"
+     },
+     {
+      "narration": "Next, use the product rule on the multiplication in the first logarithm.",
+      "durationMs": 4500,
+      "latex": "= \\ln(x^4) + \\ln(y) - \\ln(7)",
+      "note": "Apply Product Rule"
+     },
+     {
+      "narration": "Finally, apply the power rule to bring exponent four to the front.",
+      "durationMs": 4500,
+      "latex": "= 4\\ln(x) + \\ln(y) - \\ln(7)",
+      "note": "Apply Power Rule"
+     }
+    ]
+   },
+   {
+    "id": "practice-expansion",
+    "title": "Practice Expanding Logarithms",
+    "sourceRefs": [
+     "quotient-rule",
+     "power-rule"
+    ],
+    "type": "practice",
+    "prompt": "Which expression is equivalent to expanding log_2(x^3 / y)?",
+    "choices": [
+     {
+      "text": "3 log_2(x) - log_2(y)",
+      "feedback": "Correct! Division inside the logarithm becomes subtraction, and the exponent 3 moves to the front using the power rule."
+     },
+     {
+      "text": "3 log_2(x) + log_2(y)",
+      "feedback": "Incorrect. Division inside the argument requires subtraction between logarithms, not addition."
+     },
+     {
+      "text": "log_2(3x) - log_2(y)",
+      "feedback": "Incorrect. The exponent 3 becomes a coefficient multiplying the entire log_2(x), not the inner argument."
+     },
+     {
+      "text": "(log_2(x))^3 - log_2(y)",
+      "feedback": "Incorrect. The power rule moves the exponent out front as a multiplier, not as a power of the logarithm itself."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "First use the quotient rule to split the fraction, then use the power rule on x raised to the third power.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

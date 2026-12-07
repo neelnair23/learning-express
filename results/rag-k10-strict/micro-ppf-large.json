@@ -1,0 +1,244 @@
+{
+ "case": "micro-ppf",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 76,
+ "retrieval": {
+  "pages": [
+   25,
+   32,
+   28,
+   29,
+   35,
+   26,
+   4,
+   65,
+   51,
+   34
+  ],
+  "scores": [
+   0.645,
+   0.59,
+   0.587,
+   0.566,
+   0.537,
+   0.456,
+   0.456,
+   0.424,
+   0.41,
+   0.39
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.53,
+ "prompt_tokens": 5946,
+ "output_tokens": 3911,
+ "quotes": [
+  {
+   "id": "ppf-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 25,
+   "on_gold": true
+  },
+  {
+   "id": "productive-efficiency",
+   "status": "verified",
+   "score": 100.0,
+   "page": 28,
+   "on_gold": true
+  },
+  {
+   "id": "tradeoff-opportunity-cost",
+   "status": "verified",
+   "score": 100.0,
+   "page": 25,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A is the correct choice as points on the production possibilities frontier represent productively efficient combinations of goods, and no other option is correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-production-possibilities-front-af9a02",
+  "title": "Understanding the Production Possibilities Frontier",
+  "subject": "Economics",
+  "concept": "Production Possibilities Frontier and Tradeoffs",
+  "sources": [
+   {
+    "id": "ppf-definition",
+    "title": "Choice in a World of Scarcity",
+    "locator": "34",
+    "excerpt": "Because society has limited resources (e.g., labor, land, capital, raw materials) at any point in time, there is a limit to the quantities of goods and services it can produce."
+   },
+   {
+    "id": "productive-efficiency",
+    "title": "Choice in a World of Scarcity",
+    "locator": "37",
+    "excerpt": "Productive efficiency means that, given the available inputs and technology, it is impossible to produce more of one good without decreasing the quantity that is produced of another good."
+   },
+   {
+    "id": "tradeoff-opportunity-cost",
+    "title": "Choice in a World of Scarcity",
+    "locator": "34",
+    "excerpt": "Because the PPF is downward sloping from left to right, the only way society can obtain more education is by giving up some healthcare."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "ppf-basics",
+    "title": "The Production Possibilities Frontier",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The production possibilities frontier shows the maximum combinations of two goods an economy can produce with limited resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Due to limited resources, society faces a strict boundary on production called the ",
+        "highlight": false
+       },
+       {
+        "text": "production possibilities frontier",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Every point along the frontier represents productive efficiency, where producing more of one good requires producing less of another.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Points on the curve demonstrate ",
+        "highlight": false
+       },
+       {
+        "text": "productive efficiency",
+        "highlight": true
+       },
+       {
+        "text": ", meaning no resources are wasted.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tradeoffs-and-costs",
+    "title": "Tradeoffs and Opportunity Cost",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Because resources are limited, moving along the curve involves a tradeoff: gaining more of one good means giving up some of the other.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The downward slope highlights the unavoidable ",
+        "highlight": false
+       },
+       {
+        "text": "tradeoff",
+        "highlight": true
+       },
+       {
+        "text": " between producing different goods.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The slope of the curve measures opportunity cost, showing how much of one good must be sacrificed for another.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The curve's slope reflects the ",
+        "highlight": false
+       },
+       {
+        "text": "opportunity cost",
+        "highlight": true
+       },
+       {
+        "text": " of reallocating resources.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "opportunity-cost-slope",
+    "title": "Calculating Opportunity Cost on the PPF",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Opportunity cost can be calculated by looking at the change in forgone output relative to the gain in the other good.",
+      "durationMs": 5000,
+      "latex": "\\text{Opportunity Cost} = \\frac{\\Delta \\text{Forgone Good}}{\\Delta \\text{Gained Good}}",
+      "note": "Slope of the PPF represents opportunity cost"
+     },
+     {
+      "narration": "Because the PPF is typically curved outward, the opportunity cost increases as more of a good is produced.",
+      "durationMs": 5000,
+      "latex": "\\text{Law of Increasing Opportunity Cost}",
+      "note": "Curved shape due to diminishing returns"
+     }
+    ]
+   },
+   {
+    "id": "ppf-practice",
+    "title": "Concept Check: PPF",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "What does any point located directly on the production possibilities frontier represent?",
+    "choices": [
+     {
+      "text": "A combination of goods that is productively efficient.",
+      "feedback": "Correct! Points directly on the frontier represent choices where resources are fully utilized and productively efficient."
+     },
+     {
+      "text": "An unattainable production level given current resources.",
+      "feedback": "Incorrect. Points outside the curve are unattainable, while points on the curve are attainable and efficient."
+     },
+     {
+      "text": "A productively inefficient and wasteful combination.",
+      "feedback": "Incorrect. Points inside the curve are inefficient; points on the curve are efficient."
+     },
+     {
+      "text": "A state where opportunity cost is zero for all goods.",
+      "feedback": "Incorrect. Moving along the curve always incurs an opportunity cost because resources are scarce."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about whether a point on the curve leaves any resources unused or wasted.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

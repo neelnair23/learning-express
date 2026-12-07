@@ -1,0 +1,224 @@
+{
+ "case": "bio-enzymes",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 49,
+ "retrieval": {
+  "pages": [
+   22,
+   23,
+   24,
+   29,
+   27,
+   42,
+   32,
+   25,
+   45,
+   8
+  ],
+  "scores": [
+   0.67,
+   0.594,
+   0.587,
+   0.564,
+   0.524,
+   0.489,
+   0.478,
+   0.475,
+   0.467,
+   0.452
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 24.17,
+ "prompt_tokens": 5946,
+ "output_tokens": 4577,
+ "quotes": [
+  {
+   "id": "lower-activation-energy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 22,
+   "on_gold": true
+  },
+  {
+   "id": "active-site-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 22,
+   "on_gold": true
+  },
+  {
+   "id": "transition-state-contort",
+   "status": "verified",
+   "score": 100.0,
+   "page": 23,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) correctly identifies that enzymes speed up reactions by lowering activation energy, while all other options are factually incorrect.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-enzymes-speed-up-reactions-647852",
+  "title": "How Enzymes Speed Up Reactions",
+  "subject": "Biology",
+  "concept": "Enzyme catalysis and lowering activation energy",
+  "sources": [
+   {
+    "id": "lower-activation-energy",
+    "title": "Metabolism",
+    "locator": "175",
+    "excerpt": "Almost all enzymes are proteins, comprised of amino acid chains, and they perform the critical task of lowering the activation energies of chemical reactions inside the cell."
+   },
+   {
+    "id": "active-site-definition",
+    "title": "Metabolism",
+    "locator": "175",
+    "excerpt": "The location within the enzyme where the substrate binds is the enzyme’s active site."
+   },
+   {
+    "id": "transition-state-contort",
+    "title": "Metabolism",
+    "locator": "176",
+    "excerpt": "The enzyme-substrate complex can lower the activation energy by contorting substrate molecules in such a way as to facilitate bond-breaking, helping to reach the transition state."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "how-enzymes-work",
+    "title": "Enzyme Catalysis Overview",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Enzymes are biological catalysts that speed up chemical reactions inside living cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Enzymes act as catalysts by reducing the ",
+        "highlight": false
+       },
+       {
+        "text": "activation energy required",
+        "highlight": true
+       },
+       {
+        "text": " for chemical reactions.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Reactant molecules bind to a specific region on the enzyme to undergo reaction.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Substrates bind to a specific region called the ",
+        "highlight": false
+       },
+       {
+        "text": "active site",
+        "highlight": true
+       },
+       {
+        "text": " on the enzyme.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lowering-activation-barrier",
+    "title": "Lowering Activation Energy",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Binding to the enzyme helps contort chemical bonds so the transition state is reached faster.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Enzymes assist by contorting substrate molecules toward their ",
+        "highlight": false
+       },
+       {
+        "text": "transition state",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Importantly, enzymes lower activation energy without changing the overall free energy of reactants or products.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "They reduce activation energy while leaving overall ",
+        "highlight": false
+       },
+       {
+        "text": "free energy change",
+        "highlight": true
+       },
+       {
+        "text": " completely unchanged.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "How do enzymes speed up chemical reactions in cells?",
+    "choices": [
+     {
+      "text": "By increasing the total free energy change of the reaction",
+      "feedback": "Incorrect. Enzymes do not change the reactants' or products' free energy or the overall free energy change."
+     },
+     {
+      "text": "By lowering the activation energy required to reach the transition state",
+      "feedback": "Correct! Enzymes speed up reactions by lowering the activation energy barrier."
+     },
+     {
+      "text": "By changing endergonic reactions into exergonic reactions",
+      "feedback": "Incorrect. Enzymes do not alter whether a reaction is endergonic or exergonic."
+     },
+     {
+      "text": "By being permanently consumed as a reactant during the reaction",
+      "feedback": "Incorrect. Enzymes remain unchanged after catalyzing reactions and can be reused."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider which energy barrier enzymes lower to make reactions take place more readily.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "case": "calc-mean-value-theorem",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   63,
+   60,
+   62,
+   59,
+   57,
+   56,
+   64,
+   61,
+   45
+  ],
+  "scores": [
+   0.606,
+   0.6,
+   0.598,
+   0.593,
+   0.573,
+   0.488,
+   0.479,
+   0.466,
+   0.418,
+   0.381
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.64,
+ "prompt_tokens": 6148,
+ "output_tokens": 4335,
+ "quotes": [
+  {
+   "id": "mvt-slanted-rolle",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  },
+  {
+   "id": "tangent-equals-secant",
+   "status": "verified",
+   "score": 100.0,
+   "page": 60,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly identifies the essential hypotheses of continuity on [a, b] and differentiability on (a, b) for the Mean Value Theorem, and none of the other options are correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-mean-value-theorem-85c61a",
+  "title": "Understanding the Mean Value Theorem",
+  "subject": "Calculus",
+  "concept": "The statement, hypotheses, and geometric meaning of the Mean Value Theorem",
+  "sources": [
+   {
+    "id": "mvt-slanted-rolle",
+    "title": "Calculus Volume 1",
+    "locator": "page 332",
+    "excerpt": "Consequently, we can view the Mean Value Theorem as a slanted version of Rolle’s theorem"
+   },
+   {
+    "id": "tangent-equals-secant",
+    "title": "Calculus Volume 1",
+    "locator": "page 334",
+    "excerpt": "At this point, the slope of the tangent line equals the slope of the line joining the endpoints."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "mvt-hypotheses-and-meaning",
+    "title": "What the Mean Value Theorem States",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To apply the Mean Value Theorem, the function must be continuous on a closed interval and differentiable on the open interval.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To apply the theorem, a function must be ",
+        "highlight": false
+       },
+       {
+        "text": "continuous on [a, b] and differentiable on (a, b)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When these conditions hold, there is at least one interior point where the tangent line is parallel to the secant line.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The theorem guarantees an interior point where the ",
+        "highlight": false
+       },
+       {
+        "text": "tangent slope equals the secant slope",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-formula",
+    "title": "The MVT Equation",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, calculate the average rate of change between the endpoints a and b.",
+      "durationMs": 4500,
+      "latex": "\\text{Average Slope} = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Slope of secant line"
+     },
+     {
+      "narration": "The Mean Value Theorem states there exists a point c in the open interval where the instantaneous derivative equals this average slope.",
+      "durationMs": 5000,
+      "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Instantaneous slope equals average slope"
+     }
+    ]
+   },
+   {
+    "id": "mvt-example",
+    "title": "Worked Example",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "For the square root function on the interval 0 to 9, the average slope of the secant line is one third.",
+      "durationMs": 5000,
+      "latex": "\\frac{f(9) - f(0)}{9 - 0} = \\frac{3 - 0}{9 - 0} = \\frac{1}{3}",
+      "note": "Average rate of change on [0, 9]"
+     },
+     {
+      "narration": "Setting the derivative one over two square root of c equal to one third gives c equals nine fourths.",
+      "durationMs": 5500,
+      "latex": "\\frac{1}{2\\sqrt{c}} = \\frac{1}{3} \\implies c = \\frac{9}{4}",
+      "note": "Interior point c in (0, 9)"
+     }
+    ]
+   },
+   {
+    "id": "mvt-concept-check",
+    "title": "Concept Check",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which condition MUST be satisfied for the Mean Value Theorem to apply to f(x) on [a, b]?",
+    "choices": [
+     {
+      "text": "f(x) must be continuous on [a, b] and differentiable on (a, b)",
+      "feedback": "Correct! MVT requires continuity on the closed interval [a, b] and differentiability on the open interval (a, b)."
+     },
+     {
+      "text": "f(a) must equal f(b)",
+      "feedback": "Incorrect. Endpoint equality is required for Rolle's Theorem, but MVT generalizes to non-equal endpoints."
+     },
+     {
+      "text": "f(x) must be a polynomial function",
+      "feedback": "Incorrect. MVT applies to any function meeting the continuity and differentiability criteria, not just polynomials."
+     },
+     {
+      "text": "f'(x) must equal zero everywhere on (a, b)",
+      "feedback": "Incorrect. MVT guarantees that f'(c) equals the secant slope at some point c, not that the derivative is zero everywhere."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall the two main hypotheses regarding continuity and differentiability on the interval.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "case": "calc-limit-laws",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   60,
+   54,
+   59,
+   30,
+   97,
+   82,
+   56,
+   67,
+   55
+  ],
+  "scores": [
+   0.626,
+   0.618,
+   0.61,
+   0.61,
+   0.601,
+   0.584,
+   0.584,
+   0.581,
+   0.562,
+   0.561
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.92,
+ "prompt_tokens": 6144,
+ "output_tokens": 3635,
+ "quotes": [
+  {
+   "id": "limit-law-requirement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "polynomial-rational-limits",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A correctly explains that repeatedly applying sum, product, and power limit laws to a polynomial reduces finding the limit to direct substitution, p(a).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-using-limit-laws-c5d344",
+  "title": "Evaluating Limits Using Limit Laws",
+  "subject": "Calculus",
+  "concept": "Evaluating limits using algebraic limit laws",
+  "sources": [
+   {
+    "id": "limit-law-requirement",
+    "title": "2.3 The Limit Laws",
+    "locator": "141",
+    "excerpt": "We need to keep in mind the requirement that, at each application of a limit law, the new limits must exist for the limit law to be applied."
+   },
+   {
+    "id": "polynomial-rational-limits",
+    "title": "2.3 The Limit Laws",
+    "locator": "142",
+    "excerpt": "This is not always true, but it does hold for all polynomials for any choice of a and for all rational functions at all values of a for which the rational function is defined."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-limit-laws",
+    "title": "Breaking Down Complex Limits",
+    "sourceRefs": [
+     "limit-law-requirement"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to evaluate complex limits by breaking them into simpler algebraic parts.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws allow us to evaluate limits by breaking them into ",
+        "highlight": false
+       },
+       {
+        "text": "simpler individual limits",
+        "highlight": true
+       },
+       {
+        "text": " that can be calculated directly.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Before applying any limit law, we must ensure that each resulting individual limit exists.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "At each step, the new individual component limits ",
+        "highlight": false
+       },
+       {
+        "text": "must exist",
+        "highlight": true
+       },
+       {
+        "text": " for the law to be validly applied.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "step-by-step-evaluation",
+    "title": "Step-by-Step Limit Evaluation",
+    "sourceRefs": [
+     "limit-law-requirement",
+     "polynomial-rational-limits"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Consider evaluating the limit of four x plus two as x approaches negative three.",
+      "durationMs": 4000,
+      "latex": "\\lim_{x \\to -3} (4x + 2)",
+      "note": "Original limit expression"
+     },
+     {
+      "narration": "First, we apply the sum law to split the limit of the sum into the sum of two separate limits.",
+      "durationMs": 4500,
+      "latex": "\\lim_{x \\to -3} (4x) + \\lim_{x \\to -3} 2",
+      "note": "Apply the Sum Law"
+     },
+     {
+      "narration": "Next, we apply the constant multiple law to factor out the four from the first limit.",
+      "durationMs": 4500,
+      "latex": "4 \\left(\\lim_{x \\to -3} x\\right) + \\lim_{x \\to -3} 2",
+      "note": "Apply Constant Multiple Law"
+     },
+     {
+      "narration": "Finally, we substitute the basic limit results and perform basic arithmetic to get negative ten.",
+      "durationMs": 5000,
+      "latex": "4(-3) + 2 = -10",
+      "note": "Evaluate basic limits"
+     }
+    ]
+   },
+   {
+    "id": "practice-limit-laws",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "polynomial-rational-limits"
+    ],
+    "type": "practice",
+    "prompt": "For any polynomial function p(x) and real number a, how do the limit laws allow us to compute the limit of p(x) as x approaches a?",
+    "choices": [
+     {
+      "text": "By repeatedly applying sum, product, and power laws, the limit simplifies directly to p(a).",
+      "feedback": "Correct! Applying the basic limit laws to polynomials shows that the limit as x approaches a is simply p(a)."
+     },
+     {
+      "text": "By applying the quotient law to divide by x - a.",
+      "feedback": "Incorrect. The quotient law is used for rational functions, not required for basic polynomial functions."
+     },
+     {
+      "text": "Polynomial limits cannot be evaluated with limit laws because they require factoring.",
+      "feedback": "Incorrect. Limit laws apply directly to polynomials without needing special algebraic techniques like factoring."
+     },
+     {
+      "text": "The limit of any polynomial function as x approaches a is always zero.",
+      "feedback": "Incorrect. The limit depends on evaluating the polynomial at x = a."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall what happens when you combine sum, product, and power laws for polynomial terms as x approaches a.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

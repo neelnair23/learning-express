@@ -49,3 +49,13 @@ def retrieval_pages() -> int:
         return max(1, int(os.environ.get("RETRIEVAL_PAGES", "")))
     except ValueError:
         return DEFAULT_RETRIEVAL_PAGES
+
+
+# Prompt version for lessons (app.generation.prompt.PROMPTS). "fewshot" took verified
+# citations from 83% to 100% with no loss in key facts; see results/summary.md.
+DEFAULT_LESSON_PROMPT = "fewshot"
+
+
+def lesson_prompt() -> str:
+    """Prompt version the app uses. Override with LESSON_PROMPT=baseline|strict|fewshot."""
+    return os.environ.get("LESSON_PROMPT", "").strip() or DEFAULT_LESSON_PROMPT

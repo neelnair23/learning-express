@@ -1,0 +1,228 @@
+{
+ "case": "micro-price-ceiling",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {
+  "pages": [
+   44,
+   73,
+   45,
+   49,
+   46,
+   57,
+   81,
+   47,
+   51,
+   75
+  ],
+  "scores": [
+   0.715,
+   0.553,
+   0.553,
+   0.543,
+   0.498,
+   0.436,
+   0.433,
+   0.414,
+   0.401,
+   0.399
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.53,
+ "prompt_tokens": 6144,
+ "output_tokens": 4534,
+ "quotes": [
+  {
+   "id": "price-ceiling-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "shortage-effect",
+   "status": "verified",
+   "score": 100.0,
+   "page": 45,
+   "on_gold": true
+  },
+  {
+   "id": "deadweight-loss-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 49,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the correct answer because a binding price ceiling set below equilibrium keeps prices low, causing quantity demanded to exceed quantity supplied, resulting in a shortage.",
+  "errors": [
+   "feedback: Incorrect. A price floor causes a surplus, whereas a price ceiling below equilibrium increases demand and lowers supply."
+  ]
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "effects-of-price-ceilings-4590fa",
+  "title": "Effects of Price Ceilings",
+  "subject": "Economics",
+  "concept": "Price Ceilings and Market Shortages",
+  "sources": [
+   {
+    "id": "price-ceiling-def",
+    "title": "Price Ceilings and Price Floors",
+    "locator": "71",
+    "excerpt": "A price ceiling is a legal maximum price that one pays for some good or service."
+   },
+   {
+    "id": "shortage-effect",
+    "title": "Price Ceilings and Price Floors",
+    "locator": "72",
+    "excerpt": "However, when the market price is not allowed to rise to the equilibrium level, quantity demanded exceeds quantity supplied, and thus a shortage occurs."
+   },
+   {
+    "id": "deadweight-loss-def",
+    "title": "Demand, Supply, and Efficiency",
+    "locator": "76",
+    "excerpt": "The loss in social surplus that occurs when the economy produces at an inefficient quantity is called deadweight loss."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "concept-explanation",
+    "title": "How Price Ceilings Affect Markets",
+    "sourceRefs": [
+     "price-ceiling-def",
+     "shortage-effect"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A price ceiling sets a maximum legal price for a good or service to keep it affordable.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "A price ceiling is a ",
+        "highlight": false
+       },
+       {
+        "text": "legal maximum price",
+        "highlight": true
+       },
+       {
+        "text": " established by the government to keep necessary goods affordable.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When the ceiling is below equilibrium, buyers want to purchase more while sellers supply less.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because the price cannot rise to market equilibrium, ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded exceeds quantity supplied",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This imbalance creates a persistent shortage and leads to fewer total transactions.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "This mismatch between buyers and sellers results in a ",
+        "highlight": false
+       },
+       {
+        "text": "market shortage",
+        "highlight": true
+       },
+       {
+        "text": " where fewer units are sold overall.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "shortage-equation",
+    "title": "Calculating Shortage and Surplus Loss",
+    "sourceRefs": [
+     "shortage-effect",
+     "deadweight-loss-def"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We calculate a shortage by subtracting quantity supplied from quantity demanded at the price ceiling.",
+      "durationMs": 5000,
+      "latex": "\\text{Shortage} = Q_d - Q_s",
+      "note": "Occurs when Q_d exceeds Q_s at a binding price ceiling"
+     },
+     {
+      "narration": "Because fewer transactions occur than at equilibrium, society experiences a deadweight loss in surplus.",
+      "durationMs": 5000,
+      "latex": "\\text{Deadweight Loss} = \\text{Total Surplus}_{\\text{equilibrium}} - \\text{Total Surplus}_{\\text{ceiling}}",
+      "note": "Inefficiency caused by restricted trade volume"
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Test Your Understanding",
+    "sourceRefs": [
+     "shortage-effect"
+    ],
+    "type": "practice",
+    "prompt": "What is the immediate market outcome when a binding price ceiling is set below the equilibrium price?",
+    "choices": [
+     {
+      "text": "A surplus occurs because quantity supplied exceeds quantity demanded.",
+      "feedback": "Incorrect. A price floor causes a surplus, whereas a price ceiling below equilibrium increases demand and lowers supply."
+     },
+     {
+      "text": "A shortage occurs because quantity demanded exceeds quantity supplied.",
+      "feedback": "Correct! When price is held artificially low, consumers demand more units than producers are willing to offer."
+     },
+     {
+      "text": "The market price rises automatically to restore equilibrium.",
+      "feedback": "Incorrect. The legal price ceiling prevents the price from rising to the equilibrium level."
+     },
+     {
+      "text": "Quantity supplied increases to match the higher consumer demand.",
+      "feedback": "Incorrect. Lower prices discourage producers, leading to lower quantity supplied."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about how buyers and sellers react when the market price is capped below equilibrium.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

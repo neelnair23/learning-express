@@ -10,8 +10,8 @@ it the config actually sent to the model.
   rag-text    retrieve the best chunks, send Gemini only their extracted *text*
   rag-pages-k10
               rag-pages keeping 10 pages instead of 5 (iteration 2)
-  rag-pages-strict / rag-pages-fewshot
-              rag-pages with the stricter citation prompt / strict + few-shot examples
+  rag-k10-strict / rag-k10-fewshot
+              rag-pages-k10 with the stricter citation prompt / strict + few-shot examples
 
 AI attribution: written with Claude Code (Anthropic).
 """
@@ -63,7 +63,7 @@ CONFIGS: dict[str, ConfigFn] = {
     "rag-text": rag(Retriever("minilm", "page", rerank=False), "text"),
     # Iteration 2: answer sections often span 8-10 pages, so 5 pages missed facts
     "rag-pages-k10": rag(Retriever("minilm", "page", rerank=False, k=10), "pages"),
-    # Prompt versions, on the rag-pages pipeline
-    "rag-pages-strict": rag(Retriever("minilm", "page", rerank=False), "pages", "strict"),
-    "rag-pages-fewshot": rag(Retriever("minilm", "page", rerank=False), "pages", "fewshot"),
+    # Prompt versions, on the app's pipeline (rag-pages-k10); only the prompt differs
+    "rag-k10-strict": rag(Retriever("minilm", "page", rerank=False, k=10), "pages", "strict"),
+    "rag-k10-fewshot": rag(Retriever("minilm", "page", rerank=False, k=10), "pages", "fewshot"),
 }

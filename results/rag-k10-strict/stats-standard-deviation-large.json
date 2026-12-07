@@ -1,0 +1,220 @@
+{
+ "case": "stats-standard-deviation",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   55,
+   57,
+   64,
+   56,
+   62,
+   59,
+   47,
+   58,
+   101,
+   113
+  ],
+  "scores": [
+   0.612,
+   0.601,
+   0.566,
+   0.518,
+   0.506,
+   0.437,
+   0.422,
+   0.419,
+   0.413,
+   0.411
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.34,
+ "prompt_tokens": 5950,
+ "output_tokens": 3891,
+ "quotes": [
+  {
+   "id": "std-dev-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  },
+  {
+   "id": "symbol-notation",
+   "status": "verified",
+   "score": 100.0,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "sample-variance-denominator",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is mathematically correct because dividing sample data by n - 1 (Bessel's correction) provides an unbiased estimate of the population variance, and none of the other options are correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-and-calculating-standard-deviation-8caa0c",
+  "title": "Understanding and Calculating Standard Deviation",
+  "subject": "Statistics",
+  "concept": "Standard Deviation and Its Calculation",
+  "sources": [
+   {
+    "id": "std-dev-definition",
+    "title": "2.7 Measures of the Spread of the Data",
+    "locator": "107",
+    "excerpt": "The standard deviation is a number that measures how far data values are from their mean."
+   },
+   {
+    "id": "symbol-notation",
+    "title": "2.7 Measures of the Spread of the Data",
+    "locator": "108",
+    "excerpt": "The lower case letter s represents the sample standard deviation and the Greek letter σ (sigma, lower case) represents the population standard deviation."
+   },
+   {
+    "id": "sample-variance-denominator",
+    "title": "2.7 Measures of the Spread of the Data",
+    "locator": "109",
+    "excerpt": "If the data are from a sample rather than a population, when we calculate the average of the squared deviations, we divide by n – 1, one less than the number of items in the sample."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-std-dev",
+    "title": "What Standard Deviation Measures",
+    "sourceRefs": [
+     "std-dev-definition",
+     "symbol-notation"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Standard deviation provides a numerical measure of variation by describing how far individual data values spread out from their mean.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Standard deviation provides a numerical measure of variation by describing how far data values are ",
+        "highlight": false
+       },
+       {
+        "text": "spread out from the mean",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "We use different symbols depending on whether our dataset represents a sample or an entire population.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The symbol ",
+        "highlight": false
+       },
+       {
+        "text": "s represents sample standard deviation",
+        "highlight": true
+       },
+       {
+        "text": ", whereas the Greek letter sigma represents population standard deviation.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "calculation-steps",
+    "title": "Calculating Sample Standard Deviation",
+    "sourceRefs": [
+     "sample-variance-denominator"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, find the deviation for each value by subtracting the mean from the data value.",
+      "durationMs": 4500,
+      "latex": "x - \\bar{x}",
+      "note": "Deviation from the sample mean"
+     },
+     {
+      "narration": "Next, square each deviation and add them together.",
+      "durationMs": 4500,
+      "latex": "\\sum (x - \\bar{x})^2",
+      "note": "Sum of squared deviations"
+     },
+     {
+      "narration": "Divide the sum of squared deviations by n minus 1 to find the sample variance.",
+      "durationMs": 5000,
+      "latex": "s^2 = \\frac{\\sum (x - \\bar{x})^2}{n - 1}",
+      "note": "Sample variance equation"
+     },
+     {
+      "narration": "Finally, take the square root of the sample variance to get the sample standard deviation.",
+      "durationMs": 5000,
+      "latex": "s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}",
+      "note": "Sample standard deviation equation"
+     }
+    ]
+   },
+   {
+    "id": "concept-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "sample-variance-denominator",
+     "std-dev-definition"
+    ],
+    "type": "practice",
+    "prompt": "When calculating the sample standard deviation for a set of n data values, why do we divide the sum of squared deviations by n - 1 instead of n?",
+    "choices": [
+     {
+      "text": "Dividing by n - 1 converts the result into percentage form.",
+      "feedback": "Incorrect. Taking the square root restores the original units of measurement, not percentages."
+     },
+     {
+      "text": "Dividing by n - 1 gives a better estimate of the population variance.",
+      "feedback": "Correct! Dividing sample data by n - 1 adjusts for estimation error and provides a better estimate of the true population variance."
+     },
+     {
+      "text": "Dividing by n - 1 makes all negative deviations positive.",
+      "feedback": "Incorrect. Squaring the deviations makes them positive, not dividing by n - 1."
+     },
+     {
+      "text": "Dividing by n - 1 is only done when working with population census data.",
+      "feedback": "Incorrect. Population calculations divide by N, whereas sample calculations divide by n - 1."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about how sample data differs from a complete population census when estimating spread.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

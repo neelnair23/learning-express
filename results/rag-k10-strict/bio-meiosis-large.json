@@ -1,0 +1,233 @@
+{
+ "case": "bio-meiosis",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 63,
+ "retrieval": {
+  "pages": [
+   35,
+   36,
+   37,
+   29,
+   34,
+   41,
+   3,
+   6,
+   4,
+   24
+  ],
+  "scores": [
+   0.723,
+   0.716,
+   0.705,
+   0.69,
+   0.651,
+   0.642,
+   0.605,
+   0.604,
+   0.602,
+   0.59
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.12,
+ "prompt_tokens": 5945,
+ "output_tokens": 3524,
+ "quotes": [
+  {
+   "id": "mitosis-single-division",
+   "status": "verified",
+   "score": 100.0,
+   "page": 35,
+   "on_gold": true
+  },
+  {
+   "id": "meiosis-two-divisions",
+   "status": "verified",
+   "score": 100.0,
+   "page": 35,
+   "on_gold": true
+  },
+  {
+   "id": "meiosis-reductional-division",
+   "status": "verified",
+   "score": 100.0,
+   "page": 36,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (C) is the only correct answer as it accurately describes the unique outcome of meiosis consisting of two divisions resulting in four distinct haploid cells.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "comparing-meiosis-and-mitosis-761e85",
+  "title": "Comparing Meiosis and Mitosis",
+  "subject": "Biology",
+  "concept": "Key differences between meiotic and mitotic cell division",
+  "sources": [
+   {
+    "id": "mitosis-single-division",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "299",
+    "excerpt": "Mitosis is a single nuclear division that results in two nuclei that are usually partitioned into two new cells."
+   },
+   {
+    "id": "meiosis-two-divisions",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "299",
+    "excerpt": "In contrast, meiosis consists of two nuclear divisions resulting in four nuclei that are usually partitioned into four new, genetically distinct cells."
+   },
+   {
+    "id": "meiosis-reductional-division",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "300",
+    "excerpt": "When the chiasmata resolve and the tetrad is broken up with the homologous chromosomes moving to one pole or another, the ploidy level—the number of sets of chromosomes in each future nucleus—has been reduced from two to one."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "divisions-and-outcome",
+    "title": "Divisions and Cell Count",
+    "sourceRefs": [
+     "mitosis-single-division",
+     "meiosis-two-divisions"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis involves a single nuclear division that produces two genetically identical daughter cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis consists of a single nuclear division producing ",
+        "highlight": false
+       },
+       {
+        "text": "two genetically identical daughter cells",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In contrast, meiosis includes two successive nuclear divisions resulting in four genetically distinct cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis includes two nuclear divisions that produce ",
+        "highlight": false
+       },
+       {
+        "text": "four genetically distinct cells",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ploidy-and-recombination",
+    "title": "Ploidy and Genetic Diversity",
+    "sourceRefs": [
+     "meiosis-reductional-division"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis maintains the original chromosome count, keeping identical chromosome sets in both daughter nuclei.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitotic division retains the original ploidy level to keep ",
+        "highlight": false
+       },
+       {
+        "text": "identical chromosome sets",
+        "highlight": true
+       },
+       {
+        "text": " in both cells.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Meiosis reduces the ploidy level by half during meiosis one, making it a reductional division that forms haploid cells.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Meiosis I reduces ploidy from diploid to haploid, acting as a ",
+        "highlight": false
+       },
+       {
+        "text": "reductional division",
+        "highlight": true
+       },
+       {
+        "text": " to create unique haploid cells.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "check-understanding",
+    "title": "Key Difference Practice",
+    "sourceRefs": [
+     "mitosis-single-division",
+     "meiosis-two-divisions",
+     "meiosis-reductional-division"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following describes a major outcome unique to meiosis compared to mitosis?",
+    "choices": [
+     {
+      "text": "It produces two genetically identical diploid cells.",
+      "feedback": "Incorrect. Producing two identical diploid cells is the outcome of mitosis, not meiosis."
+     },
+     {
+      "text": "It consists of a single nuclear division without chromosome reduction.",
+      "feedback": "Incorrect. A single nuclear division without ploidy reduction characterizes mitosis."
+     },
+     {
+      "text": "It involves two nuclear divisions resulting in four genetically distinct haploid cells.",
+      "feedback": "Correct! Meiosis involves two divisions, reducing ploidy and generating four unique haploid daughter cells."
+     },
+     {
+      "text": "It maintains the exact original number of chromosome sets in all daughter nuclei.",
+      "feedback": "Incorrect. Mitosis maintains chromosome set numbers, whereas meiosis reduces the ploidy level by half."
+     }
+    ],
+    "correctIndex": 2,
+    "steps": [
+     {
+      "narration": "Recall how many times the nucleus divides during meiosis and how the chromosome count in the daughter cells changes.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

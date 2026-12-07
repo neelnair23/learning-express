@@ -21,6 +21,7 @@ AI attribution: written with Claude Code (Anthropic).
 
 from __future__ import annotations
 
+import argparse
 import csv
 import statistics
 import sys
@@ -40,12 +41,21 @@ VARIANTS: list[tuple[str, Retriever]] = [
     ("bge-small / window + rerank", Retriever("bge-small", "window", rerank=True)),
     ("minilm / window + rerank", Retriever("minilm", "window", rerank=True)),
     ("bm25 / window + rerank", Retriever("bm25", "window", rerank=True)),
+    ("bm25 / page", Retriever("bm25", "page", rerank=False)),
+    ("hybrid / page", Retriever("hybrid", "page", rerank=False)),
+    # k=10: what the app sends (answer sections often span 8-10 pages)
+    ("minilm / page, k=10", Retriever("minilm", "page", rerank=False, k=10)),
+    ("hybrid / page, k=10", Retriever("hybrid", "page", rerank=False, k=10)),
 ]
 
 COLUMNS = ["retriever", "hit@1", "hit@k", "precision", "mrr", "ms"]
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--only", nargs="+", help="run only these variants and merge them into the existing table")
+    args = ap.parse_args(argv)
+    variants = [v for v in VARIANTS if not args.only or v[0] in args.only]
     cases = load_cases()
     uploads = []
     for case in cases:
@@ -55,11 +65,11 @@ def main() -> int:
         uploads.append((case, pdf_pages(pdf), gold))
 
     # Warm up model loading so it doesn't count against the first variant's timing.
-    for _, r in VARIANTS:
+    for _, r in variants:
         r.retrieve("warm up", ["warm up text " * 30])
 
     table = []
-    for name, retriever in VARIANTS:
+    for name, retriever in variants:
         hit1 = hitk = prec = rr = 0.0
         times = []
         for case, pages, gold in uploads:
@@ -77,6 +87,14 @@ def main() -> int:
                "ms": round(1000 * statistics.fmean(times))}
         table.append(row)
         print(row, flush=True)
+
+    if args.only:  # keep the other variants' earlier rows, in VARIANTS order
+        old = {}
+        if (RESULTS / "retrieval.csv").exists():
+            with open(RESULTS / "retrieval.csv", newline="", encoding="utf-8") as fh:
+                old = {r["retriever"]: r for r in csv.DictReader(fh)}
+        old.update({r["retriever"]: r for r in table})
+        table = [old[name] for name, _ in VARIANTS if name in old]
 
     with open(RESULTS / "retrieval.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS)

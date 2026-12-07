@@ -139,3 +139,38 @@ def test_model_cannot_set_its_own_check(tmp_path, monkeypatch):
     saved = json.loads((tmp_path / f"{res.json()['id']}.json").read_text(encoding="utf-8"))
     assert {s["check"] for s in saved["sources"]} <= {"unverified", "unchecked"}
 
+
+
+# --- hybrid search fusion ----------------------------------------------------------
+
+
+def test_rrf_rewards_items_both_rankings_like():
+    import numpy as np
+
+    from app.retrieval.retriever import rrf
+
+    dense = np.array([0.9, 0.1, 0.8, 0.2])  # ranks: item0 1st, item2 2nd, item3 3rd, item1 4th
+    keyword = np.array([0.0, 9.0, 8.0, 1.0])  # ranks: item1 1st, item2 2nd, item3 3rd, item0 4th
+    fused = rrf([dense, keyword])
+    assert int(np.argmax(fused)) == 2  # 2nd in both beats 1st in one but last in the other
+    assert fused[3] < fused[0] and fused[3] < fused[1]  # 3rd in both: below the one-sided winners
+
+
+def test_app_uses_the_fewshot_prompt_by_default(tmp_path, monkeypatch):
+    seen = []
+
+    class Model:
+        def generate(self, *, instructions, **_):
+            seen.append(instructions)
+            return json.dumps(SAMPLE), "fake-model"
+
+    monkeypatch.setattr(main, "store", LessonStore(tmp_path))
+    monkeypatch.delenv("LESSON_PROMPT", raising=False)
+    main.app.dependency_overrides[main.get_generator] = lambda: Model()
+    main.app.dependency_overrides[main.get_retriever] = lambda: StubRetriever([0])
+    try:
+        res = TestClient(main.app).post("/api/lessons/generate", json={"question": "Explain a", "notes": "notes"})
+    finally:
+        main.app.dependency_overrides.clear()
+    assert res.status_code == 201
+    assert "Citation rules (strict)" in seen[0] and "GOOD source" in seen[0]

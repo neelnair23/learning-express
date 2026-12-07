@@ -1,0 +1,213 @@
+{
+ "case": "stats-binomial",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   82,
+   60,
+   85,
+   63,
+   48,
+   41,
+   4,
+   66,
+   101
+  ],
+  "scores": [
+   0.567,
+   0.566,
+   0.473,
+   0.457,
+   0.45,
+   0.448,
+   0.436,
+   0.436,
+   0.433,
+   0.422
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 30.27,
+ "prompt_tokens": 6148,
+ "output_tokens": 6270,
+ "quotes": [
+  {
+   "id": "fixed-trials",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  },
+  {
+   "id": "independent-trials",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  },
+  {
+   "id": "random-variable-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 48,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the only valid binomial experiment because it has a fixed number of independent trials with two outcomes and a constant probability of success.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-binomial-distributions-3854be",
+  "title": "Understanding Binomial Distributions",
+  "subject": "Statistics",
+  "concept": "Identifying binomial experiments and calculating their probabilities",
+  "sources": [
+   {
+    "id": "fixed-trials",
+    "title": "Discrete Random Variables",
+    "locator": "237",
+    "excerpt": "There are a fixed number of trials. Think of trials as repetitions of an experiment."
+   },
+   {
+    "id": "independent-trials",
+    "title": "Discrete Random Variables",
+    "locator": "237",
+    "excerpt": "Because the n trials are independent, the outcome of one trial does not help in predicting the outcome of another trial."
+   },
+   {
+    "id": "random-variable-def",
+    "title": "Discrete Random Variables",
+    "locator": "227",
+    "excerpt": "A random variable describes the outcomes of a statistical experiment in words. The values of a random variable can vary with each repetition of an experiment."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-binomial-experiments",
+    "title": "Characteristics of Binomial Experiments",
+    "sourceRefs": [
+     "fixed-trials",
+     "independent-trials"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A binomial experiment consists of a fixed number of repeated independent trials with two possible outcomes.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A binomial experiment requires a fixed number of ",
+        "highlight": false
+       },
+       {
+        "text": "independent trials",
+        "highlight": true
+       },
+       {
+        "text": " where each trial results in success or failure.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because each trial is independent, the outcome of one trial gives no information about subsequent trials.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Independence ensures that trial outcomes do not affect ",
+        "highlight": false
+       },
+       {
+        "text": "future outcomes",
+        "highlight": true
+       },
+       {
+        "text": " during the experiment.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "binomial-formulas",
+    "title": "Binomial Probability Notation and Formula",
+    "sourceRefs": [
+     "random-variable-def"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "A binomial distribution is defined by parameters n, the number of trials, and p, the success probability.",
+      "durationMs": 5000,
+      "latex": "X \\sim B(n, p)",
+      "note": "Binomial random variable notation"
+     },
+     {
+      "narration": "The probability of obtaining exactly x successes is calculated using combinations and probabilities.",
+      "durationMs": 5000,
+      "latex": "P(X = x) = \\binom{n}{x} p^x (1 - p)^{n - x}",
+      "note": "Formula for exact probability"
+     },
+     {
+      "narration": "The expected number of successes, or mean, is the total number of trials multiplied by the probability of success.",
+      "durationMs": 5000,
+      "latex": "\\mu = n p",
+      "note": "Mean of a binomial distribution"
+     }
+    ]
+   },
+   {
+    "id": "binomial-practice",
+    "title": "Identifying Binomial Experiments",
+    "sourceRefs": [
+     "fixed-trials"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following scenarios describes a valid binomial experiment?",
+    "choices": [
+     {
+      "text": "Flipping a fair coin 10 times and counting the number of heads.",
+      "feedback": "Correct! The number of trials is fixed at 10, trials are independent, and the probability of heads is constant."
+     },
+     {
+      "text": "Selecting 5 cards from a deck without replacement and counting aces.",
+      "feedback": "Incorrect. Sampling without replacement makes the trials dependent on one another."
+     },
+     {
+      "text": "Rolling a die repeatedly until a six is rolled for the first time.",
+      "feedback": "Incorrect. The number of trials is not fixed ahead of time."
+     },
+     {
+      "text": "Recording the temperature of a city at noon every day for a month.",
+      "feedback": "Incorrect. Continuous measurements like temperature are not counts of success or failure."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider whether the experiment has a fixed number of independent trials with only two outcomes.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

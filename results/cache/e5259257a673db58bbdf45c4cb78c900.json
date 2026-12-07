@@ -1,0 +1,1 @@
+{"text": "{\"key_facts\":[{\"index\":0,\"covered\":false},{\"index\":1,\"covered\":true}],\"practice_correct\":true,\"practice_reason\":\"Option A correctly calculates the derivative of h(x) = sin(7x + 2) as 7 cos(7x + 2) using the chain rule.\",\"errors\":[]}", "model": "gemini-3.6-flash", "latency_s": 6.94, "prompt_tokens": 671, "output_tokens": 1806}

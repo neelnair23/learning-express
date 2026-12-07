@@ -1,0 +1,224 @@
+{
+ "case": "bio-glycolysis",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 66,
+ "retrieval": {
+  "pages": [
+   32,
+   48,
+   33,
+   34,
+   31,
+   47,
+   53,
+   43,
+   50,
+   45
+  ],
+  "scores": [
+   0.682,
+   0.664,
+   0.638,
+   0.608,
+   0.552,
+   0.542,
+   0.538,
+   0.527,
+   0.508,
+   0.498
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.58,
+ "prompt_tokens": 6139,
+ "output_tokens": 3611,
+ "quotes": [
+  {
+   "id": "glycolysis-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 31,
+   "on_gold": true
+  },
+  {
+   "id": "glycolysis-start-end",
+   "status": "verified",
+   "score": 100.0,
+   "page": 31,
+   "on_gold": true
+  },
+  {
+   "id": "glycolysis-outcomes",
+   "status": "verified",
+   "score": 100.0,
+   "page": 34,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately identifies the net yield of 2 ATP and 2 NADH per glucose molecule, and none of the distractor options are correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-glycolysis-9f3578",
+  "title": "Understanding Glycolysis",
+  "subject": "Biology",
+  "concept": "The two phases of glycolysis and its net molecular output",
+  "sources": [
+   {
+    "id": "glycolysis-definition",
+    "title": "7.2 Glycolysis",
+    "locator": "192",
+    "excerpt": "Glycolysis is the first step in the breakdown of glucose to extract energy for cellular metabolism."
+   },
+   {
+    "id": "glycolysis-start-end",
+    "title": "7.2 Glycolysis",
+    "locator": "192",
+    "excerpt": "Glycolysis begins with the six-carbon ring-shaped structure of a single glucose molecule and ends with two molecules of a three-carbon keto acid called pyruvate."
+   },
+   {
+    "id": "glycolysis-outcomes",
+    "title": "Outcomes of Glycolysis",
+    "locator": "195",
+    "excerpt": "Glycolysis begins with glucose and produces two pyruvate molecules, four new ATP molecules, and two molecules of NADH."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "glycolysis-basics",
+    "title": "Overview of Glycolysis",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Glycolysis takes place in the cytoplasm and breaks down glucose to extract energy for cellular metabolism.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Glycolysis is the ",
+        "highlight": false
+       },
+       {
+        "text": "first step in breaking down glucose",
+        "highlight": true
+       },
+       {
+        "text": " to extract energy for cellular metabolism, occurring in the cytoplasm.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "It transforms one six-carbon glucose molecule into two three-carbon pyruvate molecules.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The pathway splits a single ",
+        "highlight": false
+       },
+       {
+        "text": "six-carbon glucose into two three-carbon pyruvate",
+        "highlight": true
+       },
+       {
+        "text": " molecules across two distinct phases.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "glycolysis-energy-yield",
+    "title": "Phases and Net Energy Output",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The first half of glycolysis invests energy, consuming two ATP molecules to prepare glucose for splitting.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In the energy investment phase, the cell spends ",
+        "highlight": false
+       },
+       {
+        "text": "two ATP molecules",
+        "highlight": true
+       },
+       {
+        "text": " to phosphorylate and destabilize the six-carbon sugar.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The second half harvests energy, producing four ATP molecules and two high-energy NADH molecules.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The energy payoff phase extracts energy to yield ",
+        "highlight": false
+       },
+       {
+        "text": "a net gain of two ATP and two NADH",
+        "highlight": true
+       },
+       {
+        "text": " per glucose molecule.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "glycolysis-quiz",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "What is the net yield of energy-carrying molecules produced from one molecule of glucose during glycolysis?",
+    "choices": [
+     {
+      "text": "2 ATP and 2 NADH",
+      "feedback": "Correct! Although 4 ATP are produced in total, 2 ATP were invested in the first phase, resulting in a net gain of 2 ATP and 2 NADH."
+     },
+     {
+      "text": "4 ATP and 2 NADH",
+      "feedback": "Incorrect. While 4 ATP are synthesized in the second half, 2 ATP were consumed in the first half, so the net gain is 2 ATP."
+     },
+     {
+      "text": "2 ATP and 4 NADH",
+      "feedback": "Incorrect. Glycolysis yields 2 NADH molecules per glucose molecule, not 4."
+     },
+     {
+      "text": "4 ATP and 4 NADH",
+      "feedback": "Incorrect. Glycolysis requires an initial investment of 2 ATP and produces 4 total ATP and 2 NADH, leaving a net gain of 2 ATP and 2 NADH."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about the energy invested in the first half of glycolysis versus the energy harvested in the second half.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

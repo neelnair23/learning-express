@@ -1,0 +1,200 @@
+{
+ "case": "stats-independent-vs-exclusive",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   95,
+   62,
+   64,
+   107,
+   60,
+   85,
+   58,
+   63,
+   89,
+   86
+  ],
+  "scores": [
+   0.58,
+   0.55,
+   0.524,
+   0.512,
+   0.506,
+   0.481,
+   0.477,
+   0.475,
+   0.45,
+   0.431
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.66,
+ "prompt_tokens": 5951,
+ "output_tokens": 3373,
+ "quotes": [
+  {
+   "id": "independent-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  },
+  {
+   "id": "mutually-exclusive-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 85,
+   "on_gold": false
+  },
+  {
+   "id": "formula-review-exclusive",
+   "status": "verified",
+   "score": 100.0,
+   "page": 86,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correctly marked as the correct answer because two events that cannot occur simultaneously have a joint probability P(A AND B) equal to 0.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "independent-vs-mutually-exclusive-events-35d03a",
+  "title": "Independent vs Mutually Exclusive Events",
+  "subject": "Statistics",
+  "concept": "Distinction between independent events and mutually exclusive events",
+  "sources": [
+   {
+    "id": "independent-definition",
+    "title": "3.2 Independent and Mutually Exclusive Events",
+    "locator": "page 173",
+    "excerpt": "Two events A and B are independent events if the knowledge that one occurred does not affect the chance the other occurs."
+   },
+   {
+    "id": "mutually-exclusive-definition",
+    "title": "Key Terms",
+    "locator": "page 200",
+    "excerpt": "Two events are mutually exclusive if the probability that they both happen at the same time is zero."
+   },
+   {
+    "id": "formula-review-exclusive",
+    "title": "3.2 Independent and Mutually Exclusive Events",
+    "locator": "page 201",
+    "excerpt": "The events A and B are mutually exclusive events when they do not have any outcomes in common."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-explanation",
+    "title": "Core Concepts of Event Relationships",
+    "sourceRefs": [
+     "independent-definition",
+     "mutually-exclusive-definition",
+     "formula-review-exclusive"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Independent events mean that knowing one event occurred gives no information about whether the other event occurs.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For independent events, one event happening does not change the probability of the other.",
+        "highlight": false
+       },
+       {
+        "text": "Independence means outcomes do not influence each other's chances.",
+        "highlight": true
+       }
+      ]
+     },
+     {
+      "narration": "Mutually exclusive events cannot happen at the exact same time because they share no common outcomes.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When two events share no outcomes, they are mutually exclusive.",
+        "highlight": false
+       },
+       {
+        "text": "Mutually exclusive events cannot occur simultaneously.",
+        "highlight": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-equations",
+    "title": "Mathematical Definition Comparison",
+    "sourceRefs": [
+     "independent-definition",
+     "mutually-exclusive-definition"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "For independent events, the probability that both events occur is the product of their individual probabilities.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = P(A)P(B)",
+      "note": "Condition for independent events"
+     },
+     {
+      "narration": "For mutually exclusive events, the probability of both events occurring together is strictly zero.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = 0",
+      "note": "Condition for mutually exclusive events"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "mutually-exclusive-definition"
+    ],
+    "type": "practice",
+    "prompt": "If two events A and B cannot happen at the same time, what condition must be true about P(A AND B)?",
+    "choices": [
+     {
+      "text": "P(A AND B) = 0",
+      "feedback": "Correct! If two events cannot happen together, they are mutually exclusive, which means P(A AND B) = 0."
+     },
+     {
+      "text": "P(A AND B) = P(A)P(B)",
+      "feedback": "Incorrect. This equation holds for independent events, not mutually exclusive events."
+     },
+     {
+      "text": "P(A AND B) = 1",
+      "feedback": "Incorrect. If the events cannot occur together, the probability of both occurring cannot be 1."
+     },
+     {
+      "text": "P(A AND B) = P(A) + P(B)",
+      "feedback": "Incorrect. This is part of the addition rule for P(A OR B) when events are mutually exclusive, not P(A AND B)."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider what happens to the joint probability when two events cannot occur together.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

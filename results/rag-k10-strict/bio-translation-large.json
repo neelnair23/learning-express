@@ -1,0 +1,221 @@
+{
+ "case": "bio-translation",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 80,
+ "retrieval": {
+  "pages": [
+   44,
+   70,
+   49,
+   34,
+   29,
+   45,
+   37,
+   40,
+   28,
+   50
+  ],
+  "scores": [
+   0.762,
+   0.724,
+   0.681,
+   0.617,
+   0.616,
+   0.607,
+   0.596,
+   0.586,
+   0.57,
+   0.564
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.31,
+ "prompt_tokens": 5947,
+ "output_tokens": 5147,
+ "quotes": [
+  {
+   "id": "source-1",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "source-2",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "source-3",
+   "status": "verified",
+   "score": 100.0,
+   "page": 45,
+   "on_gold": true
+  },
+  {
+   "id": "source-4",
+   "status": "verified",
+   "score": 100.0,
+   "page": 45,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "The small ribosomal subunit is indeed the component directly responsible for binding the mRNA template during translation.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "protein-synthesis-via-translation-998bea",
+  "title": "Protein Synthesis via Translation",
+  "subject": "Biology",
+  "concept": "Mechanism of mRNA Translation into Protein",
+  "sources": [
+   {
+    "id": "source-1",
+    "title": "Genes and Proteins",
+    "locator": "403",
+    "excerpt": "Translation requires the input of an mRNA template, ribosomes, tRNAs, and various enzymatic factors."
+   },
+   {
+    "id": "source-2",
+    "title": "Genes and Proteins",
+    "locator": "403",
+    "excerpt": "The small subunit is responsible for binding the mRNA template, whereas the large subunit sequentially binds tRNAs."
+   },
+   {
+    "id": "source-3",
+    "title": "Genes and Proteins",
+    "locator": "404",
+    "excerpt": "Each tRNA anticodon can base pair with one or more of the mRNA codons for its amino acid."
+   },
+   {
+    "id": "source-4",
+    "title": "Genes and Proteins",
+    "locator": "404",
+    "excerpt": "The corresponding amino acid must be added later, once the tRNA is processed and exported to the cytoplasm."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "translation-machinery",
+    "title": "The Translation Machinery",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Translation converts nucleotide sequence information in mRNA into a specific chain of amino acids.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Translation builds proteins using an mRNA template, ribosomes, tRNAs, and enzymatic factors.",
+        "highlight": false
+       },
+       {
+        "text": " Key machinery decodes the mRNA.",
+        "highlight": true
+       }
+      ]
+     },
+     {
+      "narration": "The ribosome consists of two subunits that perform distinct functions during translation.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The small ribosomal subunit binds the mRNA template, while the large subunit sequentially binds tRNAs.",
+        "highlight": false
+       },
+       {
+        "text": " Subunits split functions efficiently.",
+        "highlight": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "trna-and-codons",
+    "title": "tRNA Adaptors and Codon Matching",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Transfer RNAs carry specific amino acids into the ribosome after being processed and exported.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Amino acids are added to processed tRNAs before they enter translation in the cytoplasm.",
+        "highlight": false
+       },
+       {
+        "text": " tRNAs act as molecular adaptors.",
+        "highlight": true
+       }
+      ]
+     },
+     {
+      "narration": "Inside the ribosome, tRNA anticodons align with mRNA codons to build the amino acid chain.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Each tRNA anticodon base pairs with matching mRNA codons to specify the protein sequence.",
+        "highlight": false
+       },
+       {
+        "text": " Anticodons match mRNA codons.",
+        "highlight": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "translation-practice",
+    "title": "Translation Practice",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which ribosomal component is directly responsible for binding the mRNA template during translation?",
+    "choices": [
+     {
+      "text": "The small subunit",
+      "feedback": "Correct! The small ribosomal subunit is responsible for binding the mRNA template."
+     },
+     {
+      "text": "The large subunit",
+      "feedback": "Incorrect. The large ribosomal subunit sequentially binds tRNAs and forms peptide bonds."
+     },
+     {
+      "text": "Aminoacyl tRNA synthetase",
+      "feedback": "Incorrect. Aminoacyl tRNA synthetase attaches amino acids to tRNAs prior to translation."
+     },
+     {
+      "text": "Signal recognition particle",
+      "feedback": "Incorrect. The signal recognition particle targets translating ribosomes to the ER membrane."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall how the roles of binding the mRNA template and binding tRNAs are divided between the two ribosomal subunits.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

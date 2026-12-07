@@ -181,6 +181,7 @@ def generate(
         prepared = prepare(req.question, req.notes, attachments, retriever)
         lesson, model_name = generate_lesson(
             generator, store, question=req.question, notes=req.notes, attachments=prepared.attachments,
+            prompt=config.lesson_prompt(),
             finalize=lambda lesson: label_sources(lesson, prepared.pages, prepared.has_images),
         )
         log.info(

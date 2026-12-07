@@ -1,0 +1,223 @@
+{
+ "case": "calc-chain-rule",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   57,
+   60,
+   56,
+   61,
+   62,
+   59,
+   63,
+   31,
+   94,
+   29
+  ],
+  "scores": [
+   0.671,
+   0.632,
+   0.618,
+   0.55,
+   0.545,
+   0.529,
+   0.522,
+   0.481,
+   0.475,
+   0.465
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.97,
+ "prompt_tokens": 5951,
+ "output_tokens": 4114,
+ "quotes": [
+  {
+   "id": "chain-rule-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "working-outside-in",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) correctly applies the chain rule to find the derivative of h(x) = cos(5x^2) as -10x sin(5x^2), and no other choice is correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "applying-the-chain-rule-f540a7",
+  "title": "Applying the Chain Rule",
+  "subject": "Calculus",
+  "concept": "Differentiating composite functions using the chain rule",
+  "sources": [
+   {
+    "id": "chain-rule-definition",
+    "title": "Calculus Volume 1",
+    "locator": "250",
+    "excerpt": "Instead, we use the chain rule, which states that the derivative of a composite function is the derivative of the outer function evaluated at the inner function times the derivative of the inner function."
+   },
+   {
+    "id": "working-outside-in",
+    "title": "Calculus Volume 1",
+    "locator": "251",
+    "excerpt": "When applying the chain rule to the composition of two or more functions, keep in mind that we work our way from the outside function in."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "chain-rule-concept",
+    "title": "Understanding the Chain Rule",
+    "sourceRefs": [
+     "chain-rule-definition",
+     "working-outside-in"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To differentiate a composite function, we first identify the outer function and the inner function.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "To differentiate a composite function, we identify the ",
+        "highlight": false
+       },
+       {
+        "text": "outer function and inner function",
+        "highlight": true
+       },
+       {
+        "text": " first.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The chain rule states that we take the derivative of the outer function evaluated at the inner function, and multiply by the derivative of the inner function.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "We multiply the derivative of the outer function by the ",
+        "highlight": false
+       },
+       {
+        "text": "derivative of the inner function",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Remember to always differentiate by working your way from the outside function in.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Always work from the ",
+        "highlight": false
+       },
+       {
+        "text": "outside function in",
+        "highlight": true
+       },
+       {
+        "text": " when taking derivatives of compositions.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chain-rule-worked-example",
+    "title": "Step-by-Step Chain Rule Example",
+    "sourceRefs": [
+     "chain-rule-definition"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us differentiate h(x) equal to sine of x cubed. Here, the outer function is sine and the inner function is x cubed.",
+      "durationMs": 5000,
+      "latex": "h(x) = \\sin(x^3)",
+      "note": "Identify outer function f(u) = sin(u) and inner function g(x) = x^3"
+     },
+     {
+      "narration": "First, take the derivative of the outer sine function, which gives cosine, keeping the inner x cubed unchanged inside.",
+      "durationMs": 5500,
+      "latex": "f'(g(x)) = \\cos(x^3)",
+      "note": "Differentiate outer function evaluated at inner function"
+     },
+     {
+      "narration": "Next, compute the derivative of the inner function x cubed, which is 3x squared.",
+      "durationMs": 5000,
+      "latex": "g'(x) = 3x^2",
+      "note": "Differentiate the inner function"
+     },
+     {
+      "narration": "Finally, multiply both parts together to complete the chain rule application.",
+      "durationMs": 5500,
+      "latex": "h'(x) = \\cos(x^3) \\cdot 3x^2 = 3x^2 \\cos(x^3)",
+      "note": "Multiply outer and inner derivatives"
+     }
+    ]
+   },
+   {
+    "id": "chain-rule-practice-question",
+    "title": "Practice Question",
+    "sourceRefs": [
+     "working-outside-in"
+    ],
+    "type": "practice",
+    "prompt": "Using the chain rule, what is the derivative of h(x) = cos(5x^2)?",
+    "choices": [
+     {
+      "text": "h'(x) = -sin(5x^2)",
+      "feedback": "Incorrect. You differentiated the outer function but forgot to multiply by the derivative of the inner function 5x^2."
+     },
+     {
+      "text": "h'(x) = -10x sin(5x^2)",
+      "feedback": "Correct! The derivative of cos(u) is -sin(u), and multiplying by the derivative of 5x^2 (which is 10x) yields -10x sin(5x^2)."
+     },
+     {
+      "text": "h'(x) = 10x cos(5x^2)",
+      "feedback": "Incorrect. Remember that the derivative of cosine is negative sine."
+     },
+     {
+      "text": "h'(x) = -sin(10x)",
+      "feedback": "Incorrect. The inner function remains 5x^2 inside the sine function; the derivative 10x is multiplied on the outside."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Identify the outer function cosine and inner function 5x squared, then apply the chain rule formula.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

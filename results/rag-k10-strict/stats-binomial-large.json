@@ -1,0 +1,206 @@
+{
+ "case": "stats-binomial",
+ "size": "large",
+ "config": "rag-k10-strict",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   82,
+   60,
+   85,
+   63,
+   48,
+   41,
+   4,
+   66,
+   101
+  ],
+  "scores": [
+   0.567,
+   0.566,
+   0.473,
+   0.457,
+   0.45,
+   0.448,
+   0.436,
+   0.436,
+   0.433,
+   0.422
+  ]
+ },
+ "prompt": "strict",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.62,
+ "prompt_tokens": 5952,
+ "output_tokens": 4072,
+ "quotes": [
+  {
+   "id": "binomial-outcomes",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  },
+  {
+   "id": "binomial-notation",
+   "status": "verified",
+   "score": 100.0,
+   "page": 60,
+   "on_gold": true
+  },
+  {
+   "id": "binomial-successes",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correctly identified as the only valid binomial experiment among the choices.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-binomial-distribution-03ba33",
+  "title": "Understanding the Binomial Distribution",
+  "subject": "Statistics",
+  "concept": "Identifying Binomial Experiments and Calculating Probabilities",
+  "sources": [
+   {
+    "id": "binomial-outcomes",
+    "title": "Introductory Statistics",
+    "locator": "237",
+    "excerpt": "There are only two possible outcomes, called \"success\" and \"failure,\" for each trial."
+   },
+   {
+    "id": "binomial-notation",
+    "title": "Introductory Statistics",
+    "locator": "239",
+    "excerpt": "Read this as \"X is a random variable with a binomial distribution.\""
+   },
+   {
+    "id": "binomial-successes",
+    "title": "Introductory Statistics",
+    "locator": "237",
+    "excerpt": "The random variable X = the number of successes obtained in the n independent trials."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-explanation",
+    "title": "Characteristics of a Binomial Experiment",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A scenario is binomial if it consists of a fixed number of independent trials, where each trial has only two outcomes.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "An experiment is binomial when there is a fixed number of independent trials, ",
+        "highlight": false
+       },
+       {
+        "text": "each with only two possible outcomes",
+        "highlight": true
+       },
+       {
+        "text": " called success and failure.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "We summarize a binomial random variable X using the parameters n for number of trials and p for success probability.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The random variable X counts total successes and is denoted as ",
+        "highlight": false
+       },
+       {
+        "text": "X ~ B(n, p)",
+        "highlight": true
+       },
+       {
+        "text": " with parameters n and p.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-equations",
+    "title": "Binomial Probability Formula",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To calculate the probability of obtaining exactly x successes in n trials, we use the binomial formula.",
+      "durationMs": 5000,
+      "latex": "P(X = x) = \\binom{n}{x} p^x (1-p)^{n-x}",
+      "note": "Binomial probability formula for x successes"
+     },
+     {
+      "narration": "For example, if we flip a fair coin 5 times, the number of trials n is 5 and the success probability p is 0.5.",
+      "durationMs": 5000,
+      "latex": "n = 5, \\quad p = 0.5, \\quad q = 1 - p = 0.5",
+      "note": "Identify n, p, and failure probability q"
+     },
+     {
+      "narration": "Substituting these values into the formula gives us the probability of getting exactly 3 heads.",
+      "durationMs": 5500,
+      "latex": "P(X = 3) = \\binom{5}{3} (0.5)^3 (0.5)^2 = 10 \\times 0.125 \\times 0.25 = 0.3125",
+      "note": "Calculate probability of 3 heads in 5 flips"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Identifying a Binomial Experiment",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which of the following scenarios describes a valid binomial experiment?",
+    "choices": [
+     {
+      "text": "Drawing cards from a deck without replacement until you get an ace.",
+      "feedback": "Incorrect. Drawing without replacement makes trials dependent, and the total number of trials is not fixed."
+     },
+     {
+      "text": "Flipping a fair coin 10 times and counting the total number of heads.",
+      "feedback": "Correct! There is a fixed number of independent trials (10) and exactly two outcomes per trial (heads or tails)."
+     },
+     {
+      "text": "Rolling a six-sided die until a 6 appears for the first time.",
+      "feedback": "Incorrect. Rolling until a success occurs is a geometric distribution because the number of trials is not fixed."
+     },
+     {
+      "text": "Measuring the heights of 20 randomly chosen college students.",
+      "feedback": "Incorrect. Height is a continuous variable, not a discrete count of success or failure outcomes."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Look for a scenario with a fixed number of trials, independent trials, and binary outcomes.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

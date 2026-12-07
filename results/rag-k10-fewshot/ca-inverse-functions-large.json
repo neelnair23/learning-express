@@ -1,0 +1,244 @@
+{
+ "case": "ca-inverse-functions",
+ "size": "large",
+ "config": "rag-k10-fewshot",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   61,
+   59,
+   55,
+   64,
+   58,
+   66,
+   63,
+   56,
+   57,
+   54
+  ],
+  "scores": [
+   0.618,
+   0.593,
+   0.579,
+   0.561,
+   0.543,
+   0.523,
+   0.522,
+   0.512,
+   0.511,
+   0.509
+  ]
+ },
+ "prompt": "fewshot",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 28.78,
+ "prompt_tokens": 6151,
+ "output_tokens": 5544,
+ "quotes": [
+  {
+   "id": "interchange-input-output",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "inverse-operations-order",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  },
+  {
+   "id": "one-to-one-requirement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 56,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because solving x = 2y + 6 for y gives f^-1(x) = (x - 6)/2, which correctly composes with f(x) to yield x.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-verifying-inverse-functions-d560c0",
+  "title": "Finding and Verifying Inverse Functions",
+  "subject": "Algebra",
+  "concept": "Finding an inverse function algebraically and verifying it through composition",
+  "sources": [
+   {
+    "id": "interchange-input-output",
+    "title": "College Algebra 2e, Section 3.7",
+    "locator": "p. 289",
+    "excerpt": "If we interchange the input and output of each coordinate pair of a function, the interchanged coordinate pairs would appear on the graph of the inverse function."
+   },
+   {
+    "id": "inverse-operations-order",
+    "title": "College Algebra 2e, Section 3.7",
+    "locator": "p. 290",
+    "excerpt": "Notice the inverse operations are in reverse order of the operations from the original function."
+   },
+   {
+    "id": "one-to-one-requirement",
+    "title": "College Algebra 2e, Section 3.7",
+    "locator": "p. 291",
+    "excerpt": "In order for a function to have an inverse, it must be a one-to-one function."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-inverse-functions",
+    "title": "How Inverse Functions Work",
+    "sourceRefs": [
+     "interchange-input-output",
+     "one-to-one-requirement"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "An inverse function completely reverses the input and output relationship of the original function.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "To find an inverse function, we swap the roles of input x and output y because ",
+        "highlight": false
+       },
+       {
+        "text": "an inverse function interchanges inputs and outputs",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Algebraically, we set y equal to the function expression, swap x and y, and then solve for y.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "After swapping x and y in the formula, ",
+        "highlight": false
+       },
+       {
+        "text": "solving for y isolates the inverse function",
+        "highlight": true
+       },
+       {
+        "text": " in terms of the new input variable.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To verify that two functions are true inverses, we compose them in both orders to see if they simplify to x.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "We verify the inverse relationship by checking if ",
+        "highlight": false
+       },
+       {
+        "text": "both function compositions evaluate to x",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "algebraic-inverse-example",
+    "title": "Finding and Verifying an Inverse",
+    "sourceRefs": [
+     "inverse-operations-order"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start by setting y equal to the original function expression.",
+      "durationMs": 4000,
+      "latex": "y = \\frac{2}{x-3} + 4",
+      "note": "Set up equation y = f(x)"
+     },
+     {
+      "narration": "Interchange x and y to reflect the input-output reversal of the inverse function.",
+      "durationMs": 4500,
+      "latex": "x = \\frac{2}{y-3} + 4",
+      "note": "Swap input x and output y"
+     },
+     {
+      "narration": "Subtract 4 from both sides and multiply to isolate the term containing y.",
+      "durationMs": 5000,
+      "latex": "x - 4 = \\frac{2}{y-3} \\implies y - 3 = \\frac{2}{x-4}",
+      "note": "Rearrange to solve for y - 3"
+     },
+     {
+      "narration": "Add 3 to isolate y, giving the candidate formula for the inverse function.",
+      "durationMs": 4500,
+      "latex": "f^{-1}(x) = \\frac{2}{x-4} + 3",
+      "note": "Final candidate inverse formula"
+     },
+     {
+      "narration": "Verify by composing f with its inverse to ensure the output simplifies back to x.",
+      "durationMs": 5500,
+      "latex": "f(f^{-1}(x)) = \\frac{2}{\\left(\\frac{2}{x-4} + 3\\right) - 3} + 4 = (x - 4) + 4 = x",
+      "note": "Composition confirms f(f^-1(x)) = x"
+     }
+    ]
+   },
+   {
+    "id": "practice-inverse-algebra",
+    "title": "Practice Finding and Verifying Inverses",
+    "sourceRefs": [
+     "inverse-operations-order"
+    ],
+    "type": "practice",
+    "prompt": "What is the inverse of the function f(x) = 2x + 6, and how do you verify it?",
+    "choices": [
+     {
+      "text": "f^-1(x) = (x - 6)/2, verified because f(f^-1(x)) = 2((x - 6)/2) + 6 = x",
+      "feedback": "Correct! Setting x = 2y + 6 gives 2y = x - 6, so y = (x - 6)/2. Composing f(f^-1(x)) confirms it simplifies to x."
+     },
+     {
+      "text": "f^-1(x) = 2x - 6, verified because f(f^-1(x)) = 2(2x - 6) + 6 = 4x - 6",
+      "feedback": "Incorrect. Notice that 4x - 6 is not equal to x, so this is not the inverse function."
+     },
+     {
+      "text": "f^-1(x) = (x + 6)/2, verified because f(f^-1(x)) = 2((x + 6)/2) + 6 = x + 12",
+      "feedback": "Incorrect. Subtracting 6 when solving x = 2y + 6 gives (x - 6)/2, not (x + 6)/2."
+     },
+     {
+      "text": "f^-1(x) = 1/(2x + 6), verified because the reciprocal is the inverse function",
+      "feedback": "Incorrect. The reciprocal function is not the inverse function f^-1(x)."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Replace f(x) with y, interchange x and y, isolate y, and check if composing the functions simplifies to x.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}
