@@ -7,3 +7,6 @@ rapidfuzz>=3.9
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 numpy>=2
 sentence-transformers>=6
+# Analysis notebook (notebooks/analysis.ipynb; open with Jupyter or VS Code)
+pandas>=3
+matplotlib>=3.9
