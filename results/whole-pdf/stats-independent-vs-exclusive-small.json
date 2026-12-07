@@ -1,0 +1,197 @@
+{
+ "case": "stats-independent-vs-exclusive",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 7,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 13.66,
+ "prompt_tokens": 4241,
+ "output_tokens": 2716,
+ "quotes": [
+  {
+   "id": "source-intro",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "source-indep",
+   "status": "verified",
+   "score": 95.9,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "source-mutex",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice B is correct because mutually exclusive events with non-zero probabilities cannot be independent, as knowing event A occurred reduces the probability of event B occurring to zero.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "independent-vs-mutually-exclusive-events-e8f0af",
+  "title": "Independent vs Mutually Exclusive Events",
+  "subject": "Statistics",
+  "concept": "Distinguishing between independent events and mutually exclusive events",
+  "sources": [
+   {
+    "id": "source-intro",
+    "title": "Introductory Statistics",
+    "locator": "Page 1, Section 3.2",
+    "excerpt": "Independent and mutually exclusive do not mean the same thing."
+   },
+   {
+    "id": "source-indep",
+    "title": "Introductory Statistics",
+    "locator": "Page 1-2, Section 3.2",
+    "excerpt": "Two events A and B are independent events if the knowledge that one occurred does not affect the chance the other occurs. P(A|B) = P(A) and P(A AND B) = P(A)P(B)."
+   },
+   {
+    "id": "source-mutex",
+    "title": "Introductory Statistics",
+    "locator": "Page 3, Section 3.2",
+    "excerpt": "A and B are mutually exclusive events if they cannot occur at the same time. This means that A and B do not share any outcomes and P(A AND B) = 0."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "concept-overview",
+    "title": "Key Distinction Between Event Types",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Independent events and mutually exclusive events describe two completely different relationships between outcomes.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Independent events and mutually exclusive events describe ",
+        "highlight": false
+       },
+       {
+        "text": "completely different relationships",
+        "highlight": true
+       },
+       {
+        "text": " in probability.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Independent events mean that knowing one event happened does not change the probability of the other event happening.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For independent events, occurrence of one event ",
+        "highlight": false
+       },
+       {
+        "text": "does not affect the probability",
+        "highlight": true
+       },
+       {
+        "text": " of the other.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Mutually exclusive events cannot happen at the same time, meaning if one occurs, the other is impossible.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For mutually exclusive events, the outcomes ",
+        "highlight": false
+       },
+       {
+        "text": "cannot occur simultaneously",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mathematical-rules",
+    "title": "Mathematical Conditions",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Two events are independent if the conditional probability of A given B equals the unconditional probability of A.",
+      "durationMs": 5000,
+      "latex": "P(A|B) = P(A)",
+      "note": "Condition for Independent Events"
+     },
+     {
+      "narration": "Equivalently, for independent events, the joint probability is the product of their individual probabilities.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = P(A) P(B)",
+      "note": "Product Rule for Independence"
+     },
+     {
+      "narration": "In contrast, mutually exclusive events cannot occur together, so their joint probability is always zero.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = 0",
+      "note": "Condition for Mutually Exclusive Events"
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "If two events A and B each have non-zero probabilities and are mutually exclusive, can they also be independent?",
+    "choices": [
+     {
+      "text": "Yes, mutually exclusive events are always independent.",
+      "feedback": "Incorrect. If P(A) > 0 and P(B) > 0, then P(A AND B) = 0, which cannot equal P(A) * P(B)."
+     },
+     {
+      "text": "No, because knowing A occurred changes the probability of B occurring to zero.",
+      "feedback": "Correct! Since P(A AND B) = 0, knowing A happened changes P(B|A) to 0, which is not equal to P(B)."
+     },
+     {
+      "text": "Yes, but only if P(A) equals P(B).",
+      "feedback": "Incorrect. Equal probabilities do not allow mutually exclusive non-zero events to be independent."
+     },
+     {
+      "text": "It depends on whether sampling was done with replacement.",
+      "feedback": "Incorrect. Non-zero mutually exclusive events can never satisfy the definition of independence."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about what knowing event A occurred tells you about the probability of event B occurring.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -40,8 +40,49 @@ Quality
 """
 
 
-def build_instructions(question: str, notes: str) -> str:
-    parts = [_RULES, f"Student's question: {question.strip()}"]
+# Prompt versions compared in the evaluation (backend/evaluation). "baseline" is the
+# original prompt and must stay byte-identical so cached evaluation calls still match.
+#
+# "strict" targets the main citation failure seen in the baseline run: excerpts that
+# mix in equations or paraphrase, so they can't be found in the materials.
+_STRICT = """\
+Citation rules (strict)
+- Every `sources` excerpt must be copied character-for-character from ONE passage of running prose
+  in the materials: a complete sentence or clause of 12-40 words.
+- Never quote equations, symbols, table cells, figure labels or captions; pick a nearby prose
+  sentence that states the same idea in words.
+- Do not paraphrase, shorten with "...", fix wording, or join sentences from different places.
+- If the materials have no prose sentence for an idea, do not cite it as a source and do not
+  teach it as if the materials said it.
+- `locator` is the page number printed on that page when one is visible."""
+
+# "fewshot" = strict + worked examples of good and bad excerpts. The topic (Newton's
+# second law) is deliberately outside the test set so the examples can't leak answers.
+_FEWSHOT = _STRICT + """
+
+Examples (the materials here are a physics chapter; your topic will differ)
+Materials say: "Newton's second law states that the acceleration of a system is directly
+proportional to and in the same direction as the net external force acting on the system,
+and inversely proportional to its mass. In equation form, F_net = ma."
+GOOD source:
+  {"id": "second-law", "title": "College Physics, Ch. 4", "locator": "p. 128",
+   "excerpt": "the acceleration of a system is directly proportional to and in the same direction as the net external force acting on the system"}
+BAD (paraphrased): "acceleration is proportional to force and inversely proportional to mass"
+BAD (equation):    "In equation form, F_net = ma."
+BAD (stitched):    "Newton's second law states ... inversely proportional to its mass\""""
+
+PROMPTS: dict[str, str] = {
+    "baseline": "",
+    "strict": _STRICT,
+    "fewshot": _FEWSHOT,
+}
+
+
+def build_instructions(question: str, notes: str, prompt: str = "baseline") -> str:
+    if prompt not in PROMPTS:
+        raise ValueError(f"unknown prompt version {prompt!r}; choose from {sorted(PROMPTS)}")
+    rules = _RULES + ("\n" + PROMPTS[prompt] + "\n" if PROMPTS[prompt] else "")
+    parts = [rules, f"Student's question: {question.strip()}"]
     if notes.strip():
         parts.append(f"Student's pasted notes:\n{notes.strip()}")
     return "\n\n".join(parts)

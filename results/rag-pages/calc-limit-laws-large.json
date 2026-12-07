@@ -1,0 +1,195 @@
+{
+ "case": "calc-limit-laws",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   60,
+   54,
+   59,
+   30
+  ],
+  "scores": [
+   0.626,
+   0.618,
+   0.61,
+   0.61,
+   0.601
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.48,
+ "prompt_tokens": 3198,
+ "output_tokens": 3371,
+ "quotes": [
+  {
+   "id": "theorem-2-5",
+   "status": "unverified",
+   "score": 78.2,
+   "page": 53,
+   "on_gold": false
+  },
+  {
+   "id": "example-2-14",
+   "status": "unverified",
+   "score": 62.3,
+   "page": 53,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is correctly marked as the correct answer because the Product Law states that the limit of a product of functions equals the product of their individual limits.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-with-limit-laws-3c8422",
+  "title": "Evaluating Limits with Limit Laws",
+  "subject": "Calculus",
+  "concept": "Using limit laws to evaluate algebraic limits",
+  "sources": [
+   {
+    "id": "theorem-2-5",
+    "title": "2.3 The Limit Laws",
+    "locator": "Page 141",
+    "excerpt": "Theorem 2.5 Limit Laws: Let f(x) and g(x) be defined for all x != a over some open interval containing a. Assume that lim_{x->a} f(x) = L and lim_{x->a} g(x) = M. Then sum, product, quotient, and power laws hold."
+   },
+   {
+    "id": "example-2-14",
+    "title": "Evaluating a Limit Using Limit Laws",
+    "locator": "Page 141",
+    "excerpt": "Example 2.14: Use the limit laws to evaluate lim_{x->-3} (4x + 2). Solution applies sum law, constant multiple law, and basic limit results to get -10."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "limit-laws-overview",
+    "title": "Understanding Limit Laws",
+    "sourceRefs": [
+     "theorem-2-5"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to break down complicated algebraic functions into simpler building blocks so we can evaluate limits directly.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws allow us to ",
+        "highlight": false
+       },
+       {
+        "text": "break down complicated limits",
+        "highlight": true
+       },
+       {
+        "text": " into basic arithmetic operations like addition and multiplication.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "As long as the limits of the individual components exist, we can evaluate each part independently and combine the results.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "We combine individual limits provided that ",
+        "highlight": false
+       },
+       {
+        "text": "each component limit exists",
+        "highlight": true
+       },
+       {
+        "text": " on its own.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "applying-limit-laws-example",
+    "title": "Step-by-Step Limit Evaluation",
+    "sourceRefs": [
+     "example-2-14"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us evaluate the limit of four x plus two as x approaches negative three.",
+      "durationMs": 4500,
+      "latex": "\\lim_{x \\to -3} (4x + 2)",
+      "note": "Original limit expression"
+     },
+     {
+      "narration": "First, we apply the sum law to split the expression into two separate limits.",
+      "durationMs": 5000,
+      "latex": "= \\lim_{x \\to -3} (4x) + \\lim_{x \\to -3} 2",
+      "note": "Apply Sum Law"
+     },
+     {
+      "narration": "Next, we use the constant multiple law to pull the constant four outside the limit.",
+      "durationMs": 5000,
+      "latex": "= 4 \\cdot \\lim_{x \\to -3} x + \\lim_{x \\to -3} 2",
+      "note": "Apply Constant Multiple Law"
+     },
+     {
+      "narration": "Finally, we substitute the basic limit values and compute negative ten.",
+      "durationMs": 5500,
+      "latex": "= 4(-3) + 2 = -10",
+      "note": "Evaluate basic limits and simplify"
+     }
+    ]
+   },
+   {
+    "id": "limit-laws-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "theorem-2-5"
+    ],
+    "type": "practice",
+    "prompt": "Which limit law allows you to write the limit of f(x) times g(x) as the limit of f(x) multiplied by the limit of g(x)?",
+    "choices": [
+     {
+      "text": "Sum Law",
+      "feedback": "Incorrect. The sum law applies to addition, writing the limit of [f(x) + g(x)] as the sum of limits."
+     },
+     {
+      "text": "Product Law",
+      "feedback": "Correct! The product law states that the limit of a product equals the product of the individual limits."
+     },
+     {
+      "text": "Quotient Law",
+      "feedback": "Incorrect. The quotient law applies to division, writing the limit of [f(x) / g(x)] as a quotient of limits."
+     },
+     {
+      "text": "Power Law",
+      "feedback": "Incorrect. The power law applies when a function is raised to an integer power, [f(x)]^n."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Identify the operation joining f of x and g of x inside the limit.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

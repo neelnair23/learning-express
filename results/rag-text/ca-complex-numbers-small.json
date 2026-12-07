@@ -1,0 +1,196 @@
+{
+ "case": "ca-complex-numbers",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 9,
+ "retrieval": {
+  "pages": [
+   3,
+   2,
+   4,
+   1,
+   6
+  ],
+  "scores": [
+   0.712,
+   0.625,
+   0.622,
+   0.616,
+   0.591
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.72,
+ "prompt_tokens": 1959,
+ "output_tokens": 3762,
+ "quotes": [
+  {
+   "id": "complex-number-def",
+   "status": "verified",
+   "score": 96.4,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "multiplying-complex-numbers",
+   "status": "unverified",
+   "score": 89.4,
+   "page": 3,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "The product of (2 + 3i) and (1 + 2i) is -4 + 7i, which is choice (A) and correctly marked as correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-and-multiplying-complex-numbers-db3d11",
+  "title": "Understanding and Multiplying Complex Numbers",
+  "subject": "Algebra",
+  "concept": "Complex numbers in standard form and multiplying them using FOIL",
+  "sources": [
+   {
+    "id": "complex-number-def",
+    "title": "College Algebra 2.4 Complex Numbers",
+    "locator": "Page 123",
+    "excerpt": "A complex number is a number of the form a + bi where a is the real part of the complex number and b is the imaginary part of the complex number."
+   },
+   {
+    "id": "multiplying-complex-numbers",
+    "title": "College Algebra 2.4 Complex Numbers",
+    "locator": "Page 126",
+    "excerpt": "To multiply two complex numbers, use the distributive property or the FOIL method. Remember that i^2 = -1. Group together the real terms and the imaginary terms."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-complex-numbers",
+    "title": "What is a Complex Number?",
+    "sourceRefs": [
+     "complex-number-def",
+     "multiplying-complex-numbers"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A complex number combines a real part and an imaginary part in standard form.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "A complex number has the standard form ",
+        "highlight": false
+       },
+       {
+        "text": "a + bi",
+        "highlight": true
+       },
+       {
+        "text": ", where a is the real part and b is the imaginary part.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When multiplying two complex numbers, expand them using FOIL just like binomials.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Multiply complex numbers using FOIL, and remember that ",
+        "highlight": false
+       },
+       {
+        "text": "i squared equals negative one",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "multiplying-example",
+    "title": "Multiplying Two Complex Numbers",
+    "sourceRefs": [
+     "multiplying-complex-numbers"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us multiply three plus two i by one minus four i using the FOIL method.",
+      "durationMs": 4000,
+      "latex": "(3 + 2i)(1 - 4i)",
+      "note": "Problem statement"
+     },
+     {
+      "narration": "Multiply First, Outer, Inner, and Last terms to expand the product.",
+      "durationMs": 5000,
+      "latex": "= 3(1) + 3(-4i) + 2i(1) + 2i(-4i)",
+      "note": "Apply FOIL method"
+     },
+     {
+      "narration": "Simplify each term, noting that two i times negative four i gives negative eight i squared.",
+      "durationMs": 5000,
+      "latex": "= 3 - 12i + 2i - 8i^2",
+      "note": "Multiply individual terms"
+     },
+     {
+      "narration": "Replace i squared with negative one and combine the real and imaginary components.",
+      "durationMs": 5500,
+      "latex": "= 3 - 10i - 8(-1) = 11 - 10i",
+      "note": "Substitute i^2 = -1 and combine like terms"
+     }
+    ]
+   },
+   {
+    "id": "practice-multiplying",
+    "title": "Practice: Complex Multiplication",
+    "sourceRefs": [
+     "multiplying-complex-numbers"
+    ],
+    "type": "practice",
+    "prompt": "What is the product of (2 + 3i) and (1 + 2i)?",
+    "choices": [
+     {
+      "text": "-4 + 7i",
+      "feedback": "Correct! Expanding gives 2 + 4i + 3i + 6i^2. Since 6i^2 = -6, 2 - 6 + 7i = -4 + 7i."
+     },
+     {
+      "text": "8 + 7i",
+      "feedback": "Incorrect. Remember that i squared equals negative one, so +6i^2 becomes -6, not +6."
+     },
+     {
+      "text": "2 + 6i",
+      "feedback": "Incorrect. Make sure to use FOIL to multiply all four term combinations, including outer and inner terms."
+     },
+     {
+      "text": "-4 + 6i",
+      "feedback": "Incorrect. Check your imaginary sum: 4i plus 3i equals 7i, not 6i."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Use the FOIL method to expand the expression, then replace i squared with negative one.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

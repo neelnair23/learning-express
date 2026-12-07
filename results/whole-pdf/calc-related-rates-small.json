@@ -1,0 +1,262 @@
+{
+ "case": "calc-related-rates",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 12,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.75,
+ "prompt_tokens": 6837,
+ "output_tokens": 3907,
+ "quotes": [
+  {
+   "id": "strategy-list",
+   "status": "verified",
+   "score": 93.1,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "caution-early-substitution",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (C) correctly states that numerical values of changing variables should be substituted after differentiating with respect to time.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "solving-related-rates-problems-12fd6d",
+  "title": "Solving Related Rates Problems",
+  "subject": "Calculus",
+  "concept": "Problem-solving strategy for related-rates problems",
+  "sources": [
+   {
+    "id": "strategy-list",
+    "title": "4.1 Related Rates",
+    "locator": "Page 2, Problem-Solving Strategy",
+    "excerpt": "1. Assign symbols to all variables involved in the problem. Draw a figure if applicable. 2. State, in terms of the variables, the information that is given and the rate to be determined. 3. Find an equation relating the variables... 4. Using the chain rule, differentiate both sides..."
+   },
+   {
+    "id": "caution-early-substitution",
+    "title": "4.1 Related Rates",
+    "locator": "Page 2, Examples of the Process",
+    "excerpt": "Note that when solving a related-rates problem, it is crucial not to substitute known values too soon. For example, if the value for a changing quantity is substituted into an equation before both sides of the equation are differentiated, then that quantity will behave as a constant"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "strategy-overview",
+    "title": "The 5-Step Related-Rates Strategy",
+    "sourceRefs": [
+     "strategy-list"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To solve a related rates problem, we start by assigning variables to changing quantities and stating what rate is given and what rate we need to find.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "First, assign variables to quantities that change with time, and ",
+        "highlight": false
+       },
+       {
+        "text": "identify the given and target rates of change",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Next, write an equation that relates these variables before taking any derivatives with respect to time.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Second, write an equation that ",
+        "highlight": false
+       },
+       {
+        "text": "relates the variable quantities",
+        "highlight": true
+       },
+       {
+        "text": " to each other.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Then, apply the chain rule to differentiate both sides with respect to time, creating an equation that connects their rates.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Third, use implicit differentiation and the chain rule to ",
+        "highlight": false
+       },
+       {
+        "text": "differentiate both sides with respect to time",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Finally, substitute the known numerical values into the derivative equation and solve for the unknown rate of change.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Lastly, substitute the known values into the derivative equation to ",
+        "highlight": false
+       },
+       {
+        "text": "solve for the unknown rate",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "balloon-example-derivation",
+    "title": "Differentiating the Volume of a Sphere",
+    "sourceRefs": [
+     "strategy-list"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We begin with the formula relating the volume V and radius r of a spherical balloon.",
+      "durationMs": 4500,
+      "latex": "V = \\frac{4}{3}\\pi r^3",
+      "note": "Relate the variable volume V and radius r"
+     },
+     {
+      "narration": "We take the derivative of both sides with respect to time t using the chain rule.",
+      "durationMs": 5000,
+      "latex": "\\frac{d}{dt}[V(t)] = \\frac{d}{dt}\\left[\\frac{4}{3}\\pi (r(t))^3\\right]",
+      "note": "Differentiate both sides with respect to time t"
+     },
+     {
+      "narration": "This gives us an equation directly relating the rate of change of volume to the rate of change of radius.",
+      "durationMs": 5000,
+      "latex": "\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}",
+      "note": "Apply the chain rule to r(t)^3"
+     },
+     {
+      "narration": "Now we rearrange to solve for dr/dt before substituting the specific values of r and dV/dt.",
+      "durationMs": 5000,
+      "latex": "\\frac{dr}{dt} = \\frac{1}{4\\pi r^2} \\frac{dV}{dt}",
+      "note": "Solve for the unknown rate dr/dt"
+     }
+    ]
+   },
+   {
+    "id": "substitution-timing-caution",
+    "title": "Critical Rule: Differentiate Before Substituting",
+    "sourceRefs": [
+     "caution-early-substitution"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A very common error in related-rates problems is plugging in specific numerical values for changing variables too early.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Never substitute values for changing quantities ",
+        "highlight": false
+       },
+       {
+        "text": "before differentiating both sides",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If you plug in a value before taking the derivative, that variable becomes a constant, making its derivative incorrectly zero.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Substituting too early turns a changing variable into a ",
+        "highlight": false
+       },
+       {
+        "text": "constant with a derivative of zero",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "strategy-list",
+     "caution-early-substitution"
+    ],
+    "type": "practice",
+    "prompt": "When solving a related-rates problem, at what step should you substitute the given numerical value of a changing variable?",
+    "choices": [
+     {
+      "text": "Before writing the equation relating the variables.",
+      "feedback": "Incorrect. Substituting values before writing the equation leaves no variables to relate."
+     },
+     {
+      "text": "Before differentiating the equation with respect to time.",
+      "feedback": "Incorrect. If you substitute a changing variable's value before differentiating, its derivative becomes zero, leading to an incorrect result."
+     },
+     {
+      "text": "After differentiating the equation with respect to time.",
+      "feedback": "Correct! Differentiating first ensures the derivative terms representing rates of change are preserved in the equation."
+     },
+     {
+      "text": "At any time, because the order of substitution does not matter.",
+      "feedback": "Incorrect. Order matters: substituting changing quantities early makes their derivatives wrongly equal to zero."
+     }
+    ],
+    "correctIndex": 2,
+    "steps": [
+     {
+      "narration": "Think about what happens to a variable's derivative if you replace it with a constant number before taking the derivative.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

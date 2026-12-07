@@ -1,0 +1,180 @@
+{
+ "case": "calc-limit-laws",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   60,
+   54,
+   59,
+   30,
+   97,
+   82,
+   56,
+   67,
+   55
+  ],
+  "scores": [
+   0.626,
+   0.618,
+   0.61,
+   0.61,
+   0.601,
+   0.584,
+   0.584,
+   0.581,
+   0.562,
+   0.561
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.28,
+ "prompt_tokens": 5798,
+ "output_tokens": 3303,
+ "quotes": [
+  {
+   "id": "openstax-calc-sec2-3",
+   "status": "unverified",
+   "score": 73.8,
+   "page": 94,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is correct because the product law explicitly states that the limit of a product is equal to the product of the individual limits.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-using-limit-laws-3220bb",
+  "title": "Evaluating Limits Using Limit Laws",
+  "subject": "Calculus",
+  "concept": "Evaluating limits of functions using algebraic limit laws",
+  "sources": [
+   {
+    "id": "openstax-calc-sec2-3",
+    "title": "Calculus Volume 1",
+    "locator": "Section 2.3, Page 141",
+    "excerpt": "Product law for limits: lim x->a (f(x) * g(x)) = lim x->a f(x) * lim x->a g(x) = L * M. Sum law for limits: lim x->a (f(x) + g(x)) = lim x->a f(x) + lim x->a g(x) = L + M."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-limit-laws",
+    "title": "Understanding Limit Laws",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to evaluate limits by breaking complex algebraic expressions into simpler components.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws allow us to evaluate limits by ",
+        "highlight": false
+       },
+       {
+        "text": "breaking complex expressions into simple parts",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "For polynomials and rational functions, these laws confirm that direct substitution works whenever defined.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For polynomials and rational functions, limit laws show that ",
+        "highlight": false
+       },
+       {
+        "text": "direct substitution works",
+        "highlight": true
+       },
+       {
+        "text": " whenever denominator is non-zero.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "worked-example-limit-law",
+    "title": "Evaluating a Limit Step by Step",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We start by breaking the sum into individual limit terms using the sum law.",
+      "durationMs": 4500,
+      "latex": "\\lim_{x \\to -3} (4x + 2) = \\lim_{x \\to -3} (4x) + \\lim_{x \\to -3} 2",
+      "note": "Apply the sum law"
+     },
+     {
+      "narration": "Next we factor out the constant scalar multiplier using the constant multiple law.",
+      "durationMs": 4500,
+      "latex": "= 4 \\cdot \\lim_{x \\to -3} x + \\lim_{x \\to -3} 2",
+      "note": "Apply constant multiple law"
+     },
+     {
+      "narration": "Finally we evaluate the basic limits to calculate the numerical answer.",
+      "durationMs": 4500,
+      "latex": "= 4(-3) + 2 = -10",
+      "note": "Evaluate basic limits"
+     }
+    ]
+   },
+   {
+    "id": "limit-laws-quiz",
+    "title": "Practice Limit Laws",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which limit law permits splitting the limit of a product into the product of two individual limits?",
+    "choices": [
+     {
+      "text": "Sum Law",
+      "feedback": "Incorrect. The sum law applies to the addition of two functions."
+     },
+     {
+      "text": "Product Law",
+      "feedback": "Correct! The product law states that the limit of a product equals the product of the limits."
+     },
+     {
+      "text": "Quotient Law",
+      "feedback": "Incorrect. The quotient law applies to the division of two functions."
+     },
+     {
+      "text": "Power Law",
+      "feedback": "Incorrect. The power law applies when taking a function to a constant power."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about how arithmetic operations on functions correspond directly to limit law names.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

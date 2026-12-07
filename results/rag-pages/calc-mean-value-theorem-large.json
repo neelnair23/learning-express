@@ -1,0 +1,235 @@
+{
+ "case": "calc-mean-value-theorem",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   63,
+   60,
+   62,
+   59
+  ],
+  "scores": [
+   0.606,
+   0.6,
+   0.598,
+   0.593,
+   0.573
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.84,
+ "prompt_tokens": 3202,
+ "output_tokens": 5182,
+ "quotes": [
+  {
+   "id": "mvt-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 59,
+   "on_gold": true
+  },
+  {
+   "id": "mvt-geo",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A correctly states the required conditions for the Mean Value Theorem, and no other option is correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-mean-value-theorem-60d5ce",
+  "title": "Understanding the Mean Value Theorem",
+  "subject": "Calculus",
+  "concept": "Hypotheses and Geometric Meaning of the Mean Value Theorem",
+  "sources": [
+   {
+    "id": "mvt-def",
+    "title": "The Mean Value Theorem",
+    "locator": "Page 333, Theorem 4.5",
+    "excerpt": "Let f be continuous over the closed interval [a, b] and differentiable over the open interval (a, b). Then, there exists at least one point c in (a, b) such that f'(c) = (f(b) - f(a)) / (b - a)."
+   },
+   {
+    "id": "mvt-geo",
+    "title": "The Mean Value Theorem and Its Meaning",
+    "locator": "Page 332",
+    "excerpt": "The Mean Value Theorem states that if f is continuous over the closed interval [a, b] and differentiable over the open interval (a, b), then there exists a point c in (a, b) such that the tangent line to the graph of f at c is parallel to the secant line connecting (a, f(a)) and (b, f(b))."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "mvt-hypotheses",
+    "title": "Hypotheses of the Theorem",
+    "sourceRefs": [
+     "mvt-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Before applying the Mean Value Theorem, we must verify two essential conditions on the function.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The function must be ",
+        "highlight": false
+       },
+       {
+        "text": "continuous on [a, b] and differentiable on (a, b)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If these conditions hold, the theorem guarantees that instantaneous change equals average change somewhere inside.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "There is at least one interior point c where ",
+        "highlight": false
+       },
+       {
+        "text": "instantaneous rate of change equals average rate of change",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-meaning",
+    "title": "Geometric Interpretation",
+    "sourceRefs": [
+     "mvt-geo"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The secant line connects the two endpoints of the graph over the given interval.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The secant line connects the endpoint coordinates ",
+        "highlight": false
+       },
+       {
+        "text": "(a, f(a)) and (b, f(b))",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The theorem promises at least one point c where the tangent line runs completely parallel to this secant line.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "At point c, the tangent line is ",
+        "highlight": false
+       },
+       {
+        "text": "parallel to the secant line connecting endpoints",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-formula",
+    "title": "The Mean Value Formula",
+    "sourceRefs": [
+     "mvt-def"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, we express the slope of the secant line connecting the endpoints of the interval.",
+      "durationMs": 4500,
+      "latex": "m_{\\text{sec}} = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Average rate of change over [a, b]"
+     },
+     {
+      "narration": "Next, we express the instantaneous slope of the function at an interior point c.",
+      "durationMs": 4000,
+      "latex": "m_{\\text{tan}} = f'(c)",
+      "note": "Instantaneous rate of change at c"
+     },
+     {
+      "narration": "Setting these two slopes equal gives us the main equation guaranteed by the Mean Value Theorem.",
+      "durationMs": 5000,
+      "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Guaranteed for at least one c in (a, b)"
+     }
+    ]
+   },
+   {
+    "id": "mvt-check",
+    "title": "Concept Check",
+    "sourceRefs": [
+     "mvt-def"
+    ],
+    "type": "practice",
+    "prompt": "Which conditions must a function f satisfy on an interval [a, b] in order to apply the Mean Value Theorem?",
+    "choices": [
+     {
+      "text": "Continuous on [a, b] and differentiable on (a, b)",
+      "feedback": "Correct! The function must be continuous on the closed interval [a, b] and differentiable on the open interval (a, b)."
+     },
+     {
+      "text": "Differentiable on [a, b] and f(a) = f(b)",
+      "feedback": "Incorrect. Equal values at endpoints f(a) = f(b) are required for Rolle's Theorem, not the general Mean Value Theorem."
+     },
+     {
+      "text": "Continuous on (a, b) and differentiable on [a, b]",
+      "feedback": "Incorrect. Continuity is required on the closed interval [a, b], including the endpoints."
+     },
+     {
+      "text": "Must be a polynomial function",
+      "feedback": "Incorrect. The Mean Value Theorem applies to any function that meets the continuity and differentiability requirements."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall the two interval requirements needed for the theorem to hold.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

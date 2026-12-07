@@ -1,0 +1,222 @@
+{
+ "case": "micro-ppf",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 76,
+ "retrieval": {
+  "pages": [
+   25,
+   32,
+   28,
+   29,
+   35
+  ],
+  "scores": [
+   0.645,
+   0.59,
+   0.587,
+   0.566,
+   0.537
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.72,
+ "prompt_tokens": 3863,
+ "output_tokens": 3332,
+ "quotes": [
+  {
+   "id": "openstax-ppf-intro",
+   "status": "verified",
+   "score": 100.0,
+   "page": 25,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-ppf-tradeoffs",
+   "status": "verified",
+   "score": 100.0,
+   "page": 32,
+   "on_gold": false
+  },
+  {
+   "id": "openstax-ppf-efficiency",
+   "status": "verified",
+   "score": 100.0,
+   "page": 28,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is the only correct answer because points inside the production possibilities frontier represent productive inefficiency.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-production-possibilities-front-487661",
+  "title": "Understanding the Production Possibilities Frontier",
+  "subject": "Economics",
+  "concept": "How the production possibilities frontier illustrates scarcity, tradeoffs, and efficiency",
+  "sources": [
+   {
+    "id": "openstax-ppf-intro",
+    "title": "Principles of Economics",
+    "locator": "Page 26",
+    "excerpt": "Because society has limited resources (e.g., labor, land, capital, raw materials) at any point in time, there is a limit to the quantities of goods and services it can produce."
+   },
+   {
+    "id": "openstax-ppf-tradeoffs",
+    "title": "Principles of Economics",
+    "locator": "Page 33",
+    "excerpt": "Both the individual opportunity set (or budget constraint) and the social production possibilities frontier show the constraints under which individual consumers and society as a whole operate."
+   },
+   {
+    "id": "openstax-ppf-efficiency",
+    "title": "Principles of Economics",
+    "locator": "Page 29",
+    "excerpt": "Productive efficiency means that, given the available inputs and technology, it is impossible to produce more of one good without decreasing the quantity that is produced of another good."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "ppf-basics",
+    "title": "Scarcity and Tradeoffs",
+    "sourceRefs": [
+     "openstax-ppf-intro",
+     "openstax-ppf-tradeoffs"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Society faces limited resources, placing a hard limit on how many goods and services can be produced at any given time.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because resources are limited, the ",
+        "highlight": false
+       },
+       {
+        "text": "production possibilities frontier",
+        "highlight": true
+       },
+       {
+        "text": " defines the maximum combinations of goods a society can produce.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Operating on the frontier means that producing more of one good requires giving up some of another good.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Moving along the curve illustrates ",
+        "highlight": false
+       },
+       {
+        "text": "opportunity cost",
+        "highlight": true
+       },
+       {
+        "text": " because obtaining more of one good requires sacrificing another.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-efficiency",
+    "title": "Efficiency and Limits",
+    "sourceRefs": [
+     "openstax-ppf-efficiency"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Points directly on the frontier represent productive efficiency where available inputs are fully utilized.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "All choices on the curve display ",
+        "highlight": false
+       },
+       {
+        "text": "productive efficiency",
+        "highlight": true
+       },
+       {
+        "text": " because you cannot produce more of one good without decreasing another.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Points inside the frontier mean resources are wasted, while points outside are unattainable with current resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Any combination inside the frontier is ",
+        "highlight": false
+       },
+       {
+        "text": "productively inefficient",
+        "highlight": true
+       },
+       {
+        "text": " because society could produce more of both goods.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-practice",
+    "title": "Test Your Understanding",
+    "sourceRefs": [
+     "openstax-ppf-efficiency",
+     "openstax-ppf-intro"
+    ],
+    "type": "practice",
+    "prompt": "What does a point located inside a society's production possibilities frontier represent?",
+    "choices": [
+     {
+      "text": "An unattainable level of production with current resources",
+      "feedback": "Incorrect. Points outside the frontier are unattainable with existing resources."
+     },
+     {
+      "text": "A choice that is productively inefficient and wasteful",
+      "feedback": "Correct! Points inside the frontier mean society is not using its available resources to their full potential."
+     },
+     {
+      "text": "The single point of allocative efficiency for society",
+      "feedback": "Incorrect. Allocative efficiency is a specific preferred choice located directly on the frontier, not inside it."
+     },
+     {
+      "text": "Maximum economic growth over a period of years",
+      "feedback": "Incorrect. Economic growth is shown by an outward shift of the entire frontier."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about whether all available resources and technology are being fully utilized at a point inside the curve.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

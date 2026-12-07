@@ -1,0 +1,214 @@
+{
+ "case": "bio-enzymes",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 49,
+ "retrieval": {
+  "pages": [
+   22,
+   23,
+   24,
+   29,
+   27
+  ],
+  "scores": [
+   0.67,
+   0.594,
+   0.587,
+   0.564,
+   0.524
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 12.72,
+ "prompt_tokens": 3196,
+ "output_tokens": 3353,
+ "quotes": [
+  {
+   "id": "source-activation-energy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 22,
+   "on_gold": true
+  },
+  {
+   "id": "source-free-energy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 22,
+   "on_gold": true
+  },
+  {
+   "id": "source-induced-fit",
+   "status": "verified",
+   "score": 100.0,
+   "page": 23,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A is the correct answer and is properly marked as correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-enzymes-speed-up-chemical-reactions-436601",
+  "title": "How Enzymes Speed Up Chemical Reactions",
+  "subject": "Biochemistry",
+  "concept": "Enzyme Catalysis and Activation Energy",
+  "sources": [
+   {
+    "id": "source-activation-energy",
+    "title": "6.5 Enzymes",
+    "locator": "Page 175",
+    "excerpt": "They only reduce the activation energy required to reach the transition state (Figure 6.15)."
+   },
+   {
+    "id": "source-free-energy",
+    "title": "6.5 Enzymes",
+    "locator": "Page 175",
+    "excerpt": "It is important to remember that enzymes do not change the reaction's ∆G. In other words, they do not change whether a reaction is exergonic (spontaneous) or endergonic."
+   },
+   {
+    "id": "source-induced-fit",
+    "title": "6.5 Enzymes",
+    "locator": "Page 176",
+    "excerpt": "As the enzyme and substrate come together, their interaction causes a mild shift in the enzyme's structure that confirms an ideal binding arrangement between the enzyme and the substrate's transition state."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "lowering-activation-energy",
+    "title": "Lowering Activation Energy",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Enzymes are biological catalysts that speed up chemical reactions inside living cells.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Enzymes speed up chemical reactions by lowering the ",
+        "highlight": false
+       },
+       {
+        "text": "activation energy required",
+        "highlight": true
+       },
+       {
+        "text": " to reach the transition state.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "It is important to note that lowering the energy barrier does not alter the starting or ending energy levels.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Enzymes do not alter the ",
+        "highlight": false
+       },
+       {
+        "text": "overall free energy change",
+        "highlight": true
+       },
+       {
+        "text": " of the reaction or its reactants and products.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "induced-fit-model",
+    "title": "The Induced Fit Mechanism",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When a substrate binds to an enzyme active site, both the enzyme and substrate undergo subtle conformational changes.",
+      "durationMs": 4800,
+      "segments": [
+       {
+        "text": "Substrate binding causes a dynamic ",
+        "highlight": false
+       },
+       {
+        "text": "induced fit",
+        "highlight": true
+       },
+       {
+        "text": " that optimizes active site binding.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This dynamic interaction strains chemical bonds within the substrate to promote reaction progression.",
+      "durationMs": 5200,
+      "segments": [
+       {
+        "text": "The active site contorts chemical bonds to stabilize the ",
+        "highlight": false
+       },
+       {
+        "text": "unstable transition state",
+        "highlight": true
+       },
+       {
+        "text": " during catalysis.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-enzyme-function",
+    "title": "Practice: Enzyme Catalysis",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "How does an enzyme increase the rate of a chemical reaction?",
+    "choices": [
+     {
+      "text": "By lowering the reaction's activation energy.",
+      "feedback": "Correct! Enzymes speed up reactions specifically by reducing the activation energy required to reach the transition state."
+     },
+     {
+      "text": "By increasing the free energy change (∆G) of the reaction.",
+      "feedback": "Incorrect. Enzymes do not change the reaction's overall free energy change (∆G)."
+     },
+     {
+      "text": "By changing an endergonic reaction into an exergonic reaction.",
+      "feedback": "Incorrect. Enzymes cannot change whether a reaction requires net energy input or releases net energy."
+     },
+     {
+      "text": "By permanently altering their own amino acid structure during the reaction.",
+      "feedback": "Incorrect. Enzymes remain ultimately unchanged after catalyzing a reaction."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall how enzymes interact with the transition state and whether they alter net free energy.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

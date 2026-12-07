@@ -1,0 +1,240 @@
+{
+ "case": "micro-demand-shifts",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {
+  "pages": [
+   32,
+   31,
+   29,
+   23,
+   30
+  ],
+  "scores": [
+   0.748,
+   0.678,
+   0.656,
+   0.655,
+   0.629
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.61,
+ "prompt_tokens": 3475,
+ "output_tokens": 4171,
+ "quotes": [
+  {
+   "id": "openstax-econ-ch3-p33",
+   "status": "verified",
+   "score": 100.0,
+   "page": 32,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-econ-ch3-p24",
+   "status": "verified",
+   "score": 100.0,
+   "page": 23,
+   "on_gold": false
+  },
+  {
+   "id": "openstax-econ-ch3-p32",
+   "status": "verified",
+   "score": 100.0,
+   "page": 31,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correctly identified as the only choice that causes a movement along the demand curve rather than a shift.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "demand-curve-shifts-vs-movement-along-the-curve-c1bdb5",
+  "title": "Demand Curve Shifts vs. Movement Along the Curve",
+  "subject": "Economics",
+  "concept": "Distinction between shifts in demand and movement along a demand curve",
+  "sources": [
+   {
+    "id": "openstax-econ-ch3-p33",
+    "title": "Principles of Microeconomics",
+    "locator": "Page 33, Section 3.2",
+    "excerpt": "A change in the price of a good or service causes a movement along a specific demand curve, and it typically leads to some change in the quantity demanded, but it does not shift the demand curve."
+   },
+   {
+    "id": "openstax-econ-ch3-p24",
+    "title": "Principles of Microeconomics",
+    "locator": "Page 24, Section 3.1",
+    "excerpt": "When economists talk about demand, they mean the relationship between a range of prices and the quantities demanded at those prices, as illustrated by a demand curve or a demand schedule."
+   },
+   {
+    "id": "openstax-econ-ch3-p32",
+    "title": "Principles of Microeconomics",
+    "locator": "Page 32, Section 3.2",
+    "excerpt": "A shift in demand means that at any price (and at every price), the quantity demanded will be different than it was before."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "shift-vs-movement-intro",
+    "title": "Movement Along vs. Shift of a Demand Curve",
+    "sourceRefs": [
+     "openstax-econ-ch3-p24",
+     "openstax-econ-ch3-p33"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Economists distinguish between the overall demand relationship and specific quantity points along the curve.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Demand represents the entire relationship across prices, while ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded is a specific point on the curve",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When the price of the good itself changes, we move from one point to another along the existing curve.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A change in the product's own price causes a ",
+        "highlight": false
+       },
+       {
+        "text": "movement along the demand curve",
+        "highlight": true
+       },
+       {
+        "text": ", changing quantity demanded.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If an economic factor other than price changes, the entire curve shifts to a new position.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When non-price economic factors change, ",
+        "highlight": false
+       },
+       {
+        "text": "the entire demand curve shifts",
+        "highlight": true
+       },
+       {
+        "text": " left or right.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "factors-shifting-demand",
+    "title": "What Factors Cause a Demand Shift?",
+    "sourceRefs": [
+     "openstax-econ-ch3-p32",
+     "openstax-econ-ch3-p33"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A demand shift means that consumers will purchase a different quantity at every single price point.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A shift alters the ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded at every price level",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Non-price shifters include changes in consumer income, preferences, population, expectations, or prices of related goods.",
+      "durationMs": 6000,
+      "segments": [
+       {
+        "text": "Shifts are driven by ",
+        "highlight": false
+       },
+       {
+        "text": "income, tastes, expectations, and related goods' prices",
+        "highlight": true
+       },
+       {
+        "text": ", not the good's own price.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "check-understanding",
+    "title": "Concept Check: Shift vs. Movement",
+    "sourceRefs": [
+     "openstax-econ-ch3-p33"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following scenarios causes a movement ALONG a product's demand curve rather than a shift of the demand curve?",
+    "choices": [
+     {
+      "text": "An increase in consumer incomes",
+      "feedback": "Incorrect. Income changes alter demand at every price level, shifting the entire curve."
+     },
+     {
+      "text": "A change in the price of the product itself",
+      "feedback": "Correct! A change in the good's own price changes the quantity demanded, which is represented by moving along the existing curve."
+     },
+     {
+      "text": "A change in consumer tastes and preferences",
+      "feedback": "Incorrect. Changes in preferences shift the entire demand curve left or right."
+     },
+     {
+      "text": "An increase in the price of a substitute good",
+      "feedback": "Incorrect. The price of a related good is an underlying factor that shifts the demand curve."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Ask yourself which option involves the product's own price rather than an outside economic variable.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

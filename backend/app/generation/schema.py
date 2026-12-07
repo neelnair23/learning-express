@@ -27,6 +27,8 @@ def generation_schema() -> dict[str, Any]:
     scenes = schema["properties"]["scenes"]
     scenes["minItems"] = MIN_SCENES
     scenes.pop("maxItems", None)
+    # The citation check result is the server's to set, not the model's.
+    schema["$defs"]["Source"]["properties"].pop("check", None)
     return schema
 
 

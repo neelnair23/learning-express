@@ -1,0 +1,201 @@
+{
+ "case": "calc-mean-value-theorem",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 10,
+ "retrieval": {
+  "pages": [
+   3,
+   8,
+   5,
+   7,
+   4,
+   2,
+   1,
+   9,
+   6,
+   0
+  ],
+  "scores": [
+   0.606,
+   0.6,
+   0.598,
+   0.593,
+   0.573,
+   0.488,
+   0.479,
+   0.466,
+   0.418,
+   0.378
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.92,
+ "prompt_tokens": 5802,
+ "output_tokens": 3539,
+ "quotes": [
+  {
+   "id": "mvt-statement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 4,
+   "on_gold": true
+  },
+  {
+   "id": "mvt-meaning",
+   "status": "verified",
+   "score": 100.0,
+   "page": 3,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately states the standard required hypotheses for the Mean Value Theorem, and no other option is correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-mean-value-theorem-474320",
+  "title": "Understanding the Mean Value Theorem",
+  "subject": "Calculus",
+  "concept": "The hypotheses, conclusion, and geometric meaning of the Mean Value Theorem.",
+  "sources": [
+   {
+    "id": "mvt-statement",
+    "title": "4.4 The Mean Value Theorem",
+    "locator": "Page 333, Theorem 4.5",
+    "excerpt": "Let f be continuous over the closed interval [a, b] and differentiable over the open interval (a, b). Then, there exists at least one point c in (a, b) such that f'(c) = (f(b) - f(a)) / (b - a)."
+   },
+   {
+    "id": "mvt-meaning",
+    "title": "4.4 The Mean Value Theorem",
+    "locator": "Page 332",
+    "excerpt": "The Mean Value Theorem states that if f is continuous over the closed interval [a, b] and differentiable over the open interval (a, b), then there exists a point c in (a, b) such that the tangent line to the graph of f at c is parallel to the secant line."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "mvt-explanation",
+    "title": "Hypotheses and Geometric Meaning",
+    "sourceRefs": [
+     "mvt-statement",
+     "mvt-meaning"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To apply the Mean Value Theorem, a function must be continuous on a closed interval and differentiable on the open interval.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To apply the Mean Value Theorem, a function must be ",
+        "highlight": false
+       },
+       {
+        "text": "continuous on [a, b] and differentiable on (a, b)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Under these conditions, there is at least one point c inside the interval where the tangent line is parallel to the secant line.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "It guarantees at least one point c inside (a, b) where the tangent line is ",
+        "highlight": false
+       },
+       {
+        "text": "parallel to the secant line",
+        "highlight": true
+       },
+       {
+        "text": " between the endpoints.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-formula",
+    "title": "The MVT Equation",
+    "sourceRefs": [
+     "mvt-statement"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We start by calculating the average rate of change between the endpoints a and b.",
+      "durationMs": 4500,
+      "latex": "\\text{Average Rate of Change} = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Slope of the secant line"
+     },
+     {
+      "narration": "The theorem guarantees a point c in the interval where the derivative equals this secant slope.",
+      "durationMs": 5000,
+      "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Instantaneous rate equals average rate"
+     },
+     {
+      "narration": "For example, driving an average velocity of 45 mph means your speedometer read exactly 45 mph at some moment c.",
+      "durationMs": 5500,
+      "latex": "v(c) = s'(c) = \\frac{s(b) - s(a)}{b - a} = 45",
+      "note": "Application to velocity"
+     }
+    ]
+   },
+   {
+    "id": "mvt-practice",
+    "title": "Checking Requirements",
+    "sourceRefs": [
+     "mvt-statement",
+     "mvt-meaning"
+    ],
+    "type": "practice",
+    "prompt": "Which set of conditions must a function f satisfy over an interval to guarantee the conclusion of the Mean Value Theorem?",
+    "choices": [
+     {
+      "text": "f is continuous on [a, b] and differentiable on (a, b)",
+      "feedback": "Correct! Continuity on the closed interval [a, b] and differentiability on the open interval (a, b) are the required hypotheses."
+     },
+     {
+      "text": "f(a) = f(b) = 0",
+      "feedback": "Incorrect. Having equal endpoint values is a requirement for Rolle's theorem, not the general Mean Value Theorem."
+     },
+     {
+      "text": "f is differentiable everywhere on the real line",
+      "feedback": "Incorrect. Global differentiability is not required; differentiability on (a, b) and continuity on [a, b] are sufficient."
+     },
+     {
+      "text": "f is a linear function",
+      "feedback": "Incorrect. The theorem applies to non-linear functions as long as they are continuous on [a, b] and differentiable on (a, b)."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider the necessary conditions regarding continuity and differentiability on the specified interval.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

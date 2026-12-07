@@ -1,0 +1,240 @@
+{
+ "case": "stats-standard-deviation",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 11,
+ "retrieval": {
+  "pages": [
+   0,
+   2,
+   9,
+   1,
+   7,
+   4,
+   3,
+   5,
+   10,
+   8
+  ],
+  "scores": [
+   0.612,
+   0.601,
+   0.566,
+   0.518,
+   0.506,
+   0.437,
+   0.419,
+   0.343,
+   0.329,
+   0.269
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.31,
+ "prompt_tokens": 5800,
+ "output_tokens": 2719,
+ "quotes": [
+  {
+   "id": "source-sd-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "source-sd-variance",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "source-sd-sample-formula",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) accurately states that standard deviation measures spread around the mean and that the final square root converts variance back to the original units of measurement.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "standard-deviation-concept-and-calculation-25a02b",
+  "title": "Standard Deviation: Concept and Calculation",
+  "subject": "Statistics",
+  "concept": "Understanding and Calculating Standard Deviation",
+  "sources": [
+   {
+    "id": "source-sd-definition",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 107, Section 2.7",
+    "excerpt": "The standard deviation is a number that measures how far data values are from their mean. The standard deviation provides a numerical measure of the overall amount of variation in a data set"
+   },
+   {
+    "id": "source-sd-variance",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 108, Section 2.7",
+    "excerpt": "To calculate the standard deviation, we need to calculate the variance first. The variance is the average of the squares of the deviations"
+   },
+   {
+    "id": "source-sd-sample-formula",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 109, Section 2.7",
+    "excerpt": "For the sample standard deviation, the denominator is n - 1, that is the sample size MINUS 1."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-sd-meaning",
+    "title": "What Standard Deviation Measures",
+    "sourceRefs": [
+     "source-sd-definition",
+     "source-sd-variance"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Standard deviation provides a single numerical measure of how far data values are spread out from their mean.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Standard deviation measures the ",
+        "highlight": false
+       },
+       {
+        "text": "overall spread of data values around their mean",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "A smaller standard deviation means values are closely packed around the average, while a larger value indicates higher variation.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Low variation means data is concentrated near the mean, whereas high variation leads to a ",
+        "highlight": false
+       },
+       {
+        "text": "larger standard deviation",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because deviations sum to zero, we square each deviation to compute the variance before taking the square root to return to original units.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Squaring deviations prevents cancellation, and taking the square root returns the measure to ",
+        "highlight": false
+       },
+       {
+        "text": "original data units",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-sd-calculation",
+    "title": "Calculating Sample Standard Deviation",
+    "sourceRefs": [
+     "source-sd-variance",
+     "source-sd-sample-formula"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, find the deviation for each data point by subtracting the sample mean from the value.",
+      "durationMs": 4500,
+      "latex": "\\text{Deviation} = x - \\bar{x}",
+      "note": "Difference between each value and the mean"
+     },
+     {
+      "narration": "Next, square each deviation to make all values positive.",
+      "durationMs": 4000,
+      "latex": "\\text{Squared Deviation} = (x - \\bar{x})^2",
+      "note": "Prevents positive and negative deviations from cancelling out"
+     },
+     {
+      "narration": "Sum the squared deviations and divide by sample size minus one to get the sample variance.",
+      "durationMs": 5500,
+      "latex": "s^2 = \\frac{\\sum (x - \\bar{x})^2}{n - 1}",
+      "note": "Dividing by n - 1 gives an unbiased estimate for sample data"
+     },
+     {
+      "narration": "Finally, take the square root of the sample variance to obtain the sample standard deviation.",
+      "durationMs": 5000,
+      "latex": "s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}",
+      "note": "Square root returns the units to the original measurement scale"
+     }
+    ]
+   },
+   {
+    "id": "practice-sd-check",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-sd-definition",
+     "source-sd-variance",
+     "source-sd-sample-formula"
+    ],
+    "type": "practice",
+    "prompt": "What does a dataset's standard deviation tell us, and why do we take the square root at the end of the calculation?",
+    "choices": [
+     {
+      "text": "It measures total central location, and the square root converts the mean into a percentage.",
+      "feedback": "Incorrect. Standard deviation measures spread around the mean, not central location or percentages."
+     },
+     {
+      "text": "It measures spread around the mean, and the square root converts variance back into the original units of measurement.",
+      "feedback": "Correct! Variance is measured in squared units, so taking the square root restores the original units of measurement."
+     },
+     {
+      "text": "It measures sample size, and taking the square root removes negative numbers from the dataset.",
+      "feedback": "Incorrect. Standard deviation measures variation, and squaring (not the final square root) makes negative deviations positive."
+     },
+     {
+      "text": "It measures skewness, and taking the square root guarantees that the data becomes bell-shaped.",
+      "feedback": "Incorrect. Standard deviation does not measure skewness or alter the shape of the underlying data distribution."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about what squaring deviations does to the unit of measurement, and why we reverse that step at the very end.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

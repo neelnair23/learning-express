@@ -1,0 +1,214 @@
+{
+ "case": "calc-limit-laws",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 31.7,
+ "prompt_tokens": 62998,
+ "output_tokens": 4454,
+ "quotes": [
+  {
+   "id": "limit-laws-theorem",
+   "status": "unverified",
+   "score": 74.6,
+   "page": 96,
+   "on_gold": false
+  },
+  {
+   "id": "indeterminate-form-strategy",
+   "status": "unverified",
+   "score": 66.2,
+   "page": 56,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is correct because evaluating the denominator via direct substitution determines whether the Quotient Law can be applied directly or if the expression is indeterminate.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-using-limit-laws-20f606",
+  "title": "Evaluating Limits Using Limit Laws",
+  "subject": "Calculus",
+  "concept": "Evaluating limits algebraically using basic limit laws and algebraic simplification",
+  "sources": [
+   {
+    "id": "limit-laws-theorem",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Page 141, Section 2.3",
+    "excerpt": "The limit laws allow us to evaluate limits of functions without having to go through step-by-step processes each time... Sum law, Difference law, Constant multiple law, Product law, Quotient law..."
+   },
+   {
+    "id": "indeterminate-form-strategy",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Page 144, Section 2.3",
+    "excerpt": "If f(x)/g(x) has the indeterminate form 0/0, factor each function and cancel out any common factors, or multiply by the conjugate, then apply the limit laws."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-limit-laws",
+    "title": "Breaking Down Limits with Limit Laws",
+    "sourceRefs": [
+     "limit-laws-theorem"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to evaluate limits algebraically by breaking complex functions into simpler pieces.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws allow us to evaluate limits algebraically by breaking ",
+        "highlight": false
+       },
+       {
+        "text": "complex functions into simpler basic limits",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The basic building blocks state that the limit of a constant is the constant itself, and the limit of x as x approaches a is simply a.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The basic building blocks state that ",
+        "highlight": false
+       },
+       {
+        "text": "the limit of a constant is the constant",
+        "highlight": true
+       },
+       {
+        "text": " and the limit of x as x approaches a is a.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "basic-algebraic-limit",
+    "title": "Evaluating a Polynomial Limit",
+    "sourceRefs": [
+     "limit-laws-theorem"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Suppose we want to find the limit of four x plus two as x approaches negative three.",
+      "durationMs": 4500,
+      "latex": "\\lim_{x \\to -3} (4x + 2)",
+      "note": "Original limit expression"
+     },
+     {
+      "narration": "Using the Sum Law, we can split the limit into the sum of two separate limits.",
+      "durationMs": 5000,
+      "latex": "= \\lim_{x \\to -3} (4x) + \\lim_{x \\to -3} 2",
+      "note": "Apply Sum Law"
+     },
+     {
+      "narration": "Next, use the Constant Multiple Law to pull out the factor of four.",
+      "durationMs": 5000,
+      "latex": "= 4 \\lim_{x \\to -3} x + \\lim_{x \\to -3} 2",
+      "note": "Apply Constant Multiple Law"
+     },
+     {
+      "narration": "Finally, apply basic limit results to substitute negative three for x and evaluate.",
+      "durationMs": 5000,
+      "latex": "= 4(-3) + 2 = -10",
+      "note": "Substitute basic limits and calculate"
+     }
+    ]
+   },
+   {
+    "id": "indeterminate-form-example",
+    "title": "Handling Indeterminate Form 0/0",
+    "sourceRefs": [
+     "indeterminate-form-strategy"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "When direct substitution into a quotient yields zero over zero, the quotient law cannot be applied directly.",
+      "durationMs": 5000,
+      "latex": "\\lim_{x \\to 3} \\frac{x^2 - 3x}{2x^2 - 5x - 3}",
+      "note": "Direct substitution gives 0/0"
+     },
+     {
+      "narration": "Factor the numerator and denominator to isolate the common factor causing the zero.",
+      "durationMs": 5500,
+      "latex": "= \\lim_{x \\to 3} \\frac{x(x - 3)}{(x - 3)(2x + 1)}",
+      "note": "Factor numerator and denominator"
+     },
+     {
+      "narration": "Cancel the common factor of x minus three for all x not equal to three.",
+      "durationMs": 5000,
+      "latex": "= \\lim_{x \\to 3} \\frac{x}{2x + 1}",
+      "note": "Cancel common factor (x - 3)"
+     },
+     {
+      "narration": "Now apply the quotient and basic limit laws to find the final value.",
+      "durationMs": 5000,
+      "latex": "= \\frac{3}{2(3) + 1} = \\frac{3}{7}",
+      "note": "Evaluate using Quotient Law"
+     }
+    ]
+   },
+   {
+    "id": "practice-limit-laws",
+    "title": "Practice: Applying Limit Laws",
+    "sourceRefs": [
+     "limit-laws-theorem",
+     "indeterminate-form-strategy"
+    ],
+    "type": "practice",
+    "prompt": "What should you check first when evaluating a limit of a rational function using limit laws?",
+    "choices": [
+     {
+      "text": "Immediately cancel all variables from numerator and denominator.",
+      "feedback": "Incorrect. You only cancel common factors if direct substitution yields an indeterminate form like 0/0."
+     },
+     {
+      "text": "Try direct substitution to see if the denominator's limit is non-zero.",
+      "feedback": "Correct! If the denominator's limit is non-zero, the quotient law applies directly."
+     },
+     {
+      "text": "Conclude the limit does not exist whenever the denominator reaches zero.",
+      "feedback": "Incorrect. A zero denominator might yield an indeterminate form 0/0, which can often be simplified to a finite limit."
+     },
+     {
+      "text": "Always graph the function before applying any algebraic limit laws.",
+      "feedback": "Incorrect. Limit laws allow us to compute limits algebraically without needing a graph."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about which condition allows the Quotient Law to be applied directly.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

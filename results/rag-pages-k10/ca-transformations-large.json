@@ -1,0 +1,233 @@
+{
+ "case": "ca-transformations",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   46,
+   51,
+   48,
+   52,
+   78,
+   50,
+   54,
+   53,
+   47,
+   62
+  ],
+  "scores": [
+   0.782,
+   0.715,
+   0.701,
+   0.663,
+   0.64,
+   0.634,
+   0.625,
+   0.609,
+   0.608,
+   0.601
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.97,
+ "prompt_tokens": 5801,
+ "output_tokens": 4851,
+ "quotes": [
+  {
+   "id": "vertical-shift-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 46,
+   "on_gold": true
+  },
+  {
+   "id": "horizontal-shift-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 48,
+   "on_gold": true
+  },
+  {
+   "id": "combining-shifts",
+   "status": "verified",
+   "score": 100.0,
+   "page": 52,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) is correct because subtracting 4 inside the function shifts the graph right 4 units and adding 5 outside shifts the graph up 5 units.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "vertical-and-horizontal-function-shifts-5a2af5",
+  "title": "Vertical and Horizontal Function Shifts",
+  "subject": "Algebra",
+  "concept": "Understanding vertical and horizontal shifts in function graphs",
+  "sources": [
+   {
+    "id": "vertical-shift-def",
+    "title": "3.5 Transformation of Functions",
+    "locator": "Page 249",
+    "excerpt": "Given a function f(x), a new function g(x) = f(x) + k, where k is a constant, is a vertical shift of the function f(x)."
+   },
+   {
+    "id": "horizontal-shift-def",
+    "title": "3.5 Transformation of Functions",
+    "locator": "Page 251",
+    "excerpt": "Given a function f(x), a new function g(x) = f(x - h), where h is a constant, is a horizontal shift of the function f(x)."
+   },
+   {
+    "id": "combining-shifts",
+    "title": "3.5 Transformation of Functions",
+    "locator": "Page 255",
+    "excerpt": "Vertical shifts are outside changes that affect the output (y-) values and shift the function up or down. Horizontal shifts are inside changes that affect the input (x-) values and shift the function left or right."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-shifts",
+    "title": "Understanding Function Shifts",
+    "sourceRefs": [
+     "vertical-shift-def",
+     "horizontal-shift-def",
+     "combining-shifts"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A vertical shift moves a graph up or down by modifying the output values of the function directly.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A vertical shift adds or subtracts a constant outside the function, moving the graph ",
+        "highlight": false
+       },
+       {
+        "text": "upward or downward",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "A horizontal shift moves a graph left or right by modifying the input values inside the function.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A horizontal shift modifies the input inside the function, shifting the graph ",
+        "highlight": false
+       },
+       {
+        "text": "left or right",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Notice the direction of horizontal shifts: subtracting a positive value inside shifts the graph to the right.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Subtracting a positive constant inside the function shifts the graph ",
+        "highlight": false
+       },
+       {
+        "text": "to the right",
+        "highlight": true
+       },
+       {
+        "text": ", while adding a constant shifts it to the left.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-shifts",
+    "title": "Algebraic Shift Notation",
+    "sourceRefs": [
+     "combining-shifts"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start with the base absolute value function, f of x equals the absolute value of x.",
+      "durationMs": 4000,
+      "latex": "f(x) = |x|",
+      "note": "Base function"
+     },
+     {
+      "narration": "Replacing x with x plus 1 inside the absolute value shifts the graph left by 1 unit.",
+      "durationMs": 5000,
+      "latex": "g(x) = |x + 1|",
+      "note": "Horizontal shift left 1 unit"
+     },
+     {
+      "narration": "Subtracting 3 outside the function then shifts the entire graph down by 3 units.",
+      "durationMs": 5000,
+      "latex": "h(x) = |x + 1| - 3",
+      "note": "Vertical shift down 3 units"
+     }
+    ]
+   },
+   {
+    "id": "practice-shifts",
+    "title": "Test Your Understanding",
+    "sourceRefs": [
+     "vertical-shift-def",
+     "horizontal-shift-def"
+    ],
+    "type": "practice",
+    "prompt": "How is the graph of g(x) = (x - 4)^2 + 5 transformed from the base function f(x) = x^2?",
+    "choices": [
+     {
+      "text": "Shifted right 4 units and up 5 units",
+      "feedback": "Correct! Subtracting 4 inside the function shifts right 4 units, and adding 5 outside shifts up 5 units."
+     },
+     {
+      "text": "Shifted left 4 units and up 5 units",
+      "feedback": "Incorrect. Subtracting 4 inside the function, x minus 4, shifts the graph to the right, not left."
+     },
+     {
+      "text": "Shifted right 4 units and down 5 units",
+      "feedback": "Incorrect. Adding 5 outside the function shifts the graph upward, not downward."
+     },
+     {
+      "text": "Shifted left 4 units and down 5 units",
+      "feedback": "Incorrect. Both the horizontal direction (right) and vertical direction (up) are reversed in this choice."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the shift inside the squared term for horizontal movement and the constant outside for vertical movement.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

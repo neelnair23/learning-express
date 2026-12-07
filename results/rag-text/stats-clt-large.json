@@ -1,0 +1,249 @@
+{
+ "case": "stats-clt",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   30,
+   39,
+   54,
+   72
+  ],
+  "scores": [
+   0.625,
+   0.619,
+   0.617,
+   0.559,
+   0.553
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 12.72,
+ "prompt_tokens": 3752,
+ "output_tokens": 3623,
+ "quotes": [
+  {
+   "id": "clt-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 53,
+   "on_gold": false
+  },
+  {
+   "id": "clt-parameters",
+   "status": "verified",
+   "score": 100.0,
+   "page": 53,
+   "on_gold": false
+  },
+  {
+   "id": "clt-sample-size",
+   "status": "verified",
+   "score": 100.0,
+   "page": 39,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because for n = 100, the Central Limit Theorem dictates that the sample mean distribution is approximately normal with mean equal to the population mean (50) and standard error equal to 10 / sqrt(100) = 1.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "central-limit-theorem-for-sample-means-33ae34",
+  "title": "Central Limit Theorem for Sample Means",
+  "subject": "Statistics",
+  "concept": "The sampling distribution of sample means approaches a normal distribution as sample size increases",
+  "sources": [
+   {
+    "id": "clt-definition",
+    "title": "The Central Limit Theorem for Sample Means",
+    "locator": "Page 54",
+    "excerpt": "If the size (n) of the sample is sufficiently large, then the distribution of the sample means and the distribution of the sample sums will approximate a normal distributions regardless of the shape of the population."
+   },
+   {
+    "id": "clt-parameters",
+    "title": "Chapter Review 7.1",
+    "locator": "Page 54, Section 7.1",
+    "excerpt": "The mean of the sample means will equal the population mean. The standard deviation of the distribution of the sample means, called the standard error of the mean, is equal to the population standard deviation divided by the square root of the sample size (n)."
+   },
+   {
+    "id": "clt-sample-size",
+    "title": "Law of Large Numbers",
+    "locator": "Page 40",
+    "excerpt": "From the central limit theorem, we know that as n gets larger and larger, the sample means follow a normal distribution. The larger n gets, the smaller the standard deviation gets."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-intro",
+    "title": "Understanding the Central Limit Theorem",
+    "sourceRefs": [
+     "clt-definition"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When you draw sufficiently large random samples from any population, a remarkable pattern emerges in their sample averages.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Regardless of the original population distribution shape, ",
+        "highlight": false
+       },
+       {
+        "text": "sample means approximate a normal distribution",
+        "highlight": true
+       },
+       {
+        "text": " as sample size grows.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Even if the population is uniform or heavily skewed, the collection of sample means forms a bell-shaped curve.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The Central Limit Theorem guarantees a ",
+        "highlight": false
+       },
+       {
+        "text": "bell-shaped sampling distribution",
+        "highlight": true
+       },
+       {
+        "text": " when the sample size n is sufficiently large.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-formulas",
+    "title": "Mean and Standard Error Formula",
+    "sourceRefs": [
+     "clt-parameters"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We write the distribution of the sample mean using standard normal distribution notation.",
+      "durationMs": 4000,
+      "latex": "\\bar{X} \\sim N\\left(\\mu_{\\bar{x}}, \\sigma_{\\bar{x}}\\right)",
+      "note": "Distribution of sample means"
+     },
+     {
+      "narration": "The mean of the sample means is always equal to the population mean mu.",
+      "durationMs": 4000,
+      "latex": "\\mu_{\\bar{x}} = \\mu",
+      "note": "Mean of sample means"
+     },
+     {
+      "narration": "The standard deviation of sample means, called the standard error, equals the population standard deviation divided by the square root of n.",
+      "durationMs": 5000,
+      "latex": "\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}",
+      "note": "Standard error of the mean"
+     }
+    ]
+   },
+   {
+    "id": "scene-sample-size",
+    "title": "Sample Size and Variability",
+    "sourceRefs": [
+     "clt-sample-size"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "As the sample size n increases, the standard error decreases, causing sample means to cluster tightly around the mean.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Larger sample sizes yield a ",
+        "highlight": false
+       },
+       {
+        "text": "smaller standard error",
+        "highlight": true
+       },
+       {
+        "text": " for the distribution of means.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This narrow spread illustrates how sample averages get closer to the population mean as sample size grows.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Sample averages become highly accurate estimates as ",
+        "highlight": false
+       },
+       {
+        "text": "sample size n increases",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "clt-definition",
+     "clt-parameters"
+    ],
+    "type": "practice",
+    "prompt": "A non-normally distributed population has a mean of 50 and a standard deviation of 10. If simple random samples of size n = 100 are drawn, what is the distribution of the sample mean?",
+    "choices": [
+     {
+      "text": "Approximately Normal with mean 50 and standard error 1",
+      "feedback": "Correct! By the Central Limit Theorem, since n = 100 is large, the sample mean is approximately normal with mean 50 and standard error 10 / sqrt(100) = 1."
+     },
+     {
+      "text": "Non-normal with mean 50 and standard deviation 10",
+      "feedback": "Incorrect. Because n = 100 is sufficiently large (n >= 30), the distribution of sample means becomes approximately normal regardless of the population shape."
+     },
+     {
+      "text": "Approximately Normal with mean 500 and standard error 10",
+      "feedback": "Incorrect. The mean of the sample means equals the population mean (50), not n times the population mean."
+     },
+     {
+      "text": "Uniform with mean 50 and standard error 1",
+      "feedback": "Incorrect. The distribution of sample means approaches a normal bell-shaped distribution, not a uniform distribution."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider how large sample sizes affect the shape of the sampling distribution and calculate the standard error using the sample size.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

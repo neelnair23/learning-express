@@ -1,0 +1,211 @@
+{
+ "case": "micro-monopoly-output",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 11,
+ "retrieval": {
+  "pages": [
+   0,
+   8,
+   5,
+   1,
+   7,
+   4,
+   9,
+   6,
+   3,
+   2
+  ],
+  "scores": [
+   0.649,
+   0.605,
+   0.604,
+   0.601,
+   0.578,
+   0.553,
+   0.54,
+   0.495,
+   0.478,
+   0.454
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.56,
+ "prompt_tokens": 5803,
+ "output_tokens": 4018,
+ "quotes": [
+  {
+   "id": "monopoly-mr-mc",
+   "status": "verified",
+   "score": 100.0,
+   "page": 7,
+   "on_gold": true
+  },
+  {
+   "id": "monopoly-three-steps",
+   "status": "verified",
+   "score": 100.0,
+   "page": 7,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) accurately describes how a monopoly sets price by finding the point on the demand curve corresponding to the profit-maximizing output quantity.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-monopolies-choose-output-and-price-cdadd1",
+  "title": "How Monopolies Choose Output and Price",
+  "subject": "Microeconomics",
+  "concept": "Determining profit-maximizing quantity and price for a monopoly",
+  "sources": [
+   {
+    "id": "monopoly-mr-mc",
+    "title": "9.2 How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "Page 228",
+    "excerpt": "The HealthPill firm first chooses the quantity where MR = MC. In this example, the quantity is 5. The monopolist then decides what price to charge by looking at the demand curve it faces."
+   },
+   {
+    "id": "monopoly-three-steps",
+    "title": "9.2 How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "Page 228",
+    "excerpt": "Figure 9.7 illustrates the three-step process where a monopolist: selects the profit-maximizing quantity to produce; decides what price to charge; determines total revenue, total cost, and profit."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-three-step-process",
+    "title": "The Monopolist's Decision Process",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "First, a monopoly determines the profit-maximizing output quantity by finding where marginal revenue equals marginal cost.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Step 1 is to locate the output level where ",
+        "highlight": false
+       },
+       {
+        "text": "marginal revenue equals marginal cost (MR = MC)",
+        "highlight": true
+       },
+       {
+        "text": ". This point determines the optimal quantity to produce.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Next, the firm determines the price to charge by moving straight up from that quantity to the perceived demand curve.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Step 2 is to look up at the demand curve to find the ",
+        "highlight": false
+       },
+       {
+        "text": "highest price consumers are willing to pay",
+        "highlight": true
+       },
+       {
+        "text": " for that specific quantity.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Finally, the monopoly calculates total revenue, total cost, and profit using this price and output quantity.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Step 3 calculates profit by comparing total revenue to total cost, represented by the ",
+        "highlight": false
+       },
+       {
+        "text": "shaded area between price and average cost",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-profit-maximization",
+    "title": "Mathematical Rules for Monopoly Decision",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The profit-maximizing quantity is determined by equating marginal revenue to marginal cost.",
+      "durationMs": 4500,
+      "latex": "MR = MC",
+      "note": "Determine quantity Q* where MR and MC intersect"
+     },
+     {
+      "narration": "The price is then identified from the demand curve at that optimal quantity level.",
+      "durationMs": 4500,
+      "latex": "P = \\text{Demand}(Q^*)",
+      "note": "Set price equal to buyer willingness to pay at Q*"
+     },
+     {
+      "narration": "Total profit equals total quantity multiplied by the margin between price and average total cost.",
+      "durationMs": 5000,
+      "latex": "\\text{Profit} = (P - \\text{AC}) \\times Q^*",
+      "note": "Calculate total profit earned by the firm"
+     }
+    ]
+   },
+   {
+    "id": "practice-monopoly-pricing",
+    "title": "Practice: Monopoly Price Setting",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "How does a monopolist determine the price it will charge after finding the quantity where MR = MC?",
+    "choices": [
+     {
+      "text": "It sets the price equal to marginal revenue at that output level.",
+      "feedback": "Incorrect. Marginal revenue lies below the demand curve for a monopolist, so price is higher than MR."
+     },
+     {
+      "text": "It traces up from the profit-maximizing quantity to the demand curve.",
+      "feedback": "Correct! The demand curve shows the maximum price consumers are willing to pay for that quantity of output."
+     },
+     {
+      "text": "It sets the price equal to average cost to break even.",
+      "feedback": "Incorrect. Monopolists seek maximum profit, charging a price above average cost when possible."
+     },
+     {
+      "text": "It charges the highest price on the vertical axis regardless of quantity.",
+      "feedback": "Incorrect. High prices reduce quantity demanded; total revenue and profit depend on consumer willingness to pay."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall the two-step sequence: first find quantity where MR equals MC, then trace up to find what buyers are willing to pay.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

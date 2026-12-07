@@ -1,0 +1,211 @@
+{
+ "case": "bio-enzymes",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 8,
+ "retrieval": {
+  "pages": [
+   1,
+   2,
+   3,
+   6,
+   4,
+   5,
+   0
+  ],
+  "scores": [
+   0.67,
+   0.594,
+   0.587,
+   0.524,
+   0.475,
+   0.44,
+   0.344
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 13.97,
+ "prompt_tokens": 4236,
+ "output_tokens": 2547,
+ "quotes": [
+  {
+   "id": "activation-energy-source",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "induced-fit-source",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately describes how enzymes speed up chemical reactions, and none of the other options are correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-enzymes-speed-up-reactions-db07ff",
+  "title": "How Enzymes Speed Up Reactions",
+  "subject": "Biology",
+  "concept": "How enzymes lower activation energy to catalyze biochemical reactions",
+  "sources": [
+   {
+    "id": "activation-energy-source",
+    "title": "Concepts of Biology",
+    "locator": "Page 175",
+    "excerpt": "Enzymes do this by binding to the reactant molecules, and holding them in such a way as to make the chemical bond-breaking and bond-forming processes take place more readily. It is important to remember that enzymes do not change the reaction's ΔG."
+   },
+   {
+    "id": "induced-fit-source",
+    "title": "Concepts of Biology",
+    "locator": "Page 176",
+    "excerpt": "According to the induced-fit model, both enzyme and substrate undergo dynamic conformational changes upon binding. The enzyme contorts the substrate into its transition state, thereby increasing the reaction's rate."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "lowering-activation-energy",
+    "title": "Lowering Activation Energy",
+    "sourceRefs": [
+     "activation-energy-source"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Enzymes act as biological catalysts that speed up chemical reactions inside living cells.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Enzymes are protein catalysts that speed up biochemical reactions by ",
+        "highlight": false
+       },
+       {
+        "text": "lowering activation energy",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "They bind to reactant molecules, holding them in ways that make bond breaking and forming easier.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "By binding substrates, enzymes lower the energy barrier without altering the reaction's ",
+        "highlight": false
+       },
+       {
+        "text": "overall free energy change",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "induced-fit-mechanism",
+    "title": "Induced Fit and Transition State",
+    "sourceRefs": [
+     "induced-fit-source"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When a substrate enters the active site, both enzyme and substrate undergo conformational changes.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Substrate binding triggers dynamic structural shifts described by the ",
+        "highlight": false
+       },
+       {
+        "text": "induced-fit model",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This contorts substrate chemical bonds into their transition state, accelerating the reaction rate.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "The active site contorts chemical bonds, facilitating transition state formation to ",
+        "highlight": false
+       },
+       {
+        "text": "accelerate the reaction rate",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "activation-energy-quiz",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "activation-energy-source"
+    ],
+    "type": "practice",
+    "prompt": "How do enzymes increase the rate of a biochemical reaction?",
+    "choices": [
+     {
+      "text": "By lowering the activation energy barrier of the reaction",
+      "feedback": "Correct! Enzymes speed up reactions by reducing the activation energy required to reach the transition state."
+     },
+     {
+      "text": "By increasing the overall free energy change (ΔG) of the reaction",
+      "feedback": "Incorrect. Enzymes do not alter the free energy of reactants or products, so ΔG remains unchanged."
+     },
+     {
+      "text": "By permanently combining with the substrate into a final product",
+      "feedback": "Incorrect. Enzymes emerge unchanged from the reaction and can be reused repeatedly."
+     },
+     {
+      "text": "By converting endergonic reactions into exergonic reactions",
+      "feedback": "Incorrect. Enzymes only affect reaction rates, not whether a reaction is exergonic or endergonic."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about how enzymes affect the activation energy barrier versus the overall free energy of reactants and products.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

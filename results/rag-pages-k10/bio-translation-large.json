@@ -1,0 +1,286 @@
+{
+ "case": "bio-translation",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 80,
+ "retrieval": {
+  "pages": [
+   44,
+   70,
+   49,
+   34,
+   29,
+   45,
+   37,
+   40,
+   28,
+   50
+  ],
+  "scores": [
+   0.762,
+   0.724,
+   0.681,
+   0.617,
+   0.616,
+   0.607,
+   0.596,
+   0.586,
+   0.57,
+   0.564
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 22.83,
+ "prompt_tokens": 5797,
+ "output_tokens": 4450,
+ "quotes": [
+  {
+   "id": "source-central-dogma",
+   "status": "verified",
+   "score": 100.0,
+   "page": 29,
+   "on_gold": false
+  },
+  {
+   "id": "source-ribosome-sites",
+   "status": "verified",
+   "score": 100.0,
+   "page": 45,
+   "on_gold": true
+  },
+  {
+   "id": "source-termination",
+   "status": "verified",
+   "score": 100.0,
+   "page": 49,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because incoming charged tRNAs enter the A site during translation elongation to pair with the codon.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-translation-builds-protein-from-mrna-4c12b3",
+  "title": "How Translation Builds Protein from mRNA",
+  "subject": "Biology",
+  "concept": "mRNA Translation and Protein Synthesis",
+  "sources": [
+   {
+    "id": "source-central-dogma",
+    "title": "Genes and Proteins",
+    "locator": "Page 388, Section 15.1",
+    "excerpt": "The translation to protein is a bit more complex because three mRNA nucleotides correspond to one amino acid in the polypeptide sequence."
+   },
+   {
+    "id": "source-ribosome-sites",
+    "title": "Genes and Proteins",
+    "locator": "Page 404, Figure 15.16",
+    "excerpt": "During translation, charged tRNAs enter the Acceptor site, and the anticodon on the tRNA base pairs with the codon in the mRNA. After the incoming amino acid forms a peptide bond with the growing polypeptide chain, the ribosome will move three nucleotides toward the 3' end of the mRNA."
+   },
+   {
+    "id": "source-termination",
+    "title": "Genes and Proteins",
+    "locator": "Page 408, Figure 15.19",
+    "excerpt": "Translation is terminated when a STOP codon is in the A-site of the ribosome. Since there are no tRNAs corresponding to the STOP codons, the Release Factor protein enters and catalyzes the hydrolysis between the last amino acid and its tRNA."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-translation-overview",
+    "title": "The Machinery of Translation",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Translation converts genetic information stored in mRNA codons into a sequence of amino acids that forms a protein.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Translation converts mRNA ",
+        "highlight": false
+       },
+       {
+        "text": "codons into an amino acid sequence",
+        "highlight": true
+       },
+       {
+        "text": " to construct functional proteins.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The ribosome consists of a small subunit that binds the mRNA template and a large subunit that coordinates incoming transfer RNAs.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "The small ribosomal subunit binds mRNA while the ",
+        "highlight": false
+       },
+       {
+        "text": "large subunit recruits tRNAs",
+        "highlight": true
+       },
+       {
+        "text": " carrying matching amino acids.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-elongation-cycle",
+    "title": "Elongation Across Ribosomal Sites",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Charged tRNAs enter the Acceptor or A site where their anticodons base pair with matching three-letter mRNA codons.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Charged tRNAs enter the ",
+        "highlight": false
+       },
+       {
+        "text": "A site to match codons",
+        "highlight": true
+       },
+       {
+        "text": " using complementary anticodons.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Once a peptide bond forms between amino acids, the ribosome shifts three nucleotides down toward the three prime end.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "A peptide bond forms, then the ribosome shifts so the tRNA moves to the ",
+        "highlight": false
+       },
+       {
+        "text": "P site to hold the polypeptide",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The uncharged tRNA moves to the Exit or E site to leave the ribosome, allowing the cycle to repeat for the next codon.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The empty tRNA moves to the ",
+        "highlight": false
+       },
+       {
+        "text": "E site to exit",
+        "highlight": true
+       },
+       {
+        "text": " as translation continues.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-termination",
+    "title": "Termination of Translation",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When the ribosome encounters a stop codon in the A site, no tRNA recognizes it; instead, a release factor protein binds.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "A stop codon in the A site is bound by a ",
+        "highlight": false
+       },
+       {
+        "text": "release factor protein",
+        "highlight": true
+       },
+       {
+        "text": " rather than a tRNA.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The release factor promotes hydrolysis, detaching the newly completed polypeptide chain and causing the ribosome subunits to separate.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Hydrolysis releases the completed protein and causes the ",
+        "highlight": false
+       },
+       {
+        "text": "ribosomal components to disassemble",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Practice: Translation Mechanism",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "During translation elongation, into which ribosomal site does a new incoming charged tRNA enter to base-pair with an mRNA codon?",
+    "choices": [
+     {
+      "text": "A site (Acceptor site)",
+      "feedback": "Correct! The A site receives incoming charged tRNAs whose anticodons match the mRNA codon."
+     },
+     {
+      "text": "P site (Peptidyl site)",
+      "feedback": "Incorrect. The P site holds the tRNA carrying the growing polypeptide chain, not the newly incoming charged tRNA."
+     },
+     {
+      "text": "E site (Exit site)",
+      "feedback": "Incorrect. The E site is where uncharged tRNAs exit the ribosome after transferring their amino acid."
+     },
+     {
+      "text": "Promoter site",
+      "feedback": "Incorrect. Promoters are DNA sequences where transcription initiation begins, not ribosomal tRNA binding sites."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about the order of the three ribosomal sites: where new tRNAs enter, where the peptide chain is held, and where empty tRNAs depart.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

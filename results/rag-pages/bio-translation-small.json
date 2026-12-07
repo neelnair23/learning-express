@@ -1,0 +1,198 @@
+{
+ "case": "bio-translation",
+ "size": "small",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 8,
+ "retrieval": {
+  "pages": [
+   1,
+   6,
+   2,
+   7,
+   4
+  ],
+  "scores": [
+   0.762,
+   0.681,
+   0.607,
+   0.564,
+   0.521
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 13.75,
+ "prompt_tokens": 3197,
+ "output_tokens": 3695,
+ "quotes": [
+  {
+   "id": "source-ribosome-sites",
+   "status": "verified",
+   "score": 91.9,
+   "page": 3,
+   "on_gold": true
+  },
+  {
+   "id": "source-peptide-bond",
+   "status": "verified",
+   "score": 100.0,
+   "page": 4,
+   "on_gold": true
+  },
+  {
+   "id": "source-termination",
+   "status": "verified",
+   "score": 100.0,
+   "page": 6,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) accurately describes translation termination by release factors binding to the stop codon in the A site, and all distractors are false.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "protein-synthesis-via-translation-00e11c",
+  "title": "Protein Synthesis via Translation",
+  "subject": "Biology",
+  "concept": "How translation synthesizes proteins from mRNA",
+  "sources": [
+   {
+    "id": "source-ribosome-sites",
+    "title": "15.5 Ribosomes and Protein Synthesis",
+    "locator": "Page 406",
+    "excerpt": "The A (aminoacyl) site binds incoming charged aminoacyl tRNAs. The P (peptidyl) site binds charged tRNAs carrying amino acids that have formed peptide bonds with the growing polypeptide chain... The E (exit) site releases dissociated tRNAs."
+   },
+   {
+    "id": "source-peptide-bond",
+    "title": "15.5 Ribosomes and Protein Synthesis",
+    "locator": "Page 406",
+    "excerpt": "The formation of each peptide bond is catalyzed by peptidyl transferase, an RNA-based enzyme that is integrated into the 50S ribosomal subunit."
+   },
+   {
+    "id": "source-termination",
+    "title": "15.5 Ribosomes and Protein Synthesis",
+    "locator": "Page 408",
+    "excerpt": "Translation is terminated when a STOP codon is in the A-site of the ribosome. Since there are no tRNAs corresponding to the STOP codons, the Release Factor protein enters and catalyzes the hydrolysis between the last amino acid and its tRNA."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-ribosome-sites",
+    "title": "Ribosomal Binding Sites",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "During translation, the ribosome reads mRNA from the five prime to three prime end using three specific functional sites.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The ribosome organizes tRNA movement through three key functional areas: ",
+        "highlight": false
+       },
+       {
+        "text": "the A, P, and E binding sites.",
+        "highlight": true
+       }
+      ]
+     },
+     {
+      "narration": "Each incoming charged tRNA enters at the A site by base pairing its anticodon with the corresponding mRNA codon.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Incoming aminoacyl-tRNAs bind at the A site, matching their anticodons directly to ",
+        "highlight": false
+       },
+       {
+        "text": "the complementary mRNA codons.",
+        "highlight": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-peptide-translocation",
+    "title": "Peptide Bond Formation and Translocation",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Peptidyl transferase catalyzes a peptide bond, transferring the growing protein chain onto the tRNA in the A site.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The RNA enzyme peptidyl transferase forms a peptide bond, attaching the growing chain to ",
+        "highlight": false
+       },
+       {
+        "text": "the amino acid at the A site.",
+        "highlight": true
+       }
+      ]
+     },
+     {
+      "narration": "Using energy from GTP, the ribosome advances three bases forward, moving the empty tRNA to the E site for release.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "GTP-powered translocation shifts the peptidyl-tRNA to the P site and pushes ",
+        "highlight": false
+       },
+       {
+        "text": "the uncharged tRNA to the E site for exit.",
+        "highlight": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice-termination",
+    "title": "Translation Termination Check",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "What happens when a stop codon moves into the ribosomal A site during translation?",
+    "choices": [
+     {
+      "text": "A special initiator tRNA binds to the stop codon and adds a final methionine.",
+      "feedback": "Incorrect. No tRNAs correspond to stop codons; initiation tRNAs only function at the start codon."
+     },
+     {
+      "text": "A release factor enters the A site and catalyzes hydrolysis of the polypeptide chain.",
+      "feedback": "Correct! Release factors recognize stop codons and hydrolyze the bond holding the finished protein to its tRNA."
+     },
+     {
+      "text": "The ribosome reverses direction along the mRNA template until it reaches an AUG codon.",
+      "feedback": "Incorrect. Ribosomes move unidirectionally from 5' to 3' and do not reverse direction upon reaching a stop codon."
+     },
+     {
+      "text": "Peptidyl transferase converts the mRNA sequence directly into a new amino acid.",
+      "feedback": "Incorrect. Peptidyl transferase catalyzes peptide bond formation between amino acids, not direct conversion of RNA."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider what molecule binds when no tRNA matches the sequence in the A site.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

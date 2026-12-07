@@ -1,0 +1,252 @@
+{
+ "case": "bio-translation",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 80,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.66,
+ "prompt_tokens": 42197,
+ "output_tokens": 3104,
+ "quotes": [
+  {
+   "id": "translation-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 43,
+   "on_gold": true
+  },
+  {
+   "id": "trna-adaptor",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "ribosome-sites",
+   "status": "verified",
+   "score": 91.9,
+   "page": 46,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because the aminoacyl (A) site accepts incoming charged tRNAs during elongation.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "protein-synthesis-via-translation-c10bcc",
+  "title": "Protein Synthesis via Translation",
+  "subject": "Biology",
+  "concept": "How ribosomes and tRNAs translate mRNA sequences into proteins",
+  "sources": [
+   {
+    "id": "translation-definition",
+    "title": "DNA Structure and Function - Ribosomes and Protein Synthesis",
+    "locator": "Page 402, Section 15.5",
+    "excerpt": "The process of translation, or protein synthesis, involves the decoding of an mRNA message into a polypeptide product."
+   },
+   {
+    "id": "trna-adaptor",
+    "title": "DNA Structure and Function - Ribosomes and Protein Synthesis",
+    "locator": "Page 403, Section 15.5",
+    "excerpt": "Transfer RNAs serve as adaptor molecules. Each tRNA carries a specific amino acid and recognizes one or more of the mRNA codons that define the order of amino acids in a protein."
+   },
+   {
+    "id": "ribosome-sites",
+    "title": "DNA Structure and Function - Ribosomes and Protein Synthesis",
+    "locator": "Page 406, Section 15.5",
+    "excerpt": "The A (aminoacyl) site binds incoming charged aminoacyl tRNAs. The P (peptidyl) site binds charged tRNAs carrying amino acids that have formed peptide bonds with the growing polypeptide chain... The E (exit) site releases dissociated tRNAs."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "initiation-and-trna",
+    "title": "Initiation and tRNA Adapters",
+    "sourceRefs": [
+     "translation-definition",
+     "trna-adaptor"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Translation converts the genetic code carried by mRNA into a functional polypeptide chain.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The process of translation decodes an mRNA sequence to synthesize a ",
+        "highlight": false
+       },
+       {
+        "text": "polypeptide chain of amino acids",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Transfer RNA molecules serve as adaptors that bring specific amino acids to match each mRNA codon.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Transfer RNAs read triplet codons on the mRNA using complementary anticodons to deliver the correct ",
+        "highlight": false
+       },
+       {
+        "text": "amino acid residues",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ribosomal-sites",
+    "title": "Ribosomal tRNA Sites",
+    "sourceRefs": [
+     "ribosome-sites"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The ribosome coordinates translation through three functional slots for tRNA molecules.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The ribosome coordinates translation through three distinct tRNA binding slots: the ",
+        "highlight": false
+       },
+       {
+        "text": "A, P, and E sites",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Newly arrived charged tRNAs enter at the A site, while the growing protein chain is anchored at the P site.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Incoming charged tRNAs enter the A site, while the P site holds the tRNA attached to the ",
+        "highlight": false
+       },
+       {
+        "text": "growing peptide chain",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "elongation-and-termination",
+    "title": "Elongation and Termination",
+    "sourceRefs": [
+     "ribosome-sites",
+     "translation-definition"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Peptide bonds form between neighboring amino acids as the ribosome steps down the mRNA strand.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Peptidyl transferase catalyzes peptide bond formation before the ribosome moves three nucleotides toward the ",
+        "highlight": false
+       },
+       {
+        "text": "3 prime end",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When a stop codon enters the ribosome, release factors detach the completed protein.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A nonsense stop codon causes release factors to bind, freeing the completed protein and ",
+        "highlight": false
+       },
+       {
+        "text": "dissociating the ribosome",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-translation",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "ribosome-sites"
+    ],
+    "type": "practice",
+    "prompt": "During translation elongation, which ribosomal site receives incoming charged tRNAs matching the next codon?",
+    "choices": [
+     {
+      "text": "The A (aminoacyl) site",
+      "feedback": "Correct! The A site accepts incoming charged aminoacyl tRNAs corresponding to the mRNA codon."
+     },
+     {
+      "text": "The P (peptidyl) site",
+      "feedback": "Incorrect. The P site holds the tRNA attached to the growing polypeptide chain, not incoming tRNAs."
+     },
+     {
+      "text": "The E (exit) site",
+      "feedback": "Incorrect. The E site releases uncharged tRNAs after their amino acid has been linked to the protein."
+     },
+     {
+      "text": "The 5' cap binding site",
+      "feedback": "Incorrect. The 5' cap helps recruit the ribosome during initiation, but it is not an internal ribosomal tRNA site."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about which ribosomal site acts as the acceptor slot for new aminoacyl tRNAs during elongation.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

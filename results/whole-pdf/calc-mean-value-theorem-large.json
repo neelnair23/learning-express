@@ -1,0 +1,219 @@
+{
+ "case": "calc-mean-value-theorem",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 40.83,
+ "prompt_tokens": 63002,
+ "output_tokens": 3709,
+ "quotes": [
+  {
+   "id": "mvt-statement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 59,
+   "on_gold": true
+  },
+  {
+   "id": "mvt-geometric-meaning",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (C) is a polynomial function that is continuous on [-1, 1] and differentiable on (-1, 1), while choices (A), (B), and (D) fail continuity or differentiability requirements on the given interval.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-mean-value-theorem-5d74aa",
+  "title": "Understanding the Mean Value Theorem",
+  "subject": "Calculus",
+  "concept": "State the Mean Value Theorem and identify its required hypotheses",
+  "sources": [
+   {
+    "id": "mvt-statement",
+    "title": "Calculus Volume 1",
+    "locator": "Page 333, Theorem 4.5",
+    "excerpt": "Let f be continuous over the closed interval [a, b] and differentiable over the open interval (a, b). Then, there exists at least one point c in (a, b) such that f'(c) = (f(b) - f(a)) / (b - a)."
+   },
+   {
+    "id": "mvt-geometric-meaning",
+    "title": "Calculus Volume 1",
+    "locator": "Page 332, Section 4.4",
+    "excerpt": "The Mean Value Theorem states that if f is continuous over the closed interval [a, b] and differentiable over the open interval (a, b), then there exists a point c in (a, b) such that the tangent line to the graph of f at c is parallel to the secant line..."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "mvt-hypotheses-and-statement",
+    "title": "Hypotheses and Conclusion of MVT",
+    "sourceRefs": [
+     "mvt-statement"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The Mean Value Theorem requires two primary conditions on the interval before it can be applied.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The Mean Value Theorem requires two main conditions: the function must be ",
+        "highlight": false
+       },
+       {
+        "text": "continuous on the closed interval [a, b]",
+        "highlight": true
+       },
+       {
+        "text": " and differentiable on the open interval (a, b).",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When both conditions hold, the theorem guarantees an interior point where the instantaneous rate of change equals the average rate of change.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Under these conditions, there is at least one interior point c where the ",
+        "highlight": false
+       },
+       {
+        "text": "instantaneous rate of change equals the average slope",
+        "highlight": true
+       },
+       {
+        "text": " across the entire interval.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-geometric-interpretation",
+    "title": "Geometric Interpretation",
+    "sourceRefs": [
+     "mvt-geometric-meaning"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Geometrically, the average rate of change corresponds to the slope of the secant line between the interval endpoints.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The expression (f(b) - f(a)) / (b - a) represents the slope of the ",
+        "highlight": false
+       },
+       {
+        "text": "secant line connecting endpoints",
+        "highlight": true
+       },
+       {
+        "text": " (a, f(a)) and (b, f(b)).",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The theorem asserts that somewhere inside the interval, there is a tangent line that has the exact same slope as the secant line.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "The Mean Value Theorem guarantees a point c where the ",
+        "highlight": false
+       },
+       {
+        "text": "tangent line is parallel to the secant line",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-formula-and-derivation",
+    "title": "The MVT Equation",
+    "sourceRefs": [
+     "mvt-statement"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, calculate the average slope of the secant line over the interval from a to b.",
+      "durationMs": 4500,
+      "latex": "\\text{Average Slope} = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Slope of the secant line"
+     },
+     {
+      "narration": "Set the derivative at point c equal to this average slope.",
+      "durationMs": 5000,
+      "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Instantaneous rate equals average rate"
+     },
+     {
+      "narration": "Multiplying both sides by the interval width yields the product form of the theorem.",
+      "durationMs": 5000,
+      "latex": "f(b) - f(a) = f'(c)(b - a)",
+      "note": "Equivalent product form"
+     }
+    ]
+   },
+   {
+    "id": "mvt-practice-question",
+    "title": "Checking MVT Hypotheses",
+    "sourceRefs": [
+     "mvt-statement"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following functions on the interval [-1, 1] satisfies the hypotheses of the Mean Value Theorem?",
+    "choices": [
+     {
+      "text": "f(x) = |x|",
+      "feedback": "Incorrect. The absolute value function has a corner at x = 0, so it is not differentiable on (-1, 1)."
+     },
+     {
+      "text": "f(x) = 1 / x",
+      "feedback": "Incorrect. The function 1 / x is undefined at x = 0, so it is not continuous on [-1, 1]."
+     },
+     {
+      "text": "f(x) = x^2 + 2x",
+      "feedback": "Correct! As a polynomial, x^2 + 2x is continuous on [-1, 1] and differentiable on (-1, 1)."
+     },
+     {
+      "text": "f(x) = tan(pi * x / 2)",
+      "feedback": "Incorrect. This tangent function has vertical asymptotes at x = -1 and x = 1, so it is not continuous on [-1, 1]."
+     }
+    ],
+    "correctIndex": 2,
+    "steps": [
+     {
+      "narration": "Look for a function that is both continuous on the closed interval [-1, 1] and differentiable on the open interval (-1, 1).",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

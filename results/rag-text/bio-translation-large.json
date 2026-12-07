@@ -1,0 +1,281 @@
+{
+ "case": "bio-translation",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 80,
+ "retrieval": {
+  "pages": [
+   44,
+   70,
+   49,
+   34,
+   29
+  ],
+  "scores": [
+   0.762,
+   0.724,
+   0.681,
+   0.617,
+   0.616
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.47,
+ "prompt_tokens": 3375,
+ "output_tokens": 3963,
+ "quotes": [
+  {
+   "id": "openstax-ribosomes-trna",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-initiation",
+   "status": "verified",
+   "score": 100.0,
+   "page": 70,
+   "on_gold": false
+  },
+  {
+   "id": "openstax-termination",
+   "status": "verified",
+   "score": 100.0,
+   "page": 49,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-genetic-code",
+   "status": "verified",
+   "score": 100.0,
+   "page": 29,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correct because release factors bind to the stop codon in the A-site to promote the cleavage and release of the completed polypeptide chain.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-translation-builds-protein-from-mrna-8d4b39",
+  "title": "How Translation Builds Protein from mRNA",
+  "subject": "Biology",
+  "concept": "Mechanism of translating mRNA into a polypeptide chain using ribosomes and tRNAs",
+  "sources": [
+   {
+    "id": "openstax-ribosomes-trna",
+    "title": "Ribosomes and Protein Synthesis",
+    "locator": "Page 403",
+    "excerpt": "Translation requires the input of an mRNA template, ribosomes, tRNAs, and various enzymatic factors."
+   },
+   {
+    "id": "openstax-initiation",
+    "title": "Eukaryotic Translational and Post-translational Gene Regulation",
+    "locator": "Page 429",
+    "excerpt": "The ribosome then scans along the mRNA until it finds a start codon AUG."
+   },
+   {
+    "id": "openstax-termination",
+    "title": "Translation Termination",
+    "locator": "Page 408",
+    "excerpt": "Translation is terminated when a STOP codon is in the A-site of the ribosome. Since there are no tRNAs corresponding to the STOP codons, the Release Factor protein enters and catalyzes the hydrolysis between the last amino acid and its tRNA."
+   },
+   {
+    "id": "openstax-genetic-code",
+    "title": "The Central Dogma",
+    "locator": "Page 388",
+    "excerpt": "The translation to protein is still systematic and colinear, such that nucleotides 1 to 3 correspond to amino acid 1, nucleotides 4 to 6 correspond to amino acid 2, and so on."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "initiation-phase",
+    "title": "Translation Initiation",
+    "sourceRefs": [
+     "openstax-initiation",
+     "openstax-ribosomes-trna"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Translation begins when the small ribosomal subunit and initiator tRNA assemble on the mRNA transcript to locate the start codon.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To begin translation, the small subunit of the ribosome scans the mRNA to locate the ",
+        "highlight": false
+       },
+       {
+        "text": "start codon AUG",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Once the start codon is correctly recognized, the large ribosomal subunit binds to form a functional translation complex.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Joining of the large ribosomal subunit completes the active ",
+        "highlight": false
+       },
+       {
+        "text": "initiation complex",
+        "highlight": true
+       },
+       {
+        "text": " for protein synthesis.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "elongation-phase",
+    "title": "Codon Reading and Elongation",
+    "sourceRefs": [
+     "openstax-genetic-code",
+     "openstax-ribosomes-trna"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The ribosome reads the mRNA sequence in consecutive triplets called codons, each specifying a single amino acid.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The ribosome moves along the mRNA, where each three-base sequence forms a ",
+        "highlight": false
+       },
+       {
+        "text": "triplet codon",
+        "highlight": true
+       },
+       {
+        "text": " that encodes an amino acid.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Transfer RNA adaptors match their anticodons to mRNA codons, delivering amino acids that link into a growing chain.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Specific tRNAs deliver amino acids, which are joined together by sequential ",
+        "highlight": false
+       },
+       {
+        "text": "peptide bonds",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "termination-phase",
+    "title": "Termination and Polypeptide Release",
+    "sourceRefs": [
+     "openstax-termination"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Elongation continues until the ribosome reaches a stop codon, which signals the end of the protein coding sequence.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Polypeptide synthesis terminates when the ribosome encounters a ",
+        "highlight": false
+       },
+       {
+        "text": "stop codon",
+        "highlight": true
+       },
+       {
+        "text": " in its A-site.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because no tRNAs match a stop codon, a release factor protein enters to release the newly built protein chain.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A specialized ",
+        "highlight": false
+       },
+       {
+        "text": "release factor",
+        "highlight": true
+       },
+       {
+        "text": " cleaves the completed protein, allowing the ribosomal complex to disassemble.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "translation-practice",
+    "title": "Practice: Translation Mechanics",
+    "sourceRefs": [
+     "openstax-termination"
+    ],
+    "type": "practice",
+    "prompt": "What directly occurs when a stop codon reaches the A-site of the ribosome during translation?",
+    "choices": [
+     {
+      "text": "An initiator tRNA binds to restart translation.",
+      "feedback": "Incorrect. Initiator tRNAs specifically bind the AUG start codon, not stop codons."
+     },
+     {
+      "text": "A release factor protein enters and releases the polypeptide.",
+      "feedback": "Correct! Because no tRNA recognizes stop codons, a release factor enters to cleave and release the completed protein."
+     },
+     {
+      "text": "The ribosome skips the codon and continues adding amino acids.",
+      "feedback": "Incorrect. Stop codons cause translation to halt rather than being skipped."
+     },
+     {
+      "text": "RNA polymerase attaches to modify the mRNA sequence.",
+      "feedback": "Incorrect. RNA polymerase is responsible for transcription, not ribosomal translation."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider what component binds when no transfer RNA matches the codon positioned in the ribosome's active site.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

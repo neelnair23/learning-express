@@ -1,0 +1,234 @@
+{
+ "case": "bio-translation",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 8,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.67,
+ "prompt_tokens": 4757,
+ "output_tokens": 3918,
+ "quotes": [
+  {
+   "id": "src-ribosome-sites",
+   "status": "verified",
+   "score": 91.9,
+   "page": 3,
+   "on_gold": true
+  },
+  {
+   "id": "src-peptide-bond",
+   "status": "verified",
+   "score": 100.0,
+   "page": 4,
+   "on_gold": true
+  },
+  {
+   "id": "src-termination",
+   "status": "verified",
+   "score": 100.0,
+   "page": 5,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) is correct because incoming charged aminoacyl-tRNAs first enter the ribosomal A site during translation elongation.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "translation-how-ribosomes-build-proteins-7e0316",
+  "title": "Translation: How Ribosomes Build Proteins",
+  "subject": "Biology",
+  "concept": "The steps and ribosomal sites involved in translating mRNA into protein",
+  "sources": [
+   {
+    "id": "src-ribosome-sites",
+    "title": "Ribosomes and Protein Synthesis",
+    "locator": "Page 406, Section 15.5",
+    "excerpt": "The A (aminoacyl) site binds incoming charged aminoacyl tRNAs. The P (peptidyl) site binds charged tRNAs carrying amino acids that have formed peptide bonds with the growing polypeptide chain. The E (exit) site releases dissociated tRNAs."
+   },
+   {
+    "id": "src-peptide-bond",
+    "title": "Ribosomes and Protein Synthesis",
+    "locator": "Page 406, Section 15.5",
+    "excerpt": "Peptide bonds form between the amino group of the amino acid attached to the A-site tRNA and the carboxyl group of the amino acid attached to the P-site tRNA. The formation of each peptide bond is catalyzed by peptidyl transferase, an RNA-based enzyme."
+   },
+   {
+    "id": "src-termination",
+    "title": "Ribosomes and Protein Synthesis",
+    "locator": "Page 407, Section 15.5",
+    "excerpt": "Termination of translation occurs when a nonsense codon (UAA, UAG, or UGA) is encountered. Upon aligning with the A site, these nonsense codons are recognized by protein release factors that resemble tRNAs."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "ribosome-sites",
+    "title": "Ribosomal Binding Sites",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Translation takes place within the ribosome, which contains three dedicated tRNA binding compartments.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The ribosome coordinates translation through three specific binding compartments: the ",
+        "highlight": false
+       },
+       {
+        "text": "A, P, and E sites",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Incoming charged tRNAs enter at the A site, while the P site holds the tRNA attached to the growing peptide chain.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The A site receives new charged tRNAs, while the ",
+        "highlight": false
+       },
+       {
+        "text": "P site anchors the growing polypeptide",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "After the peptide bond forms, uncharged tRNAs move to the exit site and are released into the cytoplasm.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Spent tRNAs shift to the ",
+        "highlight": false
+       },
+       {
+        "text": "E site for release",
+        "highlight": true
+       },
+       {
+        "text": " back into the cytoplasm.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "elongation-and-termination",
+    "title": "Peptide Bond Formation and Termination",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Peptidyl transferase catalyzes a peptide bond between the new amino acid in the A site and the chain on the P site tRNA.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The ribosomal enzyme ",
+        "highlight": false
+       },
+       {
+        "text": "peptidyl transferase",
+        "highlight": true
+       },
+       {
+        "text": " links the new amino acid to the growing chain.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The ribosome translocates three nucleotides forward along the mRNA template using energy provided by GTP.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Using GTP hydrolysis, the ribosome undergoes ",
+        "highlight": false
+       },
+       {
+        "text": "translocation along the mRNA",
+        "highlight": true
+       },
+       {
+        "text": " from 5' to 3'.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Translation ends when a stop codon reaches the A site and binds a release factor that frees the completed protein.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A stop codon recruits a ",
+        "highlight": false
+       },
+       {
+        "text": "protein release factor",
+        "highlight": true
+       },
+       {
+        "text": " to release the completed protein.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "translation-practice",
+    "title": "Practice: tRNA Movement",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "During translation elongation, into which site does an incoming charged aminoacyl-tRNA first bind?",
+    "choices": [
+     {
+      "text": "A (aminoacyl) site",
+      "feedback": "Correct! The A site accepts incoming charged aminoacyl-tRNAs carrying single amino acids."
+     },
+     {
+      "text": "P (peptidyl) site",
+      "feedback": "Incorrect. The P site holds the tRNA carrying the growing polypeptide chain."
+     },
+     {
+      "text": "E (exit) site",
+      "feedback": "Incorrect. The E site releases uncharged tRNAs from the ribosome."
+     },
+     {
+      "text": "Shine-Dalgarno site",
+      "feedback": "Incorrect. The Shine-Dalgarno sequence is an mRNA sequence that helps position the small ribosomal subunit, not a tRNA binding site."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about where newly arriving charged tRNAs match their codons on mRNA before peptide bond formation occurs.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "case": "bio-meiosis",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 63,
+ "retrieval": {
+  "pages": [
+   35,
+   36,
+   37,
+   29,
+   34
+  ],
+  "scores": [
+   0.723,
+   0.716,
+   0.705,
+   0.69,
+   0.651
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.67,
+ "prompt_tokens": 2884,
+ "output_tokens": 3762,
+ "quotes": [
+  {
+   "id": "source-nuclear-divisions",
+   "status": "unverified",
+   "score": 77.5,
+   "page": 34,
+   "on_gold": false
+  },
+  {
+   "id": "source-meiosis-one",
+   "status": "verified",
+   "score": 100.0,
+   "page": 36,
+   "on_gold": true
+  },
+  {
+   "id": "source-genetic-uniqueness",
+   "status": "verified",
+   "score": 100.0,
+   "page": 34,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is correctly identified as the process unique to meiosis I, and the distractors are accurately explained in the feedback.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "comparing-mitosis-and-meiosis-cddd37",
+  "title": "Comparing Mitosis and Meiosis",
+  "subject": "Biology",
+  "concept": "Distinguishing nuclear division mechanisms and outcomes between mitosis and meiosis",
+  "sources": [
+   {
+    "id": "source-nuclear-divisions",
+    "title": "Meiosis and Sexual Reproduction",
+    "locator": "Page 299",
+    "excerpt": "Mitosis is a single nuclear division that results in two nuclei that are usually partitioned into two new cells... In contrast, meiosis consists of two nuclear divisions resulting in four nuclei..."
+   },
+   {
+    "id": "source-meiosis-one",
+    "title": "Meiosis and Sexual Reproduction",
+    "locator": "Page 300",
+    "excerpt": "In meiosis I, the homologous chromosome pairs physically meet and are bound together with the synaptonemal complex. Following this, the chromosomes develop chiasmata and undergo crossover between nonsister chromatids."
+   },
+   {
+    "id": "source-genetic-uniqueness",
+    "title": "Meiosis and Sexual Reproduction",
+    "locator": "Page 298",
+    "excerpt": "The cells produced are genetically unique because of the random assortment of paternal and maternal homologs and because of the recombination of maternal and paternal segments of chromosomes..."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "divisional-outcomes",
+    "title": "Divisions and Outcomes",
+    "sourceRefs": [
+     "source-nuclear-divisions"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis consists of a single nuclear division that yields two genetically identical cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis produces ",
+        "highlight": false
+       },
+       {
+        "text": "two genetically identical cells",
+        "highlight": true
+       },
+       {
+        "text": " from a single nuclear division.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Meiosis requires two consecutive nuclear divisions to partition the genetic material.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In contrast, meiosis involves ",
+        "highlight": false
+       },
+       {
+        "text": "two sequential nuclear divisions",
+        "highlight": true
+       },
+       {
+        "text": " to divide the genome.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The ultimate result of meiosis is four haploid daughter cells that are genetically unique.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis produces four haploid cells that are ",
+        "highlight": false
+       },
+       {
+        "text": "genetically distinct",
+        "highlight": true
+       },
+       {
+        "text": " from the original cell.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meiosis-unique-events",
+    "title": "Unique Events in Meiosis I",
+    "sourceRefs": [
+     "source-meiosis-one",
+     "source-genetic-uniqueness"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In prophase I of meiosis, homologous chromosomes pair tightly in a process called synapsis.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Homologous chromosome pairs physically bind together during ",
+        "highlight": false
+       },
+       {
+        "text": "synapsis in prophase I",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Crossing over occurs when nonsister chromatids swap genetic segments to create diversity.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Recombination takes place when nonsister chromatids undergo ",
+        "highlight": false
+       },
+       {
+        "text": "crossover exchanges",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Meiosis I separates homologous chromosome pairs, reducing the cell ploidy level from diploid to haploid.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Separating homologous chromosomes makes meiosis I a ",
+        "highlight": false
+       },
+       {
+        "text": "reductional division",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meiosis-practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-meiosis-one",
+     "source-nuclear-divisions"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following processes occurs during meiosis I but does NOT occur during mitosis?",
+    "choices": [
+     {
+      "text": "Replication of DNA in S-phase prior to division",
+      "feedback": "Incorrect. DNA replication in S-phase occurs before both mitosis and meiosis."
+     },
+     {
+      "text": "Synapsis and crossing over between homologous chromosomes",
+      "feedback": "Correct! Synapsis and crossover happen exclusively in prophase I of meiosis."
+     },
+     {
+      "text": "Separation of sister chromatids during anaphase",
+      "feedback": "Incorrect. Sister chromatids separate in mitotic anaphase as well as anaphase II of meiosis."
+     },
+     {
+      "text": "Formation of two genetically identical daughter nuclei",
+      "feedback": "Incorrect. Mitosis creates two identical nuclei, whereas meiosis creates four distinct haploid nuclei."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider which process brings homologous pairs together to exchange genetic segments during the first nuclear division.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

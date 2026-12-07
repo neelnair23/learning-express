@@ -1,0 +1,268 @@
+{
+ "case": "micro-ppf",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 76,
+ "retrieval": {
+  "pages": [
+   25,
+   32,
+   28,
+   29,
+   35,
+   26,
+   4,
+   65,
+   51,
+   34
+  ],
+  "scores": [
+   0.645,
+   0.59,
+   0.587,
+   0.566,
+   0.537,
+   0.456,
+   0.456,
+   0.424,
+   0.41,
+   0.39
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.44,
+ "prompt_tokens": 5796,
+ "output_tokens": 3948,
+ "quotes": [
+  {
+   "id": "source-ppf-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 34,
+   "on_gold": false
+  },
+  {
+   "id": "source-tradeoff-slope",
+   "status": "unverified",
+   "score": 78.8,
+   "page": 24,
+   "on_gold": false
+  },
+  {
+   "id": "source-productive-efficiency",
+   "status": "verified",
+   "score": 100.0,
+   "page": 28,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is unambiguously correct because points directly on the PPF represent productive efficiency, and all other options are incorrect.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-production-possibilities-front-ee8427",
+  "title": "Understanding the Production Possibilities Frontier",
+  "subject": "Economics",
+  "concept": "What the Production Possibilities Frontier (PPF) shows about trade-offs, scarcity, and efficiency",
+  "sources": [
+   {
+    "id": "source-ppf-definition",
+    "title": "Microeconomics: Choice in a World of Scarcity",
+    "locator": "Page 7, Section 2.2 Summary",
+    "excerpt": "A production possibilities frontier defines the set of choices society faces for the combinations of goods and services it can produce given the resources and the technology that are available."
+   },
+   {
+    "id": "source-tradeoff-slope",
+    "title": "Microeconomics: Choice in a World of Scarcity",
+    "locator": "Page 2, Section 2.2",
+    "excerpt": "Because the PPF is downward sloping from left to right, the only way society can obtain more education is by giving up some healthcare... the slope of the production possibilities frontier shows the opportunity cost."
+   },
+   {
+    "id": "source-productive-efficiency",
+    "title": "Microeconomics: Choice in a World of Scarcity",
+    "locator": "Page 4, Section 2.2",
+    "excerpt": "Productive efficiency means that, given the available inputs and technology, it is impossible to produce more of one good without decreasing the quantity that is produced of another good."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-to-ppf",
+    "title": "Defining the Production Possibilities Frontier",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The production possibilities frontier, or PPF, shows the maximum output combinations of two goods an economy can produce.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The production possibilities frontier shows the ",
+        "highlight": false
+       },
+       {
+        "text": "maximum output combinations of two goods",
+        "highlight": true
+       },
+       {
+        "text": " that a society can produce given its available resources.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because society faces limited resources, producing more of one good requires choosing how to allocate inputs effectively.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limited resources force society to make ",
+        "highlight": false
+       },
+       {
+        "text": "tradeoffs between competing products",
+        "highlight": true
+       },
+       {
+        "text": " like healthcare and education.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "opportunity-cost-slope",
+    "title": "Tradeoffs and Opportunity Cost",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The curve slopes downward from left to right, demonstrating that getting more of one good requires giving up some of the other.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because the PPF slopes downward, acquiring more of one good requires ",
+        "highlight": false
+       },
+       {
+        "text": "giving up a quantity of another good",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The slope of the curve visually measures opportunity cost—the value of the alternative good that must be foregone.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Economists measure this tradeoff directly because ",
+        "highlight": false
+       },
+       {
+        "text": "the slope of the PPF shows opportunity cost",
+        "highlight": true
+       },
+       {
+        "text": " along the frontier.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "efficiency-and-attainability",
+    "title": "Productive Efficiency and Limits",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Points located directly on the frontier line display productive efficiency, meaning resources are fully utilized.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "All points along the boundary represent ",
+        "highlight": false
+       },
+       {
+        "text": "productive efficiency in production",
+        "highlight": true
+       },
+       {
+        "text": " where no resources are wasted.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Points inside the curve indicate inefficient resource use, while points outside the curve cannot be produced with current resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Points inside the boundary are wasteful, while ",
+        "highlight": false
+       },
+       {
+        "text": "points outside the PPF are unattainable",
+        "highlight": true
+       },
+       {
+        "text": " with existing technology.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-practice-question",
+    "title": "Test Your Knowledge",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which of the following best describes what a point located directly on the Production Possibilities Frontier (PPF) represents?",
+    "choices": [
+     {
+      "text": "An unattainable combination of goods given current resources.",
+      "feedback": "Incorrect. Points beyond or outside the PPF are unattainable. Points on the line are attainable."
+     },
+     {
+      "text": "A productively efficient combination of goods using all available resources.",
+      "feedback": "Correct! Points directly on the curve represent productive efficiency, where inputs are fully utilized without waste."
+     },
+     {
+      "text": "An inefficient combination where society is wasting resources.",
+      "feedback": "Incorrect. Points inside the curve represent inefficient or wasteful production."
+     },
+     {
+      "text": "A choice that eliminates the need to face opportunity costs.",
+      "feedback": "Incorrect. Moving along the frontier always involves a tradeoff and an opportunity cost."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider how an economy is performing when it operates directly on its resource boundary without wasting any inputs.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

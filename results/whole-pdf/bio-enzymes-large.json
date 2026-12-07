@@ -1,0 +1,200 @@
+{
+ "case": "bio-enzymes",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 49,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 26.78,
+ "prompt_tokens": 26076,
+ "output_tokens": 4418,
+ "quotes": [
+  {
+   "id": "source-enzymes-activation-energy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 22,
+   "on_gold": true
+  },
+  {
+   "id": "source-delta-g-unchanged",
+   "status": "verified",
+   "score": 100.0,
+   "page": 22,
+   "on_gold": true
+  },
+  {
+   "id": "source-transition-state-contortion",
+   "status": "verified",
+   "score": 100.0,
+   "page": 23,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the correct answer because enzymes accelerate reactions by lowering the activation energy barrier to reach the transition state.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-enzymes-speed-up-chemical-reactions-57fc43",
+  "title": "How Enzymes Speed Up Chemical Reactions",
+  "subject": "Biology",
+  "concept": "Enzymes accelerate chemical reactions by lowering activation energy without altering Delta G.",
+  "sources": [
+   {
+    "id": "source-enzymes-activation-energy",
+    "title": "Chapter 6: Metabolism - 6.5 Enzymes",
+    "locator": "page 23",
+    "excerpt": "Almost all enzymes are proteins, comprised of amino acid chains, and they perform the critical task of lowering the activation energies of chemical reactions inside the cell. Enzymes do this by binding to the reactant molecules, and holding them in such a way as to make the chemical bond-breaking and bond-forming processes take place more readily."
+   },
+   {
+    "id": "source-delta-g-unchanged",
+    "title": "Chapter 6: Metabolism - 6.5 Enzymes",
+    "locator": "page 23",
+    "excerpt": "It is important to remember that enzymes do not change the reaction's ΔG. In other words, they do not change whether a reaction is exergonic (spontaneous) or endergonic. This is because they do not change the reactants' or products' free energy."
+   },
+   {
+    "id": "source-transition-state-contortion",
+    "title": "Chapter 6: Metabolism - 6.5 Enzymes",
+    "locator": "page 24",
+    "excerpt": "The enzyme-substrate complex can lower the activation energy by contorting substrate molecules in such a way as to facilitate bond-breaking, helping to reach the transition state."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-lowering-activation-energy",
+    "title": "Lowering the Activation Energy Barrier",
+    "sourceRefs": [
+     "source-enzymes-activation-energy",
+     "source-transition-state-contortion"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "All chemical reactions require an initial input of energy, called activation energy, to reach an unstable transition state where bonds can break.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Chemical reactions require an initial energy input called ",
+        "highlight": false
+       },
+       {
+        "text": "activation energy",
+        "highlight": true
+       },
+       {
+        "text": " to reach the transition state.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Enzymes bind substrates at their active site, orienting and contorting them to make bond breaking much easier.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Enzymes bind substrates to ",
+        "highlight": false
+       },
+       {
+        "text": "lower the activation energy barrier",
+        "highlight": true
+       },
+       {
+        "text": " needed for the reaction.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because the required energy barrier is lower, many more reactant molecules reach the transition state quickly, speeding up the reaction.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Reducing the energy threshold ",
+        "highlight": false
+       },
+       {
+        "text": "significantly increases the reaction rate",
+        "highlight": true
+       },
+       {
+        "text": " in living cells.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-delta-g-and-catalysis",
+    "title": "Thermodynamics of Enzyme Catalysis",
+    "sourceRefs": [
+     "source-delta-g-unchanged"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The overall free energy change of a reaction, Delta G, depends only on the energy difference between products and reactants.",
+      "durationMs": 5000,
+      "latex": "\\Delta G = G_{\\text{products}} - G_{\\text{reactants}}",
+      "note": "Delta G determines whether a reaction is exergonic or endergonic."
+     },
+     {
+      "narration": "While catalysts lower the activation energy barrier, they do not alter the free energy of reactants or products, leaving Delta G unchanged.",
+      "durationMs": 6000,
+      "latex": "E_{A,\\text{catalyzed}} < E_{A,\\text{uncatalyzed}}, \\quad \\Delta G_{\\text{catalyzed}} = \\Delta G_{\\text{uncatalyzed}}",
+      "note": "Enzymes reduce EA but leave Delta G completely unchanged."
+     }
+    ]
+   },
+   {
+    "id": "scene-practice-enzymes",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-enzymes-activation-energy",
+     "source-delta-g-unchanged"
+    ],
+    "type": "practice",
+    "prompt": "How do enzymes speed up chemical reactions in living cells?",
+    "choices": [
+     {
+      "text": "By increasing the total free energy change (Delta G) of the reaction.",
+      "feedback": "Incorrect. Enzymes do not change the initial or final energy levels, so Delta G remains unchanged."
+     },
+     {
+      "text": "By lowering the activation energy barrier needed to reach the transition state.",
+      "feedback": "Correct! Enzymes lower the activation energy, allowing reactants to reach the transition state much faster."
+     },
+     {
+      "text": "By supplying additional heat energy directly to the reactant molecules.",
+      "feedback": "Incorrect. Enzymes lower the required energy barrier rather than providing thermal energy."
+     },
+     {
+      "text": "By converting non-spontaneous endergonic reactions into spontaneous exergonic reactions.",
+      "feedback": "Incorrect. Enzymes cannot alter whether a reaction is endergonic or exergonic."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider how enzymes interact with substrates to modify the energy threshold required for a chemical reaction to start.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

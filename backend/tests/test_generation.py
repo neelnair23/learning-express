@@ -253,3 +253,25 @@ def test_provider_sends_files_inline_and_never_puts_the_key_in_the_url():
     parts = captured["body"]["contents"][0]["parts"]
     assert parts[0]["inline_data"] == {"mime_type": "application/pdf", "data": b64(b"%PDF")}
     assert captured["body"]["generationConfig"]["responseJsonSchema"] == {"type": "object"}
+
+
+# --- Prompt versions (AI attribution: written with Claude Code, Anthropic) ---
+
+def test_prompt_versions_extend_the_baseline():
+    from app.generation.prompt import build_instructions
+
+    base = build_instructions("How does a change y = ax^2?", "my notes")
+    strict = build_instructions("How does a change y = ax^2?", "my notes", "strict")
+    fewshot = build_instructions("How does a change y = ax^2?", "my notes", "fewshot")
+    assert "Citation rules (strict)" not in base
+    assert "Citation rules (strict)" in strict and "Examples" not in strict
+    assert "Citation rules (strict)" in fewshot and "GOOD source" in fewshot
+    for text in (base, strict, fewshot):
+        assert text.endswith("Student's pasted notes:\nmy notes")
+
+
+def test_unknown_prompt_version_is_rejected():
+    from app.generation.prompt import build_instructions
+
+    with pytest.raises(ValueError):
+        build_instructions("q", "", "nope")

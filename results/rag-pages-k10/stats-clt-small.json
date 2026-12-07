@@ -1,0 +1,220 @@
+{
+ "case": "stats-clt",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 4,
+ "retrieval": {
+  "pages": [
+   1,
+   3,
+   2,
+   0
+  ],
+  "scores": [
+   0.399,
+   0.366,
+   0.32,
+   0.288
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.02,
+ "prompt_tokens": 2679,
+ "output_tokens": 3894,
+ "quotes": [
+  {
+   "id": "clt-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "sampling-distribution-formula",
+   "status": "verified",
+   "score": 96.7,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "standard-error-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly identifies that as sample size grows, the sampling distribution approaches a normal distribution and the standard error decreases.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-central-limit-theorem-for-sample-means-9e4625",
+  "title": "The Central Limit Theorem for Sample Means",
+  "subject": "Statistics",
+  "concept": "Central Limit Theorem for Sample Means",
+  "sources": [
+   {
+    "id": "clt-definition",
+    "title": "Introductory Statistics",
+    "locator": "Page 1, Section 7.1",
+    "excerpt": "The central limit theorem tells you that as you increase the number of dice, the sample means tend toward a normal distribution (the sampling distribution)."
+   },
+   {
+    "id": "sampling-distribution-formula",
+    "title": "Introductory Statistics",
+    "locator": "Page 1, Section 7.1",
+    "excerpt": "If you draw random samples of size n, then as n increases, the random variable X-bar which consists of sample means, tends to be normally distributed."
+   },
+   {
+    "id": "standard-error-definition",
+    "title": "Introductory Statistics",
+    "locator": "Page 1, Section 7.1",
+    "excerpt": "Standard deviation is the square root of variance, so the standard deviation of the sampling distribution is the standard deviation of the original distribution divided by the square root of n."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-clt-basics",
+    "title": "What the Central Limit Theorem States",
+    "sourceRefs": [
+     "clt-definition"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When you repeatedly take random samples of size n from a population, the sample means form their own distribution called the sampling distribution of the mean.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When drawing random samples of size n, sample means create the ",
+        "highlight": false
+       },
+       {
+        "text": "sampling distribution of the mean",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "As the sample size n increases, the distribution of sample means approaches a normal distribution regardless of the shape of the original population.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "As sample size increases, the distribution of sample means ",
+        "highlight": false
+       },
+       {
+        "text": "approaches a normal distribution",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The mean of the sample means stays equal to the population mean, but the spread of sample means becomes narrower as sample size grows.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The mean stays the same, but the spread of sample means ",
+        "highlight": false
+       },
+       {
+        "text": "gets smaller and narrower",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-clt-formulas",
+    "title": "Sampling Distribution Formulas",
+    "sourceRefs": [
+     "sampling-distribution-formula",
+     "standard-error-definition"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Formally, as sample size n increases, the distribution of sample means X-bar is normally distributed with mean mu-X and standard deviation sigma-X over square root of n.",
+      "durationMs": 5000,
+      "latex": "\\bar{X} \\sim N\\left(\\mu_X, \\frac{\\sigma_X}{\\sqrt{n}}\\right)",
+      "note": "Distribution of the sample mean"
+     },
+     {
+      "narration": "The standard deviation of the sample means is called the standard error of the mean, calculated by dividing the population standard deviation by the square root of n.",
+      "durationMs": 5000,
+      "latex": "\\sigma_{\\bar{X}} = \\frac{\\sigma_X}{\\sqrt{n}}",
+      "note": "Standard error of the mean"
+     },
+     {
+      "narration": "To find probabilities for sample means, we use the z-score formula specifically adjusted for sample means.",
+      "durationMs": 5000,
+      "latex": "z = \\frac{\\bar{X} - \\mu_X}{\\frac{\\sigma_X}{\\sqrt{n}}}",
+      "note": "Z-score formula for sample mean"
+     }
+    ]
+   },
+   {
+    "id": "practice-clt-concept",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "clt-definition",
+     "standard-error-definition"
+    ],
+    "type": "practice",
+    "prompt": "As the sample size n increases, what happens to the sampling distribution of the sample mean X-bar?",
+    "choices": [
+     {
+      "text": "It approaches a normal distribution, and its standard error decreases.",
+      "feedback": "Correct! The Central Limit Theorem states that as sample size grows, the sampling distribution becomes approximately normal and the standard error shrinks."
+     },
+     {
+      "text": "It becomes skewed, and its mean shifts to the right.",
+      "feedback": "Incorrect. The shape approaches a normal distribution and the mean remains equal to the population mean."
+     },
+     {
+      "text": "Its standard error increases by a factor of square root of n.",
+      "feedback": "Incorrect. Standard error decreases because population standard deviation is divided by the square root of n."
+     },
+     {
+      "text": "It stays identical to the original population distribution regardless of sample size.",
+      "feedback": "Incorrect. Even if the original population is not normal, the sampling distribution of means approaches a normal curve for large sample sizes."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider how increasing sample size n affects both the shape of the distribution of sample means and its standard deviation.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

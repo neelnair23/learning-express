@@ -1,0 +1,244 @@
+{
+ "case": "stats-independent-vs-exclusive",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   95,
+   62,
+   64,
+   107,
+   60
+  ],
+  "scores": [
+   0.58,
+   0.55,
+   0.524,
+   0.512,
+   0.506
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.62,
+ "prompt_tokens": 3201,
+ "output_tokens": 4471,
+ "quotes": [
+  {
+   "id": "openstax-stats-rules",
+   "status": "unverified",
+   "score": 84.1,
+   "page": 85,
+   "on_gold": false
+  },
+  {
+   "id": "openstax-stats-example",
+   "status": "unverified",
+   "score": 71.8,
+   "page": 63,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice B correctly identifies that mutually exclusive events with non-zero probabilities cannot be independent because P(A|B) becomes 0, which differs from P(A).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "independent-vs-mutually-exclusive-events-0f72ce",
+  "title": "Independent vs. Mutually Exclusive Events",
+  "subject": "Statistics",
+  "concept": "Difference between independent and mutually exclusive events",
+  "sources": [
+   {
+    "id": "openstax-stats-rules",
+    "title": "3.3 Two Basic Rules of Probability",
+    "locator": "Page 179",
+    "excerpt": "If A and B are independent, then P(A|B) = P(A). Then P(A AND B) = P(A)P(B). If A and B are mutually exclusive, then P(A AND B) = 0."
+   },
+   {
+    "id": "openstax-stats-example",
+    "title": "EXAMPLE 3.10",
+    "locator": "Page 177",
+    "excerpt": "Are C and D independent? Yes, because P(C|D) = P(C). Are C and D mutually exclusive? No, because P(C AND D) is not equal to zero."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "concept-explanation",
+    "title": "Understanding the Definitions",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mutually exclusive events cannot occur at the same time, while independent events do not affect each other's likelihood.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Mutually exclusive means ",
+        "highlight": false
+       },
+       {
+        "text": "events cannot occur at the same time",
+        "highlight": true
+       },
+       {
+        "text": ", whereas independent events do not influence each other.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If two events are mutually exclusive, their overlap is empty, so the probability of both happening together is zero.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For mutually exclusive events, ",
+        "highlight": false
+       },
+       {
+        "text": "P(A AND B) must equal 0",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "For independent events, knowing that one event occurred gives no new information about the other event.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For independent events, ",
+        "highlight": false
+       },
+       {
+        "text": "P(A|B) equals P(A)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "formula-comparison",
+    "title": "Mathematical Conditions",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Two events are mutually exclusive if the probability of both occurring together is zero.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = 0",
+      "note": "Mutually Exclusive Condition"
+     },
+     {
+      "narration": "Two events are independent if the conditional probability of A given B equals the probability of A.",
+      "durationMs": 5000,
+      "latex": "P(A \\mid B) = P(A)",
+      "note": "Independence Condition"
+     },
+     {
+      "narration": "For independent events, the multiplication rule simplifies to the product of their individual probabilities.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = P(A) P(B)",
+      "note": "Multiplication Rule for Independent Events"
+     }
+    ]
+   },
+   {
+    "id": "mutual-exclusivity-and-independence",
+    "title": "Can Events Be Both?",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "If two events both have non-zero probabilities, they cannot be both mutually exclusive and independent.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Events with positive probabilities ",
+        "highlight": false
+       },
+       {
+        "text": "cannot be both mutually exclusive and independent",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Knowing that B occurred means A cannot occur, which changes P of A to zero and breaks independence.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "If A and B are mutually exclusive, ",
+        "highlight": false
+       },
+       {
+        "text": "knowing B occurred changes P(A) to 0",
+        "highlight": true
+       },
+       {
+        "text": ", making them dependent.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "concept-practice",
+    "title": "Practice Question",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "If event A and event B both have non-zero probabilities and are mutually exclusive, are they independent?",
+    "choices": [
+     {
+      "text": "Yes, mutually exclusive events are always independent.",
+      "feedback": "Incorrect. If they are mutually exclusive, knowing B happened means A cannot happen, so P(A|B) = 0, which does not equal P(A)."
+     },
+     {
+      "text": "No, because knowing event B occurred changes the probability of event A to zero.",
+      "feedback": "Correct! Since P(A|B) = 0 and P(A) > 0, P(A|B) != P(A), so the events are dependent."
+     },
+     {
+      "text": "Yes, provided that P(A) + P(B) = 1.",
+      "feedback": "Incorrect. Summing to 1 means the events are complementary, but they are still dependent."
+     },
+     {
+      "text": "No, because mutually exclusive events always have P(A AND B) = 1.",
+      "feedback": "Incorrect. Mutually exclusive events have P(A AND B) = 0, not 1."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about whether knowing event B happened changes the probability of event A happening.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

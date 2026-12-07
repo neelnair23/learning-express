@@ -1,0 +1,206 @@
+{
+ "case": "micro-demand-shifts",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 31.14,
+ "prompt_tokens": 43242,
+ "output_tokens": 5417,
+ "quotes": [
+  {
+   "id": "price-change-movement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 32,
+   "on_gold": true
+  },
+  {
+   "id": "nonprice-shift",
+   "status": "verified",
+   "score": 100.0,
+   "page": 31,
+   "on_gold": true
+  },
+  {
+   "id": "clear-it-up-movement",
+   "status": "verified",
+   "score": 94.8,
+   "page": 42,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) correctly identifies a change in consumer tastes as a non-price factor that shifts the demand curve, while the other options describe price changes or supply shifts.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "demand-curve-shift-vs-movement-along-the-curve-6d7e4b",
+  "title": "Demand Curve: Shift vs. Movement Along the Curve",
+  "subject": "Economics",
+  "concept": "Distinguishing between movements along a demand curve and shifts of the demand curve",
+  "sources": [
+   {
+    "id": "price-change-movement",
+    "title": "Principles of Economics",
+    "locator": "Page 33, Section 3.2",
+    "excerpt": "A change in the price of a good or service causes a movement along a specific demand curve, and it typically leads to some change in the quantity demanded, but it does not shift the demand curve."
+   },
+   {
+    "id": "nonprice-shift",
+    "title": "Principles of Economics",
+    "locator": "Page 32, Section 3.2",
+    "excerpt": "Therefore, a shift in demand happens when a change in some economic factor (other than price) causes a different quantity to be demanded at every price."
+   },
+   {
+    "id": "clear-it-up-movement",
+    "title": "Principles of Economics",
+    "locator": "Page 44, Section 3.3",
+    "excerpt": "Instead, a price change leads to a movement along a given demand curve. Similarly, a higher or lower price never shifts a demand curve."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "movement-along-curve",
+    "title": "Movement Along the Demand Curve",
+    "sourceRefs": [
+     "price-change-movement",
+     "clear-it-up-movement"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A movement along a demand curve occurs when the price of the good itself changes, altering the quantity demanded.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A change in the price of the product itself results in a movement along the curve, changing the ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If price rises, quantity demanded falls along the curve. If price falls, quantity demanded rises.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Price changes move us to a different point on the ",
+        "highlight": false
+       },
+       {
+        "text": "existing demand curve",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "shifting-the-curve",
+    "title": "Shifts of the Demand Curve",
+    "sourceRefs": [
+     "nonprice-shift"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A shift in the demand curve happens when an economic factor other than price changes, altering quantity demanded at every price.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Changes in non-price factors cause a complete ",
+        "highlight": false
+       },
+       {
+        "text": "shift of the demand curve",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Factors that shift demand include income, tastes and preferences, prices of related goods, population size, and expectations.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Shifter variables include income, tastes, related good prices, and ",
+        "highlight": false
+       },
+       {
+        "text": "buyer expectations",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-demand-shift",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "price-change-movement",
+     "nonprice-shift"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following events will cause a SHIFT in the demand curve for coffee, rather than a movement along it?",
+    "choices": [
+     {
+      "text": "The price of a cup of coffee decreases by $1.00.",
+      "feedback": "Incorrect. A change in the price of coffee itself causes a movement along the existing demand curve."
+     },
+     {
+      "text": "A new study reveals significant health benefits from drinking coffee daily.",
+      "feedback": "Correct! A change in consumer tastes and preferences is a non-price factor that shifts the entire demand curve."
+     },
+     {
+      "text": "Coffee shops lower their prices to attract more buyers.",
+      "feedback": "Incorrect. Lowering the price of the product changes quantity demanded along the existing curve."
+     },
+     {
+      "text": "Coffee bean suppliers experience a drought that lowers supply.",
+      "feedback": "Incorrect. A change in supply conditions shifts the supply curve, which alters market equilibrium price."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider whether the event changes the price of the good itself, or changes an underlying factor like consumer tastes.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "case": "bio-osmosis",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 8,
+ "retrieval": {
+  "pages": [
+   6,
+   7,
+   5,
+   3,
+   2,
+   4,
+   1,
+   0
+  ],
+  "scores": [
+   0.737,
+   0.626,
+   0.624,
+   0.401,
+   0.367,
+   0.278,
+   0.275,
+   0.218
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.41,
+ "prompt_tokens": 4763,
+ "output_tokens": 2868,
+ "quotes": [
+  {
+   "id": "osmosis-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 5,
+   "on_gold": true
+  },
+  {
+   "id": "hypotonic-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 6,
+   "on_gold": true
+  },
+  {
+   "id": "hypertonic-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 6,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) correctly states that a red blood cell placed in a hypertonic solution will shrivel because water leaves the cell.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-osmosis-and-solution-tonicity-1f95a7",
+  "title": "Understanding Osmosis and Solution Tonicity",
+  "subject": "Biology",
+  "concept": "Osmosis and Cell Response to Tonicity",
+  "sources": [
+   {
+    "id": "osmosis-def",
+    "title": "5.2 Passive Transport",
+    "locator": "page 6, Osmosis",
+    "excerpt": "Osmosis is the movement of free water molecules through a semipermeable membrane according to the water's concentration gradient across the membrane, which is inversely proportional to the solutes' concentration."
+   },
+   {
+    "id": "hypotonic-def",
+    "title": "5.2 Passive Transport",
+    "locator": "page 7, Hypotonic Solutions",
+    "excerpt": "In a hypotonic situation, the extracellular fluid has lower osmolarity than the fluid inside the cell, and water enters the cell."
+   },
+   {
+    "id": "hypertonic-def",
+    "title": "5.2 Passive Transport",
+    "locator": "page 7, Hypertonic Solutions",
+    "excerpt": "As for a hypertonic solution, the prefix hyper- refers to the extracellular fluid having a higher osmolarity than the cell’s cytoplasm; therefore, the fluid contains less water than the cell does."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-osmosis",
+    "title": "The Mechanism of Osmosis",
+    "sourceRefs": [
+     "osmosis-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Osmosis is the movement of free water molecules across a selectively permeable membrane.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Osmosis occurs when free water molecules diffuse through a semipermeable membrane. ",
+        "highlight": false
+       },
+       {
+        "text": "Water moves down its concentration gradient",
+        "highlight": true
+       },
+       {
+        "text": " toward higher solute concentration.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Solute concentration inversely affects free water concentration because solutes take up space in the solution.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When solutes cannot cross the membrane, water diffuses to balance osmotic concentration. ",
+        "highlight": false
+       },
+       {
+        "text": "Higher solute concentration means lower free water concentration",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-tonicity",
+    "title": "Hypotonic vs. Hypertonic Solutions",
+    "sourceRefs": [
+     "hypotonic-def",
+     "hypertonic-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In a hypotonic solution, the surrounding fluid has a lower solute concentration than the cell interior.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because the outside has lower osmolarity and higher free water concentration, ",
+        "highlight": false
+       },
+       {
+        "text": "water enters the cell causing it to swell",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In a hypertonic solution, the extracellular fluid has a higher solute concentration than the cytoplasm.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because the outside fluid has higher osmolarity and less free water, ",
+        "highlight": false
+       },
+       {
+        "text": "water leaves the cell causing it to shrivel",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Concept Check: Tonicity",
+    "sourceRefs": [
+     "hypertonic-def"
+    ],
+    "type": "practice",
+    "prompt": "If a red blood cell is placed in a hypertonic solution, what will happen to the cell, and why?",
+    "choices": [
+     {
+      "text": "It will swell and lyse because water enters the cell.",
+      "feedback": "Incorrect. Water enters the cell when it is placed in a hypotonic solution, not hypertonic."
+     },
+     {
+      "text": "It will shrivel (crenate) because water leaves the cell.",
+      "feedback": "Correct! A hypertonic solution has a higher solute concentration outside, so water diffuses out of the cell down its concentration gradient."
+     },
+     {
+      "text": "It will remain unchanged because solutes enter the cell.",
+      "feedback": "Incorrect. Solutes cannot freely cross the membrane to balance concentration; water moves instead."
+     },
+     {
+      "text": "It will burst because solutes rush into the cell.",
+      "feedback": "Incorrect. Osmosis is the passive movement of water molecules across the membrane, not solute flow."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about which direction free water will move when the solution outside the cell has a higher concentration of solutes than the inside.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

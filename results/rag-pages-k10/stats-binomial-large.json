@@ -1,0 +1,240 @@
+{
+ "case": "stats-binomial",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   82,
+   60,
+   85,
+   63,
+   48,
+   41,
+   4,
+   66,
+   101
+  ],
+  "scores": [
+   0.567,
+   0.566,
+   0.473,
+   0.457,
+   0.45,
+   0.448,
+   0.436,
+   0.436,
+   0.433,
+   0.422
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.89,
+ "prompt_tokens": 5802,
+ "output_tokens": 4276,
+ "quotes": [
+  {
+   "id": "binomial-characteristics",
+   "status": "unverified",
+   "score": 78.2,
+   "page": 81,
+   "on_gold": false
+  },
+  {
+   "id": "binomial-formula",
+   "status": "unverified",
+   "score": 79.7,
+   "page": 81,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (C) is the only correct answer because rolling a die 10 times to count 3s has a fixed number of independent trials with binary outcomes and a constant success probability.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-binomial-distribution-3766be",
+  "title": "Understanding the Binomial Distribution",
+  "subject": "Statistics",
+  "concept": "Binomial distribution conditions and probability calculation",
+  "sources": [
+   {
+    "id": "binomial-characteristics",
+    "title": "Introductory Statistics",
+    "locator": "Page 4, Section 4.3",
+    "excerpt": "There are a fixed number of trials, n. There are only two possible outcomes, called 'success' and 'failure,' for each trial. The n trials are independent and are repeated using identical conditions."
+   },
+   {
+    "id": "binomial-formula",
+    "title": "Introductory Statistics",
+    "locator": "Page 8, Key Terms",
+    "excerpt": "Under these circumstances the binomial RV X is defined as the number of successes in n trials. The notation is: X ~ B(n, p). The probability of exactly x successes in n trials is P(X = x) = (n x) p^x q^(n-x)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "binomial-conditions",
+    "title": "Three Conditions for a Binomial Experiment",
+    "sourceRefs": [
+     "binomial-characteristics"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A statistical experiment is binomial when counting successes across repeated trials under three strict conditions.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A situation is binomial when counting ",
+        "highlight": false
+       },
+       {
+        "text": "successes in a fixed number of independent trials",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "First, there must be a fixed number of trials, n. Second, each trial has only two outcomes: success or failure.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Each trial results in either ",
+        "highlight": false
+       },
+       {
+        "text": "success with probability p or failure with probability q = 1 - p",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Third, all trials must be independent and conducted under identical conditions, keeping p constant throughout.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "All trials must remain ",
+        "highlight": false
+       },
+       {
+        "text": "independent with a constant success probability p",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "binomial-probability-formula",
+    "title": "The Binomial Probability Formula",
+    "sourceRefs": [
+     "binomial-formula"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We denote a discrete random variable X that follows a binomial distribution with n trials and probability p as shown.",
+      "durationMs": 5000,
+      "latex": "X \\sim B(n, p)",
+      "note": "X is the number of successes in n trials"
+     },
+     {
+      "narration": "To find the probability of getting exactly x successes, we use combinations along with success and failure probabilities.",
+      "durationMs": 6000,
+      "latex": "P(X = x) = \\binom{n}{x} p^x (1 - p)^{n - x}",
+      "note": "q = 1 - p represents the probability of failure"
+     }
+    ]
+   },
+   {
+    "id": "binomial-example",
+    "title": "Calculating a Binomial Probability",
+    "sourceRefs": [
+     "binomial-formula",
+     "binomial-characteristics"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Suppose you guess on 5 independent multiple-choice questions, each with a 20 percent probability of success.",
+      "durationMs": 5000,
+      "latex": "n = 5, \\quad p = 0.20, \\quad q = 0.80",
+      "note": "5 trials with success probability 0.20"
+     },
+     {
+      "narration": "To find the probability of getting exactly 2 correct answers, substitute n equals 5, x equals 2, and p equals 0.20.",
+      "durationMs": 6000,
+      "latex": "P(X = 2) = \\binom{5}{2} (0.20)^2 (0.80)^{5 - 2}",
+      "note": "Substitute values into the formula"
+     },
+     {
+      "narration": "Evaluating 5 choose 2 yields 10, which multiplied by 0.04 and 0.512 gives a probability of 0.2048.",
+      "durationMs": 6000,
+      "latex": "P(X = 2) = 10 \\times 0.04 \\times 0.512 = 0.2048",
+      "note": "There is a 20.48% chance of exactly 2 correct answers"
+     }
+    ]
+   },
+   {
+    "id": "binomial-practice",
+    "title": "Identifying Binomial Experiments",
+    "sourceRefs": [
+     "binomial-characteristics"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following situations represents a valid binomial experiment?",
+    "choices": [
+     {
+      "text": "Selecting 3 committee members without replacement from 10 staff and 6 students to count students.",
+      "feedback": "Incorrect. Sampling without replacement changes the probability of success on each trial, violating independence."
+     },
+     {
+      "text": "Flipping a fair coin repeatedly until getting the first head and counting total flips.",
+      "feedback": "Incorrect. The number of trials is not fixed because you stop upon the first success. This is a geometric distribution."
+     },
+     {
+      "text": "Rolling a fair six-sided die 10 times and counting how many times a 3 is rolled.",
+      "feedback": "Correct! There is a fixed number of trials (10), two outcomes (rolling a 3 or not), and independent trials with constant probability p = 1/6."
+     },
+     {
+      "text": "Measuring the heights of 50 randomly selected high school seniors in inches.",
+      "feedback": "Incorrect. Height is a continuous quantitative variable, not a discrete count of binary success outcomes."
+     }
+    ],
+    "correctIndex": 2,
+    "steps": [
+     {
+      "narration": "Check for a fixed number of trials, only two outcomes per trial, independence, and a constant probability of success.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

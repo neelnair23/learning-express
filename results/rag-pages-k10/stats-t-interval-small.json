@@ -1,0 +1,206 @@
+{
+ "case": "stats-t-interval",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 4,
+ "retrieval": {
+  "pages": [
+   1,
+   3,
+   2,
+   0
+  ],
+  "scores": [
+   0.586,
+   0.508,
+   0.484,
+   0.374
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.39,
+ "prompt_tokens": 2684,
+ "output_tokens": 3588,
+ "quotes": [
+  {
+   "id": "t-dist-when-s-used",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "t-dist-conditions",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A is the correct condition for using the Student's t-distribution, and all distractor options are false.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "when-to-use-student-s-t-distribution-200ce6",
+  "title": "When to Use Student's t-Distribution",
+  "subject": "Statistics",
+  "concept": "Determining when to use the Student's t-distribution for a confidence interval of a population mean",
+  "sources": [
+   {
+    "id": "t-dist-when-s-used",
+    "title": "A Single Population Mean using the Student t Distribution",
+    "locator": "Page 417, Section 8.2",
+    "excerpt": "With graphing calculators and computers, the practice now is to use the Student's t-distribution whenever s is used as an estimate for σ."
+   },
+   {
+    "id": "t-dist-conditions",
+    "title": "A Single Population Mean using the Student t Distribution",
+    "locator": "Page 417, Section 8.2",
+    "excerpt": "If you draw a simple random sample of size n from a population that has an approximately normal distribution with mean μ and unknown population standard deviation σ and calculate the t-score"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "when-to-use-t-distribution",
+    "title": "Choosing the Student's t-Distribution",
+    "sourceRefs": [
+     "t-dist-when-s-used",
+     "t-dist-conditions"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In real-world studies, we rarely know the true population standard deviation sigma.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "When constructing a confidence interval for a population mean, we rarely know the ",
+        "highlight": false
+       },
+       {
+        "text": "population standard deviation sigma",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Instead, we calculate the sample standard deviation s from our sample data to estimate sigma.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Whenever we use the ",
+        "highlight": false
+       },
+       {
+        "text": "sample standard deviation s",
+        "highlight": true
+       },
+       {
+        "text": " to estimate sigma, we must use the Student's t-distribution.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "We also assume that the underlying population is approximately normally distributed.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "This method assumes the underlying population is ",
+        "highlight": false
+       },
+       {
+        "text": "approximately normal",
+        "highlight": true
+       },
+       {
+        "text": " and calculates critical values using n minus 1 degrees of freedom.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "t-distribution-formulas",
+    "title": "Formulas for the t-Distribution Interval",
+    "sourceRefs": [
+     "t-dist-conditions"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, calculate the degrees of freedom based on sample size n.",
+      "durationMs": 4000,
+      "latex": "df = n - 1",
+      "note": "Degrees of freedom formula"
+     },
+     {
+      "narration": "Next, compute the error bound using the t critical value and sample standard deviation s.",
+      "durationMs": 5000,
+      "latex": "EBM = \\left(t_{\\frac{\\alpha}{2}}\\right) \\left(\\frac{s}{\\sqrt{n}}\\right)",
+      "note": "Error bound for population mean when sigma is unknown"
+     },
+     {
+      "narration": "Finally, build the confidence interval by subtracting and adding the error bound to the sample mean.",
+      "durationMs": 4500,
+      "latex": "(\\bar{x} - EBM, \\bar{x} + EBM)",
+      "note": "Format for confidence interval"
+     }
+    ]
+   },
+   {
+    "id": "t-distribution-check",
+    "title": "Concept Check: Student's t-Distribution",
+    "sourceRefs": [
+     "t-dist-when-s-used"
+    ],
+    "type": "practice",
+    "prompt": "Under which condition should you use the Student's t-distribution to construct a confidence interval for a single population mean?",
+    "choices": [
+     {
+      "text": "When the population standard deviation sigma is unknown and estimated by sample standard deviation s.",
+      "feedback": "Correct! When sigma is unknown and we estimate it using s, we use the Student's t-distribution."
+     },
+     {
+      "text": "When the population standard deviation sigma is known and the sample size is small.",
+      "feedback": "Incorrect. If sigma is known, we use the standard normal (z) distribution regardless of sample size."
+     },
+     {
+      "text": "Only when the sample size n is greater than 100.",
+      "feedback": "Incorrect. The t-distribution is used whenever s is used for unknown sigma, and it is especially necessary for smaller sample sizes."
+     },
+     {
+      "text": "When the underlying population distribution is extremely skewed and non-normal.",
+      "feedback": "Incorrect. The Student's t-distribution assumes that the underlying population is approximately normally distributed."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider whether the population standard deviation sigma is known, or if you are using the sample standard deviation s instead.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

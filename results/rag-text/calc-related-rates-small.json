@@ -1,0 +1,214 @@
+{
+ "case": "calc-related-rates",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 12,
+ "retrieval": {
+  "pages": [
+   8,
+   1,
+   9,
+   11,
+   0
+  ],
+  "scores": [
+   0.611,
+   0.606,
+   0.587,
+   0.575,
+   0.573
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 23.03,
+ "prompt_tokens": 3221,
+ "output_tokens": 4474,
+ "quotes": [
+  {
+   "id": "strategy-steps",
+   "status": "unverified",
+   "score": 85.0,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "substitution-warning",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "balloon-example",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B correctly identifies that substituting a numerical value before differentiating turns a time-varying variable into a constant, resulting in an incorrect derivative of zero.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "solving-related-rates-problems-cd4bd8",
+  "title": "Solving Related-Rates Problems",
+  "subject": "Calculus",
+  "concept": "Strategy for solving related-rates problems using implicit differentiation and the chain rule",
+  "sources": [
+   {
+    "id": "strategy-steps",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Section 4.1, Page 297",
+    "excerpt": "1. Assign symbols to all variables involved in the problem. Draw a figure if applicable. 2. State... the information that is given and the rate to be determined. 3. Find an equation relating the variables... 4. Using the chain rule, differentiate both sides... 5. Substitute all known values"
+   },
+   {
+    "id": "substitution-warning",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Section 4.1, Page 297",
+    "excerpt": "Note that when solving a related-rates problem, it is crucial not to substitute known values too soon. For example, if the value for a changing quantity is substituted into an equation before both sides of the equation are differentiated, then that quantity will behave as a constant"
+   },
+   {
+    "id": "balloon-example",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Section 4.1, Page 296",
+    "excerpt": "Differentiating both sides of this equation with respect to time and applying the chain rule, we see that the rate of change in the volume is related to the rate of change in the radius by the equation dV/dt = 4 pi r^2 dr/dt."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "strategy-overview",
+    "title": "Five-Step Problem Solving Strategy",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Solving a related rates problem begins by setting up clear variables and drawing a diagram of the physical scenario.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "First, ",
+        "highlight": false
+       },
+       {
+        "text": "assign symbols to all variables",
+        "highlight": true
+       },
+       {
+        "text": " and draw a diagram to visualize how quantities change over time.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Write an equation connecting the variables, but take care not to plug in changing values before taking derivatives.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Find an equation relating the variables, making sure ",
+        "highlight": false
+       },
+       {
+        "text": "not to substitute changing values too soon",
+        "highlight": true
+       },
+       {
+        "text": " before differentiating.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Finally, differentiate both sides with respect to time using the chain rule, then substitute known quantities to calculate the target rate.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Differentiate both sides with respect to time using the chain rule, then ",
+        "highlight": false
+       },
+       {
+        "text": "substitute known values and solve",
+        "highlight": true
+       },
+       {
+        "text": " for the unknown derivative.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "inflating-sphere-derivation",
+    "title": "Differentiating the Volume Formula",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start with the geometric equation that relates the volume of a sphere to its radius.",
+      "durationMs": 4500,
+      "latex": "V = \\frac{4}{3}\\pi r^3",
+      "note": "Geometric equation relating V and r"
+     },
+     {
+      "narration": "Differentiate both sides implicitly with respect to time t by applying the chain rule to the radius term.",
+      "durationMs": 5000,
+      "latex": "\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}",
+      "note": "Differentiate with respect to time t"
+     },
+     {
+      "narration": "Rearrange the differentiated equation to solve directly for the rate of change of the radius.",
+      "durationMs": 5000,
+      "latex": "\\frac{dr}{dt} = \\frac{1}{4\\pi r^2} \\frac{dV}{dt}",
+      "note": "Isolate the unknown rate dr/dt"
+     }
+    ]
+   },
+   {
+    "id": "practice-substitution-timing",
+    "title": "Concept Check: When to Substitute",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Why is it crucial not to substitute the numerical value of a changing variable before differentiating both sides with respect to time?",
+    "choices": [
+     {
+      "text": "Substituting early makes the derivative calculation too long.",
+      "feedback": "Incorrect. Early substitution alters the mathematical meaning of changing quantities, not just the length of calculation."
+     },
+     {
+      "text": "It turns the changing variable into a constant, causing its derivative to incorrectly become zero.",
+      "feedback": "Correct! Replacing a changing variable with a fixed number before taking the derivative makes it behave like a constant whose rate of change is zero."
+     },
+     {
+      "text": "The chain rule can only be applied to numerical constants.",
+      "feedback": "Incorrect. The chain rule applies to functions of time, so substituting a constant destroys the functional relationship."
+     },
+     {
+      "text": "It converts scalar rates into vector quantities.",
+      "feedback": "Incorrect. Related-rates problems deal with real-valued scalar rates of change."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider what mathematical operation happens to any constant value when you differentiate it with respect to time.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

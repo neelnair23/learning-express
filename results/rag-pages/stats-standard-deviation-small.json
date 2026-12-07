@@ -1,0 +1,210 @@
+{
+ "case": "stats-standard-deviation",
+ "size": "small",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 11,
+ "retrieval": {
+  "pages": [
+   0,
+   2,
+   9,
+   1,
+   7
+  ],
+  "scores": [
+   0.612,
+   0.601,
+   0.566,
+   0.518,
+   0.506
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 16.97,
+ "prompt_tokens": 3200,
+ "output_tokens": 3172,
+ "quotes": [
+  {
+   "id": "source-sd-definition",
+   "status": "unverified",
+   "score": 84.5,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "source-sample-sd-formula",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "source-variance-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A is correct because the denominator inside the square root of the sample standard deviation formula is n - 1.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-standard-deviation-2b0f87",
+  "title": "Understanding Standard Deviation",
+  "subject": "Introductory Statistics",
+  "concept": "Measuring data variation and calculating sample standard deviation",
+  "sources": [
+   {
+    "id": "source-sd-definition",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 107, Section 2.7",
+    "excerpt": "The standard deviation is a number that measures how far data values are from their mean. It provides a numerical measure of the overall amount of variation in a data set."
+   },
+   {
+    "id": "source-sample-sd-formula",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 109, Section 2.7",
+    "excerpt": "For the sample standard deviation, the denominator is n - 1, that is the sample size MINUS 1."
+   },
+   {
+    "id": "source-variance-def",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 108, Section 2.7",
+    "excerpt": "To calculate the standard deviation, we need to calculate the variance first. The variance is the average of the squares of the deviations."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "concept-overview",
+    "title": "What Standard Deviation Measures",
+    "sourceRefs": [
+     "source-sd-definition",
+     "source-variance-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Standard deviation measures how spread out data values are around their mean.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Standard deviation provides a numerical measure of the ",
+        "highlight": false
+       },
+       {
+        "text": "overall variation in a data set",
+        "highlight": true
+       },
+       {
+        "text": ", showing how far values lie from the mean.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "A smaller standard deviation means data points are clustered tightly near the mean, while a larger value indicates greater spread.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When data values are concentrated near the average, the standard deviation is small, reflecting ",
+        "highlight": false
+       },
+       {
+        "text": "little variation or spread",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sample-sd-calculation",
+    "title": "Calculating Sample Standard Deviation",
+    "sourceRefs": [
+     "source-sample-sd-formula",
+     "source-variance-def"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, subtract the mean from each data value to find its deviation.",
+      "durationMs": 4500,
+      "latex": "\\text{Deviation} = x - \\bar{x}",
+      "note": "Calculate deviation for each data value"
+     },
+     {
+      "narration": "Square each deviation and sum them up to make all values positive.",
+      "durationMs": 5000,
+      "latex": "\\sum (x - \\bar{x})^2",
+      "note": "Sum of squared deviations"
+     },
+     {
+      "narration": "Divide the sum of squared deviations by n minus 1 to calculate sample variance.",
+      "durationMs": 5000,
+      "latex": "s^2 = \\frac{\\sum (x - \\bar{x})^2}{n - 1}",
+      "note": "Sample variance"
+     },
+     {
+      "narration": "Finally, take the square root of the sample variance to find the sample standard deviation.",
+      "durationMs": 5000,
+      "latex": "s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}",
+      "note": "Sample standard deviation"
+     }
+    ]
+   },
+   {
+    "id": "practice-sd",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-sample-sd-formula"
+    ],
+    "type": "practice",
+    "prompt": "When calculating the standard deviation for sample data of size n, what is used in the denominator?",
+    "choices": [
+     {
+      "text": "n - 1, the sample size minus one",
+      "feedback": "Correct! For sample standard deviation s, the denominator is n - 1."
+     },
+     {
+      "text": "N, the total population size",
+      "feedback": "Incorrect. N is used in the denominator when calculating population standard deviation sigma."
+     },
+     {
+      "text": "The sum of all data values",
+      "feedback": "Incorrect. The denominator uses the sample size minus one, not the sum of values."
+     },
+     {
+      "text": "The square root of n",
+      "feedback": "Incorrect. The denominator under the square root is n - 1."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall the specific formula adjustment used when calculating standard deviation for a sample versus a population.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

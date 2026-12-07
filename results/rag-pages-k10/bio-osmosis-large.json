@@ -1,0 +1,279 @@
+{
+ "case": "bio-osmosis",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 48,
+ "retrieval": {
+  "pages": [
+   26,
+   27,
+   25,
+   28,
+   23,
+   38,
+   37,
+   39,
+   42,
+   22
+  ],
+  "scores": [
+   0.737,
+   0.626,
+   0.624,
+   0.575,
+   0.401,
+   0.399,
+   0.391,
+   0.386,
+   0.375,
+   0.367
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.91,
+ "prompt_tokens": 5803,
+ "output_tokens": 4488,
+ "quotes": [
+  {
+   "id": "source-osmosis-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 25,
+   "on_gold": true
+  },
+  {
+   "id": "source-hypotonic-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 26,
+   "on_gold": true
+  },
+  {
+   "id": "source-hypertonic-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 26,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice B is correct because placing a red blood cell in a hypertonic solution (higher extracellular solute concentration) causes water to move out of the cell by osmosis, causing it to shrink or shrivel.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-osmosis-and-tonicity-07054f",
+  "title": "Understanding Osmosis and Tonicity",
+  "subject": "Biology",
+  "concept": "Osmosis and the behavior of cells in hypotonic and hypertonic environments",
+  "sources": [
+   {
+    "id": "source-osmosis-def",
+    "title": "5.2 Passive Transport",
+    "locator": "Page 143",
+    "excerpt": "Osmosis is the movement of free water molecules through a semipermeable membrane according to the water's concentration gradient across the membrane, which is inversely proportional to the solutes' concentration."
+   },
+   {
+    "id": "source-hypotonic-def",
+    "title": "5.2 Passive Transport",
+    "locator": "Page 144",
+    "excerpt": "In a hypotonic situation, the extracellular fluid has lower osmolarity than the fluid inside the cell, and water enters the cell."
+   },
+   {
+    "id": "source-hypertonic-def",
+    "title": "5.2 Passive Transport",
+    "locator": "Page 144",
+    "excerpt": "As for a hypertonic solution, the prefix hyper- refers to the extracellular fluid having a higher osmolarity than the cell's cytoplasm; therefore, the fluid contains less water than the cell does."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-to-osmosis",
+    "title": "What is Osmosis?",
+    "sourceRefs": [
+     "source-osmosis-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Osmosis is the diffusion of free water molecules across a selectively permeable membrane.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Osmosis is the specific movement of ",
+        "highlight": false
+       },
+       {
+        "text": "free water molecules",
+        "highlight": true
+       },
+       {
+        "text": " across a semipermeable membrane down water's concentration gradient.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Water moves from an area of lower solute concentration toward an area of higher solute concentration.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because membrane-impermeable solutes cannot move, water diffuses toward the area where ",
+        "highlight": false
+       },
+       {
+        "text": "solute concentration is higher",
+        "highlight": true
+       },
+       {
+        "text": " to balance concentrations.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hypotonic-and-hypertonic",
+    "title": "Hypotonic vs. Hypertonic Solutions",
+    "sourceRefs": [
+     "source-hypotonic-def",
+     "source-hypertonic-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In a hypotonic solution, the surrounding fluid has a lower solute concentration than the cell interior.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "A ",
+        "highlight": false
+       },
+       {
+        "text": "hypotonic solution",
+        "highlight": true
+       },
+       {
+        "text": " has fewer dissolved solutes outside, causing water to enter the cell and make it swell.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In a hypertonic solution, the extracellular fluid has a higher solute concentration than the cell cytoplasm.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "A ",
+        "highlight": false
+       },
+       {
+        "text": "hypertonic solution",
+        "highlight": true
+       },
+       {
+        "text": " has more dissolved solutes outside, pulling water out of the cell and causing it to shrivel.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "isotonic-and-cell-response",
+    "title": "Isotonic Balance and Cellular Effects",
+    "sourceRefs": [
+     "source-hypotonic-def",
+     "source-hypertonic-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "An isotonic solution has equal solute concentration inside and outside the cell.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In an ",
+        "highlight": false
+       },
+       {
+        "text": "isotonic solution",
+        "highlight": true
+       },
+       {
+        "text": ", water moves in and out at equal rates, so cell volume does not change.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Without cell walls, animal cells like red blood cells can swell and lyse in hypotonic fluid.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Excessive water intake causes red blood cells to burst, or ",
+        "highlight": false
+       },
+       {
+        "text": "lyse in hypotonic conditions",
+        "highlight": true
+       },
+       {
+        "text": ", while hypertonic fluid causes them to crenate.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tonicity-question",
+    "title": "Tonicity Practice",
+    "sourceRefs": [
+     "source-hypotonic-def",
+     "source-hypertonic-def"
+    ],
+    "type": "practice",
+    "prompt": "If a red blood cell is placed in a solution with a higher solute concentration than the fluid inside the cell, what will happen to the cell?",
+    "choices": [
+     {
+      "text": "Water enters the cell, causing it to swell and potentially lyse.",
+      "feedback": "Incorrect. Water enters the cell when the surrounding fluid is hypotonic (lower solute concentration outside)."
+     },
+     {
+      "text": "Water leaves the cell, causing it to shrink or shrivel.",
+      "feedback": "Correct! High extracellular solute concentration means a hypertonic environment, which draws water out of the cell."
+     },
+     {
+      "text": "There is no net water movement, so the cell size stays unchanged.",
+      "feedback": "Incorrect. Equal movement occurs only when the extracellular fluid is isotonic to the cell cytoplasm."
+     },
+     {
+      "text": "Solute molecules leave the cell until concentrations are balanced.",
+      "feedback": "Incorrect. Solute molecules cannot cross the semipermeable membrane freely; only water moves via osmosis."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about which direction water moves during osmosis when the outside environment has a higher concentration of solute particles.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

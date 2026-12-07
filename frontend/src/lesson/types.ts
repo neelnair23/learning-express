@@ -6,6 +6,8 @@ export interface Source {
   title: string;
   locator?: string | null;
   excerpt: string;
+  /** Set by the server's citation check, never by the model. */
+  check?: "verified" | "unverified" | "unchecked" | null;
 }
 
 export interface Step {

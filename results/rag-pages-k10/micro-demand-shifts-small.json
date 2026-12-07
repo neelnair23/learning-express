@@ -1,0 +1,255 @@
+{
+ "case": "micro-demand-shifts",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 10,
+ "retrieval": {
+  "pages": [
+   5,
+   4,
+   2,
+   3,
+   9,
+   6,
+   7,
+   0,
+   8,
+   1
+  ],
+  "scores": [
+   0.748,
+   0.678,
+   0.656,
+   0.629,
+   0.627,
+   0.617,
+   0.531,
+   0.502,
+   0.413,
+   0.383
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.83,
+ "prompt_tokens": 5802,
+ "output_tokens": 4271,
+ "quotes": [
+  {
+   "id": "ceteris-paribus-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "price-change-movement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 5,
+   "on_gold": true
+  },
+  {
+   "id": "shift-in-demand-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 4,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the only correct answer because a change in consumer tastes shifts the demand curve, whereas (A) and (C) represent movements along the curve and (D) shifts the supply curve.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "shifts-vs-movements-along-the-demand-curve-648ddb",
+  "title": "Shifts vs. Movements Along the Demand Curve",
+  "subject": "Economics",
+  "concept": "Distinguishing shifts in demand from movements along the demand curve",
+  "sources": [
+   {
+    "id": "ceteris-paribus-def",
+    "title": "3.2 Shifts in Demand and Supply for Goods and Services",
+    "locator": "Page 54",
+    "excerpt": "The assumption behind a demand curve or a supply curve is that no relevant economic factors, other than the product’s price, are changing. Economists call this assumption ceteris paribus, a Latin phrase meaning 'other things being equal.'"
+   },
+   {
+    "id": "price-change-movement",
+    "title": "3.2 Shifts in Demand and Supply for Goods and Services",
+    "locator": "Page 59",
+    "excerpt": "A change in the price of a good or service causes a movement along a specific demand curve, and it typically leads to some change in the quantity demanded, but it does not shift the demand curve."
+   },
+   {
+    "id": "shift-in-demand-def",
+    "title": "3.2 Shifts in Demand and Supply for Goods and Services",
+    "locator": "Page 58",
+    "excerpt": "Therefore, a shift in demand happens when a change in some economic factor (other than price) causes a different quantity to be demanded at every price."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "movement-along-demand-curve",
+    "title": "Movement Along the Demand Curve",
+    "sourceRefs": [
+     "price-change-movement",
+     "ceteris-paribus-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When only the price of a good changes while all other economic factors stay constant, we move along the existing demand curve.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A change in a product's own price leads to a movement along the demand curve, changing the ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded",
+        "highlight": true
+       },
+       {
+        "text": " without moving the curve itself.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This relies on the ceteris paribus assumption, which keeps income, tastes, and other non-price factors fixed.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The demand curve assumes ",
+        "highlight": false
+       },
+       {
+        "text": "ceteris paribus",
+        "highlight": true
+       },
+       {
+        "text": ", meaning all other relevant economic factors are held equal.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "shifts-in-demand-curve",
+    "title": "Shifts in the Demand Curve",
+    "sourceRefs": [
+     "shift-in-demand-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "If a non-price factor like consumer income or preference changes, buyers demand a different quantity at every price level.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When a non-price factor changes, it causes a ",
+        "highlight": false
+       },
+       {
+        "text": "shift in demand",
+        "highlight": true
+       },
+       {
+        "text": " across all prices.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "An increase in demand shifts the entire curve to the right, while a decrease shifts the curve to the left.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Higher demand at every price shifts the curve ",
+        "highlight": false
+       },
+       {
+        "text": "to the right",
+        "highlight": true
+       },
+       {
+        "text": ", whereas lower demand shifts it to the left.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "summary-comparison",
+    "title": "Distinguishing Price Changes from Non-Price Shifts",
+    "sourceRefs": [
+     "price-change-movement",
+     "shift-in-demand-def"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "A change in the good's own price changes the quantity demanded, resulting in a movement along the static curve.",
+      "durationMs": 5500,
+      "latex": "\\Delta P \\rightarrow \\text{Movement along } D \\rightarrow \\Delta Q_d",
+      "note": "Change in own price changes quantity demanded."
+     },
+     {
+      "narration": "A change in income, tastes, or prices of related goods shifts the entire demand curve to a new position.",
+      "durationMs": 5500,
+      "latex": "\\Delta \\text{Non-Price Factor} \\rightarrow \\text{Shift of } D \\rightarrow D_0 \\to D_1",
+      "note": "Change in non-price factor shifts the entire curve."
+     }
+    ]
+   },
+   {
+    "id": "demand-shift-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "price-change-movement",
+     "shift-in-demand-def"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following scenarios results in a shift of the demand curve for coffee, rather than a movement along the curve?",
+    "choices": [
+     {
+      "text": "The price of a cup of coffee decreases by $1.00.",
+      "feedback": "Incorrect. A change in the price of coffee itself causes a movement along the existing demand curve, changing quantity demanded."
+     },
+     {
+      "text": "A news report highlights new health benefits of drinking coffee, increasing its popularity.",
+      "feedback": "Correct! A change in tastes and preferences is a non-price factor that shifts the entire demand curve to the right."
+     },
+     {
+      "text": "Coffee shops lower their prices to attract more morning customers.",
+      "feedback": "Incorrect. Lowering the price of the product changes quantity demanded along the current demand curve."
+     },
+     {
+      "text": "The wholesale price of coffee beans purchased by coffee suppliers increases.",
+      "feedback": "Incorrect. Higher input costs affect coffee suppliers, shifting the supply curve rather than the demand curve."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider whether each option changes the price of coffee itself or changes an underlying non-price factor like consumer preference.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

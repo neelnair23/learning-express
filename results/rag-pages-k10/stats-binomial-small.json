@@ -1,0 +1,196 @@
+{
+ "case": "stats-binomial",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 5,
+ "retrieval": {
+  "pages": [
+   0,
+   2,
+   1,
+   3,
+   4
+  ],
+  "scores": [
+   0.567,
+   0.473,
+   0.407,
+   0.406,
+   0.394
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.44,
+ "prompt_tokens": 3202,
+ "output_tokens": 3532,
+ "quotes": [
+  {
+   "id": "binomial-characteristics",
+   "status": "unverified",
+   "score": 69.7,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "binomial-notation",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "binomial-mean-sd",
+   "status": "verified",
+   "score": 94.6,
+   "page": 0,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because rolling a fair six-sided die 10 times with success defined as rolling a 1 results in a binomial distribution X ~ B(10, 1/6) with mean μ ≈ 1.67.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-binomial-distribution-e1e680",
+  "title": "Understanding the Binomial Distribution",
+  "subject": "Statistics",
+  "concept": "Identifying binomial experiments and calculating their parameters",
+  "sources": [
+   {
+    "id": "binomial-characteristics",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 237, Section 4.3",
+    "excerpt": "There are three characteristics of a binomial experiment. 1. There are a fixed number of trials, n. 2. There are only two possible outcomes, called 'success' and 'failure,' for each trial. 3. The n trials are independent and are repeated using identical conditions."
+   },
+   {
+    "id": "binomial-notation",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 239, Section 4.3",
+    "excerpt": "Notation for the Binomial: B = Binomial Probability Distribution Function. X ~ B(n, p). Read this as 'X is a random variable with a binomial distribution.' The parameters are n and p; n = number of trials, p = probability of a success on each trial."
+   },
+   {
+    "id": "binomial-mean-sd",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 237, Section 4.3",
+    "excerpt": "The mean, μ, and variance, σ2, for the binomial probability distribution are μ = np and σ2 = npq. The standard deviation, σ, is then σ = \\sqrt{npq}."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-characteristics",
+    "title": "The Three Binomial Criteria",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A situation is binomial if it counts successes across repeated, identical trials under specific conditions.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "An experiment is binomial if it has a ",
+        "highlight": false
+       },
+       {
+        "text": "fixed number of independent trials",
+        "highlight": true
+       },
+       {
+        "text": ", only two outcomes per trial, and a constant success probability.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "We express a binomial random variable using shorthand notation with its two defining parameters.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "We write ",
+        "highlight": false
+       },
+       {
+        "text": "X ~ B(n, p)",
+        "highlight": true
+       },
+       {
+        "text": " where n is the total number of trials and p is the probability of success on each trial.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-formulas",
+    "title": "Binomial Formulas and Summary Measures",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The probability of getting exactly x successes in n trials is given by the binomial formula.",
+      "durationMs": 5000,
+      "latex": "P(X = x) = \\binom{n}{x} p^x (1-p)^{n-x}",
+      "note": "Exact probability formula for x successes"
+     },
+     {
+      "narration": "The expected value or mean number of successes is calculated by multiplying total trials by the probability of success.",
+      "durationMs": 4500,
+      "latex": "\\mu = n p",
+      "note": "Mean of a binomial distribution"
+     },
+     {
+      "narration": "The standard deviation measures the spread of successes, where q is the failure probability.",
+      "durationMs": 5000,
+      "latex": "\\sigma = \\sqrt{n p q}",
+      "note": "Standard deviation where q = 1 - p"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Practice Identifying Binomial Distributions",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "A fair, six-sided die is rolled 10 times. We define a success as rolling a 1. Which statement correctly describes the random variable X, representing the number of 1s rolled?",
+    "choices": [
+     {
+      "text": "X ~ B(10, 1/6) with mean μ ≈ 1.67",
+      "feedback": "Correct! There are n = 10 independent trials and success probability p = 1/6 per roll, giving μ = 10 * (1/6) ≈ 1.67."
+     },
+     {
+      "text": "X ~ B(6, 10) with mean μ = 60",
+      "feedback": "Incorrect. The number of trials n is 10, not 6, and probability p must be between 0 and 1."
+     },
+     {
+      "text": "X ~ B(10, 0.5) with mean μ = 5",
+      "feedback": "Incorrect. Rolling a 1 on a fair six-sided die has a probability of 1/6, not 0.5."
+     },
+     {
+      "text": "This is not binomial because a die has 6 outcomes.",
+      "feedback": "Incorrect. Even though a die has 6 sides, we group outcomes into two binary categories: rolling a 1 (success) vs not rolling a 1 (failure)."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the number of trials n and the probability of rolling a 1 on a single die roll.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

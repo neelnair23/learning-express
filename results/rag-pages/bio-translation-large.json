@@ -1,0 +1,281 @@
+{
+ "case": "bio-translation",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 80,
+ "retrieval": {
+  "pages": [
+   44,
+   70,
+   49,
+   34,
+   29
+  ],
+  "scores": [
+   0.762,
+   0.724,
+   0.681,
+   0.617,
+   0.616
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 23.72,
+ "prompt_tokens": 3197,
+ "output_tokens": 4207,
+ "quotes": [
+  {
+   "id": "source-triplet-code",
+   "status": "verified",
+   "score": 100.0,
+   "page": 29,
+   "on_gold": false
+  },
+  {
+   "id": "source-ribosome-trna",
+   "status": "unverified",
+   "score": 78.2,
+   "page": 43,
+   "on_gold": false
+  },
+  {
+   "id": "source-peptide-bond",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "source-translation-termination",
+   "status": "verified",
+   "score": 100.0,
+   "page": 49,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) accurately describes translation termination where a release factor enters the A-site to release the completed protein, and none of the other options are correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-translation-builds-proteins-from-mrna-5ff12b",
+  "title": "How Translation Builds Proteins from mRNA",
+  "subject": "Biology",
+  "concept": "Mechanism of mRNA Translation and Protein Synthesis",
+  "sources": [
+   {
+    "id": "source-triplet-code",
+    "title": "Genes and Proteins",
+    "locator": "Page 388",
+    "excerpt": "three mRNA nucleotides correspond to one amino acid in the polypeptide sequence."
+   },
+   {
+    "id": "source-ribosome-trna",
+    "title": "Ribosomes and Protein Synthesis",
+    "locator": "Page 403",
+    "excerpt": "The small subunit is responsible for binding the mRNA template, whereas the large subunit sequentially binds tRNAs. Each tRNA carries a specific amino acid and recognizes one or more of the mRNA codons"
+   },
+   {
+    "id": "source-peptide-bond",
+    "title": "Ribosomes and Protein Synthesis",
+    "locator": "Page 403",
+    "excerpt": "A peptide bond links the carboxyl end of one amino acid with the amino end of another, producing one water molecule during the process."
+   },
+   {
+    "id": "source-translation-termination",
+    "title": "Translation Termination",
+    "locator": "Page 408",
+    "excerpt": "Translation is terminated when a STOP codon is in the A-site of the ribosome. Since there are no tRNAs corresponding to the STOP codons, the Release Factor protein enters and catalyzes the hydrolysis"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-components",
+    "title": "Translation Machinery and Codon Recognition",
+    "sourceRefs": [
+     "source-triplet-code",
+     "source-ribosome-trna"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In translation, genetic information encoded in mRNA is read in three-nucleotide units called codons.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The mRNA sequence is read in triplet codons, where ",
+        "highlight": false
+       },
+       {
+        "text": "three nucleotides specify one amino acid",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Transfer RNA molecules act as adaptors, delivering the specified amino acid to the ribosome by matching their anticodons to mRNA codons.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Ribosomes bind the mRNA while ",
+        "highlight": false
+       },
+       {
+        "text": "tRNA adaptors deliver corresponding amino acids",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-peptide-bond",
+    "title": "Elongation and Peptide Bond Synthesis",
+    "sourceRefs": [
+     "source-peptide-bond"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "As tRNAs deliver amino acids to adjacent sites on the ribosome, a chemical reaction joins them together.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A chemical reaction forms a ",
+        "highlight": false
+       },
+       {
+        "text": "peptide bond connecting carboxyl and amino groups",
+        "highlight": true
+       },
+       {
+        "text": " between adjacent amino acids.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The ribosome translocates along the mRNA from five-prime to three-prime, extending the growing protein chain.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The ribosome translocates along mRNA, ",
+        "highlight": false
+       },
+       {
+        "text": "synthesizing the polypeptide chain from N-terminus to C-terminus",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-termination",
+    "title": "Termination of Translation",
+    "sourceRefs": [
+     "source-translation-termination"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Translation continues until the ribosome reaches a stop codon, for which no matching tRNA exists.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When a stop codon arrives in the A-site, a ",
+        "highlight": false
+       },
+       {
+        "text": "release factor protein enters the ribosome",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The release factor cleaves the finished polypeptide from its tRNA, allowing the translation complex to dissociate.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Hydrolysis releases the completed protein and ",
+        "highlight": false
+       },
+       {
+        "text": "causes the ribosomal complex to disassemble",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Translation Practice Question",
+    "sourceRefs": [
+     "source-ribosome-trna",
+     "source-translation-termination"
+    ],
+    "type": "practice",
+    "prompt": "What happens when a ribosome reaches a STOP codon on the mRNA during translation?",
+    "choices": [
+     {
+      "text": "A tRNA carrying methionine binds to resume translation.",
+      "feedback": "Incorrect. Methionine tRNA binds to the AUG start codon, not stop codons."
+     },
+     {
+      "text": "A release factor protein enters the A-site and hydrolyzes the bond to release the protein.",
+      "feedback": "Correct! Because no tRNAs recognize stop codons, a release factor enters to cleave the polypeptide from the tRNA."
+     },
+     {
+      "text": "The ribosome converts the stop codon into an extra amino acid.",
+      "feedback": "Incorrect. Stop codons do not code for amino acids; they signal termination."
+     },
+     {
+      "text": "RNA polymerase immediately degrades the mRNA strand.",
+      "feedback": "Incorrect. RNA polymerase transcribes DNA into RNA; it is not involved in translation termination."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about what molecule enters the ribosome when no tRNA matches the codon in the A-site.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

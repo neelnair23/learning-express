@@ -1,0 +1,228 @@
+{
+ "case": "ca-inverse-functions",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   61,
+   59,
+   55,
+   64,
+   58
+  ],
+  "scores": [
+   0.618,
+   0.593,
+   0.579,
+   0.561,
+   0.543
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.8,
+ "prompt_tokens": 2192,
+ "output_tokens": 4509,
+ "quotes": [
+  {
+   "id": "openstax-inverse-composition",
+   "status": "verified",
+   "score": 93.0,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-inverse-algebra",
+   "status": "unverified",
+   "score": 75.7,
+   "page": 66,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the correct standard test to prove that two functions are inverses using function composition.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-verifying-inverse-functions-d3045d",
+  "title": "Finding and Verifying Inverse Functions",
+  "subject": "Algebra",
+  "concept": "Finding the inverse of a function algebraically and verifying it using function composition.",
+  "sources": [
+   {
+    "id": "openstax-inverse-composition",
+    "title": "3.7 Inverse Functions",
+    "locator": "Page 56",
+    "excerpt": "Given two functions f and g, test whether the functions are inverses of each other: 1. Determine whether f(g(x)) = x and g(f(x)) = x. If both statements are true, then f and g are inverses."
+   },
+   {
+    "id": "openstax-inverse-algebra",
+    "title": "3.7 Inverse Functions",
+    "locator": "Page 62",
+    "excerpt": "Solve for y in terms of x to find an inverse function."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "inverse-concept-explanation",
+    "title": "How to Find and Verify an Inverse",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To find an inverse function algebraically, replace the function notation with y, swap x and y, and solve for y.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To find an inverse, replace f(x) with y, ",
+        "highlight": false
+       },
+       {
+        "text": "swap x and y",
+        "highlight": true
+       },
+       {
+        "text": ", and solve the equation for y.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To confirm your inverse is correct, check that composing the function and its inverse in both orders simplifies to x.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "To verify your result, confirm that ",
+        "highlight": false
+       },
+       {
+        "text": "f(g(x)) = x and g(f(x)) = x",
+        "highlight": true
+       },
+       {
+        "text": " using function composition.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "algebraic-inverse-derivation",
+    "title": "Algebraic Steps to Find an Inverse",
+    "sourceRefs": [
+     "openstax-inverse-algebra"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start by setting y equal to the original function expression, 2x plus 3.",
+      "durationMs": 4000,
+      "latex": "y = 2x + 3",
+      "note": "Express function as y"
+     },
+     {
+      "narration": "Interchange the variables x and y to swap the roles of input and output.",
+      "durationMs": 4500,
+      "latex": "x = 2y + 3",
+      "note": "Swap x and y"
+     },
+     {
+      "narration": "Subtract 3 from both sides of the equation to start isolating y.",
+      "durationMs": 4000,
+      "latex": "x - 3 = 2y",
+      "note": "Isolate the y term"
+     },
+     {
+      "narration": "Divide by 2 to solve for y, giving the formula for the inverse function.",
+      "durationMs": 4500,
+      "latex": "f^{-1}(x) = \\frac{x - 3}{2}",
+      "note": "Solve for y"
+     }
+    ]
+   },
+   {
+    "id": "verifying-with-composition",
+    "title": "Verifying the Inverse using Composition",
+    "sourceRefs": [
+     "openstax-inverse-composition"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To test the inverse, substitute the inverse function into the original function f.",
+      "durationMs": 4500,
+      "latex": "f(f^{-1}(x)) = 2\\left(\\frac{x - 3}{2}\\right) + 3",
+      "note": "Evaluate f(f^{-1}(x))"
+     },
+     {
+      "narration": "Multiply and add to simplify the expression, which reduces directly to x.",
+      "durationMs": 4000,
+      "latex": "f(f^{-1}(x)) = (x - 3) + 3 = x",
+      "note": "First check simplifies to x"
+     },
+     {
+      "narration": "Now check the reverse order by substituting f of x into the inverse function.",
+      "durationMs": 4500,
+      "latex": "f^{-1}(f(x)) = \\frac{(2x + 3) - 3}{2}",
+      "note": "Evaluate f^{-1}(f(x))"
+     },
+     {
+      "narration": "Simplify the numerator and divide by 2 to confirm that the reverse composition also equals x.",
+      "durationMs": 4500,
+      "latex": "f^{-1}(f(x)) = \\frac{2x}{2} = x",
+      "note": "Second check simplifies to x"
+     }
+    ]
+   },
+   {
+    "id": "practice-inverse-check",
+    "title": "Practice: Verifying Inverse Functions",
+    "sourceRefs": [
+     "openstax-inverse-composition"
+    ],
+    "type": "practice",
+    "prompt": "Given f(x) = 3x - 5, which test proves that g(x) = (x + 5) / 3 is the correct inverse function?",
+    "choices": [
+     {
+      "text": "Show that f(x) + g(x) = 0",
+      "feedback": "Adding functions to equal zero checks for additive inverses, not inverse functions."
+     },
+     {
+      "text": "Show that f(g(x)) = x and g(f(x)) = x",
+      "feedback": "Correct! Two functions are inverses if and only if composing them in both orders simplifies to x."
+     },
+     {
+      "text": "Show that f(x) * g(x) = 1",
+      "feedback": "Multiplying functions to equal one finds reciprocal functions, not inverse functions."
+     },
+     {
+      "text": "Show that f(0) = g(0)",
+      "feedback": "Having the same y-intercept does not prove that two functions reverse each other's operations."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall the definition of inverse verification: composing a function and its inverse must undo all operations in both directions.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "case": "calc-chain-rule",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 9,
+ "retrieval": {
+  "pages": [
+   1,
+   4,
+   0,
+   5,
+   6,
+   3,
+   7,
+   2,
+   8
+  ],
+  "scores": [
+   0.671,
+   0.632,
+   0.618,
+   0.55,
+   0.545,
+   0.529,
+   0.522,
+   0.39,
+   0.193
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.62,
+ "prompt_tokens": 5281,
+ "output_tokens": 3671,
+ "quotes": [
+  {
+   "id": "chain-rule-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "problem-solving-strategy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (B) correctly applies the chain rule to yield 24x(3x^2 + 1)^3, and no other options are mathematically correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-chain-rule-for-composite-functions-637fce",
+  "title": "The Chain Rule for Composite Functions",
+  "subject": "Calculus",
+  "concept": "Differentiating composite functions using the chain rule",
+  "sources": [
+   {
+    "id": "chain-rule-definition",
+    "title": "3.6 The Chain Rule",
+    "locator": "Page 251, Rule: The Chain Rule",
+    "excerpt": "Let f and g be functions. For all x in the domain of g for which g is differentiable at x and f is differentiable at g(x), the derivative of the composite function h(x) = (f o g)(x) = f(g(x)) is given by h'(x) = f'(g(x))g'(x)."
+   },
+   {
+    "id": "problem-solving-strategy",
+    "title": "3.6 The Chain Rule",
+    "locator": "Page 251, Applying the Chain Rule",
+    "excerpt": "1. To differentiate h(x) = f(g(x)), begin by identifying f(x) and g(x). 2. Find f'(x) and evaluate it at g(x) to obtain f'(g(x)). 3. Find g'(x). 4. Write h'(x) = f'(g(x)) * g'(x)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-scene",
+    "title": "Understanding the Chain Rule",
+    "sourceRefs": [
+     "chain-rule-definition",
+     "problem-solving-strategy"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When a function is built by composing two functions, we differentiate the outer function first and multiply by the derivative of the inner function.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To differentiate a composite function, multiply the derivative of the ",
+        "highlight": false
+       },
+       {
+        "text": "outer function evaluated at the inner function",
+        "highlight": true
+       },
+       {
+        "text": " by the derivative of the inner function.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "First, identify the inner function g of x and the outer function f of u before computing any derivatives.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Always begin by clearly identifying the ",
+        "highlight": false
+       },
+       {
+        "text": "inner function g(x) and outer function f(u)",
+        "highlight": true
+       },
+       {
+        "text": " so you work step by step from the outside in.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Combine the parts by multiplying f prime evaluated at g of x by g prime of x.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The composite derivative formula is ",
+        "highlight": false
+       },
+       {
+        "text": "h'(x) = f'(g(x)) * g'(x)",
+        "highlight": true
+       },
+       {
+        "text": ", keeping the inner function intact inside the outer derivative.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-scene",
+    "title": "Step-by-Step Worked Example",
+    "sourceRefs": [
+     "problem-solving-strategy"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let's differentiate h of x equals sine of x cubed. First, state the function and identify its components.",
+      "durationMs": 4500,
+      "latex": "h(x) = \\sin(x^3)",
+      "note": "Identify g(x) = x^3 and f(u) = \\sin(u)"
+     },
+     {
+      "narration": "Next, compute the derivative of the outer function with respect to its input, keeping x cubed inside.",
+      "durationMs": 4500,
+      "latex": "f'(g(x)) = \\cos(x^3)",
+      "note": "Derivative of \\sin(u) is \\cos(u), evaluated at u = x^3"
+     },
+     {
+      "narration": "Now find the derivative of the inner function x cubed with respect to x.",
+      "durationMs": 4000,
+      "latex": "g'(x) = 3x^2",
+      "note": "Apply the power rule to the inner function"
+     },
+     {
+      "narration": "Finally, multiply the outer derivative by the inner derivative to get the complete derivative.",
+      "durationMs": 5000,
+      "latex": "h'(x) = \\cos(x^3) \\cdot 3x^2 = 3x^2 \\cos(x^3)",
+      "note": "Combine factors using the Chain Rule"
+     }
+    ]
+   },
+   {
+    "id": "practice-scene",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "chain-rule-definition",
+     "problem-solving-strategy"
+    ],
+    "type": "practice",
+    "prompt": "What is the derivative of h(x) = (3x^2 + 1)^4 using the chain rule?",
+    "choices": [
+     {
+      "text": "4(3x^2 + 1)^3",
+      "feedback": "Incorrect. You differentiated the outer function but forgot to multiply by the derivative of the inner function (6x)."
+     },
+     {
+      "text": "24x(3x^2 + 1)^3",
+      "feedback": "Correct! Differentiating the outer function gives 4(3x^2 + 1)^3, and multiplying by the inner derivative (6x) gives 24x(3x^2 + 1)^3."
+     },
+     {
+      "text": "12x(3x^2 + 1)^3",
+      "feedback": "Incorrect. Check your multiplication: 4 times 6x equals 24x, not 12x."
+     },
+     {
+      "text": "24x(6x)^3",
+      "feedback": "Incorrect. Never replace the inner function with its derivative inside the outer function; keep 3x^2 + 1 intact."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Identify the outer function u to the fourth power and inner function u equals 3x squared plus 1, then apply the chain rule.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

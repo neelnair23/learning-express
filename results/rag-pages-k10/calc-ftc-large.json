@@ -1,0 +1,195 @@
+{
+ "case": "calc-ftc",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   58,
+   56,
+   113,
+   2,
+   55,
+   115,
+   57,
+   0,
+   116
+  ],
+  "scores": [
+   0.694,
+   0.648,
+   0.634,
+   0.617,
+   0.531,
+   0.517,
+   0.509,
+   0.507,
+   0.5,
+   0.487
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.8,
+ "prompt_tokens": 5796,
+ "output_tokens": 3449,
+ "quotes": [
+  {
+   "id": "ftc-part1",
+   "status": "verified",
+   "score": 93.7,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "ftc-part2",
+   "status": "verified",
+   "score": 98.3,
+   "page": 114,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the correct answer because Part 1 of the Fundamental Theorem of Calculus states that the derivative of the integral of f(t) from a to x with respect to x is f(x).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-fundamental-theorem-of-calculus-9db24a",
+  "title": "The Fundamental Theorem of Calculus",
+  "subject": "Calculus",
+  "concept": "Understanding Part 1 and Part 2 of the Fundamental Theorem of Calculus",
+  "sources": [
+   {
+    "id": "ftc-part1",
+    "title": "5.3 The Fundamental Theorem of Calculus",
+    "locator": "Page 475, Theorem 5.4",
+    "excerpt": "If f(x) is continuous over an interval [a, b], and the function F(x) is defined by F(x) = \\int_a^x f(t) dt, then F'(x) = f(x) over (a, b)."
+   },
+   {
+    "id": "ftc-part2",
+    "title": "5.3 The Fundamental Theorem of Calculus",
+    "locator": "Page 478, Theorem 5.5",
+    "excerpt": "If f is continuous over the interval [a, b] and F(x) is any antiderivative of f(x), then \\int_a^b f(x) dx = F(b) - F(a)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-ftc",
+    "title": "Overview of the Fundamental Theorem",
+    "sourceRefs": [
+     "ftc-part1",
+     "ftc-part2"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The Fundamental Theorem of Calculus connects differentiation and integration into two complementary parts.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Part 1 shows that an accumulation function defined by an integral is an antiderivative, proving that ",
+        "highlight": false
+       },
+       {
+        "text": "differentiation and integration are inverse processes",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Part 2 provides an efficient method for evaluating definite integrals using antiderivatives.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Part 2 demonstrates that net change over an interval can be computed by taking the difference of an ",
+        "highlight": false
+       },
+       {
+        "text": "antiderivative evaluated at the endpoints",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-ftc",
+    "title": "Formulas of the Fundamental Theorem",
+    "sourceRefs": [
+     "ftc-part1",
+     "ftc-part2"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Part 1 states that taking the derivative of an accumulation integral with respect to its upper bound returns the original integrand.",
+      "durationMs": 5000,
+      "latex": "\\frac{d}{dx}\\int_{a}^{x} f(t)\\,dt = f(x)",
+      "note": "Part 1: Derivative of an integral"
+     },
+     {
+      "narration": "Part 2 states that the definite integral of a function from a to b equals any antiderivative F evaluated at b minus F evaluated at a.",
+      "durationMs": 5000,
+      "latex": "\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)",
+      "note": "Part 2: The Evaluation Theorem"
+     }
+    ]
+   },
+   {
+    "id": "practice-ftc",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "ftc-part1"
+    ],
+    "type": "practice",
+    "prompt": "If F(x) is defined by the integral of f(t) from a to x, what is F'(x) according to Part 1 of the Fundamental Theorem of Calculus?",
+    "choices": [
+     {
+      "text": "f(x)",
+      "feedback": "Correct! Part 1 states that differentiating an accumulation function yields the integrand f(x)."
+     },
+     {
+      "text": "f'(x)",
+      "feedback": "Incorrect. Taking the derivative of the integral recovers the original function f(x), not its derivative."
+     },
+     {
+      "text": "F(b) - F(a)",
+      "feedback": "Incorrect. F(b) - F(a) comes from Part 2 for evaluating definite integrals over [a, b]."
+     },
+     {
+      "text": "f(x) - f(a)",
+      "feedback": "Incorrect. The constant lower bound a does not result in subtracting f(a) upon differentiation."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall how differentiation cancels out integration when the upper limit is the independent variable x.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "case": "micro-elasticity",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 70,
+ "retrieval": {
+  "pages": [
+   41,
+   27,
+   33,
+   30,
+   48
+  ],
+  "scores": [
+   0.761,
+   0.725,
+   0.711,
+   0.702,
+   0.7
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 22.89,
+ "prompt_tokens": 3203,
+ "output_tokens": 4184,
+ "quotes": [
+  {
+   "id": "source-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 27,
+   "on_gold": true
+  },
+  {
+   "id": "source-calculation",
+   "status": "unverified",
+   "score": 79.9,
+   "page": 26,
+   "on_gold": false
+  },
+  {
+   "id": "source-interpretation",
+   "status": "verified",
+   "score": 90.7,
+   "page": 26,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) is correct because dividing the 5% change in quantity demanded by the 10% change in price yields 0.50, which is less than 1 and thus inelastic.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "calculating-price-elasticity-of-demand-48d8d2",
+  "title": "Calculating Price Elasticity of Demand",
+  "subject": "Economics",
+  "concept": "Calculating and interpreting the price elasticity of demand using percentage changes",
+  "sources": [
+   {
+    "id": "source-definition",
+    "title": "Principles of Microeconomics - Price Elasticity of Demand",
+    "locator": "Page 112",
+    "excerpt": "We calculate the price elasticity of demand as the percentage change in quantity divided by the percentage change in price."
+   },
+   {
+    "id": "source-calculation",
+    "title": "Principles of Microeconomics - Price Elasticity of Demand",
+    "locator": "Page 112",
+    "excerpt": "First, apply the formula to calculate the elasticity as price decreases from $70 at point B to $60 at point A: % change in quantity = 6.9, % change in price = -15.4, Price Elasticity of Demand = 0.45"
+   },
+   {
+    "id": "source-interpretation",
+    "title": "Principles of Microeconomics - Price Elasticity of Demand",
+    "locator": "Page 112",
+    "excerpt": "Price elasticities of demand are always negative since price and quantity demanded always move in opposite directions... By convention, we always talk about price elasticities of demand as positive numbers."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-intro",
+    "title": "Understanding Price Elasticity of Demand",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Price elasticity of demand measures how responsive consumers are to a change in price.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Price elasticity of demand is defined as the ",
+        "highlight": false
+       },
+       {
+        "text": "percentage change in quantity divided by percentage change in price",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because price and quantity move in opposite directions, the raw result is negative, but we state it as a positive absolute value.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "By convention, economists report elasticity as a ",
+        "highlight": false
+       },
+       {
+        "text": "positive absolute value",
+        "highlight": true
+       },
+       {
+        "text": " for straightforward interpretation.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-calculation",
+    "title": "Calculating Elasticity Step-by-Step",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, calculate the percentage change in quantity demanded using the midpoint method.",
+      "durationMs": 5500,
+      "latex": "\\% \\text{ change in quantity} = \\frac{3,000 - 2,800}{(3,000 + 2,800)/2} \\times 100 = 6.9\\%",
+      "note": "Percentage change in Q"
+     },
+     {
+      "narration": "Next, compute the percentage change in price as price drops from 70 to 60 dollars.",
+      "durationMs": 5500,
+      "latex": "\\% \\text{ change in price} = \\frac{60 - 70}{(60 + 70)/2} \\times 100 = -15.4\\%",
+      "note": "Percentage change in P"
+     },
+     {
+      "narration": "Divide the percentage change in quantity by the percentage change in price and take the absolute value.",
+      "durationMs": 6000,
+      "latex": "\\text{Price Elasticity of Demand} = \\left| \\frac{6.9\\%}{-15.4\\%} \\right| = 0.45",
+      "note": "Final elasticity value"
+     }
+    ]
+   },
+   {
+    "id": "scene-interpretation",
+    "title": "Interpreting Elasticity Values",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When the calculated elasticity value is less than one, demand is described as inelastic.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "An elasticity ",
+        "highlight": false
+       },
+       {
+        "text": "smaller than one indicates inelastic demand",
+        "highlight": true
+       },
+       {
+        "text": ", meaning quantity is relatively insensitive to price changes.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In this example, a ten percent drop in price leads to only a four point five percent increase in quantity demanded.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For inelastic goods, price changes lead to a ",
+        "highlight": false
+       },
+       {
+        "text": "proportionately smaller change in quantity demanded",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Practice Question",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "If the price of a good falls by 10% and the quantity demanded increases by 5%, what is the price elasticity of demand and how is it classified?",
+    "choices": [
+     {
+      "text": "0.50, inelastic",
+      "feedback": "Correct! 5% divided by 10% equals 0.50. Since 0.50 is less than 1, demand is inelastic."
+     },
+     {
+      "text": "2.00, elastic",
+      "feedback": "Incorrect. Elasticity is percentage change in quantity (5%) divided by percentage change in price (10%), not price divided by quantity."
+     },
+     {
+      "text": "0.50, elastic",
+      "feedback": "Incorrect calculation classification. While 0.50 is correct, an elasticity value less than 1 means demand is inelastic, not elastic."
+     },
+     {
+      "text": "2.00, inelastic",
+      "feedback": "Incorrect. Divide percentage change in quantity (5%) by percentage change in price (10%), which gives 0.50."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Divide the percentage change in quantity demanded by the percentage change in price, then check if the result is less than or greater than one.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

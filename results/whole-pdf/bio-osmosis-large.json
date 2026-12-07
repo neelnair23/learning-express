@@ -1,0 +1,159 @@
+{
+ "case": "bio-osmosis",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 48,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.12,
+ "prompt_tokens": 25563,
+ "output_tokens": 2836,
+ "quotes": [
+  {
+   "id": "source-osmosis",
+   "status": "verified",
+   "score": 100.0,
+   "page": 25,
+   "on_gold": true
+  },
+  {
+   "id": "source-tonicity",
+   "status": "unverified",
+   "score": 76.4,
+   "page": 25,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the uniquely correct answer because water enters a red blood cell when placed in a hypotonic solution, causing it to swell and potentially burst.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-osmosis-and-solution-tonicity-49d5d7",
+  "title": "Understanding Osmosis and Solution Tonicity",
+  "subject": "Biology",
+  "concept": "Osmosis mechanism and the effects of hypotonic and hypertonic solutions on cells",
+  "sources": [
+   {
+    "id": "source-osmosis",
+    "title": "Structure and Function of Plasma Membranes",
+    "locator": "Page 26, Section 5.2",
+    "excerpt": "Osmosis is the movement of free water molecules through a semipermeable membrane according to the water's concentration gradient across the membrane, which is inversely proportional to the solutes' concentration."
+   },
+   {
+    "id": "source-tonicity",
+    "title": "Structure and Function of Plasma Membranes",
+    "locator": "Page 27, Section 5.2",
+    "excerpt": "In a hypotonic situation, the extracellular fluid has lower osmolarity than the fluid inside the cell, and water enters the cell... As for a hypertonic solution, the prefix hyper- refers to the extracellular fluid having a higher osmolarity than the cell’s cytoplasm..."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "expl-osmosis-concept",
+    "title": "What is Osmosis?",
+    "sourceRefs": [
+     "source-osmosis"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Osmosis is a specialized form of passive transport involving the movement of water molecules.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Osmosis is the diffusion of free water molecules across a semipermeable membrane.",
+        "highlight": true
+       }
+      ]
+     },
+     {
+      "narration": "Water moves from an area of higher free water concentration to an area of lower free water concentration.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Water diffuses down its concentration gradient toward the side with higher solute concentration.",
+        "highlight": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "expl-hypo-hyper-tonicity",
+    "title": "Hypotonic vs. Hypertonic Solutions",
+    "sourceRefs": [
+     "source-tonicity"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In a hypotonic solution, the surrounding fluid has a lower solute concentration than the cell cytoplasm.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because the extracellular fluid is hypotonic, water rushes into the cell, causing it to swell.",
+        "highlight": true
+       }
+      ]
+     },
+     {
+      "narration": "Conversely, a hypertonic solution contains a higher solute concentration than the inside of the cell.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Water leaves the cell to enter the hypertonic environment, causing the cell to shrink.",
+        "highlight": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-tonicity-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-tonicity"
+    ],
+    "type": "practice",
+    "prompt": "If a red blood cell is placed in a hypotonic solution, what will happen to the cell and why?",
+    "choices": [
+     {
+      "text": "Water leaves the cell, causing it to shrink.",
+      "feedback": "Incorrect. Water leaves the cell in a hypertonic environment, not a hypotonic one."
+     },
+     {
+      "text": "Water enters the cell, causing it to swell and potentially burst.",
+      "feedback": "Correct! A hypotonic solution has lower solute concentration outside, so water flows down its gradient into the cell."
+     },
+     {
+      "text": "There is no net movement of water, so the cell stays the same size.",
+      "feedback": "Incorrect. Net zero water movement occurs when a cell is in an isotonic solution."
+     },
+     {
+      "text": "Solutes enter the cell to balance the osmotic pressure.",
+      "feedback": "Incorrect. Solutes cannot easily cross the semipermeable membrane; water moves instead."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall how water moves relative to solute concentration when the external environment has fewer solutes than the cell cytoplasm.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

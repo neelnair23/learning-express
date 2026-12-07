@@ -5,6 +5,9 @@ from __future__ import annotations
 import base64
 import binascii
 import logging
+import os
+import threading
+from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
@@ -13,8 +16,11 @@ from pydantic import BaseModel, ConfigDict, Field
 from . import config
 from .generation.providers import Attachment, GeminiProvider, GenerationUnavailable, LessonModel
 from .generation.service import LessonGenerationFailed, generate_lesson
+from .grounding import label_sources
 from .lesson_schema import Lesson
 from .lesson_store import LessonInvalid, LessonNotFound, LessonStore
+from .materials import prepare
+from .retrieval import Retriever
 
 config.load_env_file()
 
@@ -27,8 +33,37 @@ if not log.handlers:
     log.setLevel(logging.INFO)
     log.propagate = False
 
-app = FastAPI(title="Visual Tutor API", version="0.2.0")
+def _warm_up_embedder() -> None:
+    """Load the embedding model in the background so the first lesson isn't slowed by it."""
+    if os.environ.get("VT_NO_WARMUP"):
+        return
+
+    def load() -> None:
+        try:
+            from .retrieval.retriever import _embedder
+
+            _embedder("minilm")
+            log.info("Embedding model ready")
+        except Exception:  # noqa: BLE001 - retrieval falls back to the original files
+            log.exception("Couldn't load the embedding model; lessons will use the original files")
+
+    threading.Thread(target=load, daemon=True).start()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _warm_up_embedder()
+    yield
+
+
+app = FastAPI(title="Visual Tutor API", version="0.3.0", lifespan=lifespan)
 store = LessonStore()
+
+
+def get_retriever() -> Retriever:
+    """The app's retriever: MiniLM, one chunk per page, no reranker (the best setup
+    in results/retrieval.md)."""
+    return Retriever("minilm", "page", rerank=False, k=config.retrieval_pages())
 
 
 @app.get("/api/health")
@@ -107,7 +142,11 @@ def get_generator() -> LessonModel:
 
 
 @app.post("/api/lessons/generate", status_code=201, response_model=GenerateResponse)
-def generate(req: GenerateRequest, generator: LessonModel = Depends(get_generator)):
+def generate(
+    req: GenerateRequest,
+    generator: LessonModel = Depends(get_generator),
+    retriever: Retriever = Depends(get_retriever),
+):
     if not req.notes.strip() and not req.files:
         raise HTTPException(status_code=400, detail="Add some notes or at least one file to learn from.")
 
@@ -138,8 +177,15 @@ def generate(req: GenerateRequest, generator: LessonModel = Depends(get_generato
         ", ".join(f"{a.name} ({a.mime_type}, {len(a.data) // 1024} KB)" for a in attachments) or "none",
     )
     try:
+        # RAG: send the model only the most relevant PDF pages; check citations against everything.
+        prepared = prepare(req.question, req.notes, attachments, retriever)
         lesson, model_name = generate_lesson(
-            generator, store, question=req.question, notes=req.notes, attachments=attachments
+            generator, store, question=req.question, notes=req.notes, attachments=prepared.attachments,
+            finalize=lambda lesson: label_sources(lesson, prepared.pages, prepared.has_images),
+        )
+        log.info(
+            "Citations: %s",
+            ", ".join(f"{s.id}={s.check}" for s in lesson.sources) or "none",
         )
     except GenerationUnavailable as exc:
         log.warning("Generation unavailable: %s", exc)

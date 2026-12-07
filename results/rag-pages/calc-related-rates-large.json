@@ -1,0 +1,249 @@
+{
+ "case": "calc-related-rates",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   62,
+   55,
+   63,
+   65,
+   54
+  ],
+  "scores": [
+   0.611,
+   0.606,
+   0.587,
+   0.575,
+   0.573
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.69,
+ "prompt_tokens": 3197,
+ "output_tokens": 4243,
+ "quotes": [
+  {
+   "id": "strategy-steps",
+   "status": "verified",
+   "score": 91.5,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "balloon-example",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "substitution-warning",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (C) is correctly marked as the right answer because numerical values for changing variables must be substituted only after differentiating to preserve dynamic rates of change.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "solving-related-rates-problems-d9a21e",
+  "title": "Solving Related Rates Problems",
+  "subject": "Calculus",
+  "concept": "Problem-Solving Strategy for Related Rates",
+  "sources": [
+   {
+    "id": "strategy-steps",
+    "title": "4.1 Related Rates",
+    "locator": "Page 2, Problem-Solving Strategy",
+    "excerpt": "1. Assign symbols to all variables involved in the problem. Draw a figure if applicable. 2. State, in terms of the variables, the information that is given and the rate to be determined. 3. Find an equation relating the variables... 4. Using the chain rule, differentiate both sides... 5. Substitute all known values..."
+   },
+   {
+    "id": "balloon-example",
+    "title": "4.1 Related Rates",
+    "locator": "Page 1, Example 4.1",
+    "excerpt": "Differentiating both sides of this equation with respect to time and applying the chain rule, we see that the rate of change in the volume is related to the rate of change in the radius"
+   },
+   {
+    "id": "substitution-warning",
+    "title": "4.1 Related Rates",
+    "locator": "Page 2",
+    "excerpt": "Note that when solving a related-rates problem, it is crucial not to substitute known values too soon. For example, if the value for a changing quantity is substituted into an equation before both sides of the equation are differentiated, then that quantity will behave as a constant"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "problem-solving-strategy",
+    "title": "Five Steps to Solve Related Rates",
+    "sourceRefs": [
+     "strategy-steps"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Solving related rates problems requires a structured approach to connect changing quantities over time.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "First, assign variables and draw a diagram to visualize the moving parts. Then, identify ",
+        "highlight": false
+       },
+       {
+        "text": "given rates and target rates",
+        "highlight": true
+       },
+       {
+        "text": " using derivative notation like dV/dt or dr/dt.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Next, write an equation that relates the static variables before taking derivatives.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Find an algebraic formula relating your variables, then ",
+        "highlight": false
+       },
+       {
+        "text": "differentiate both sides with respect to time",
+        "highlight": true
+       },
+       {
+        "text": " using the chain rule.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sphere-derivation",
+    "title": "Differentiating the Volume of a Sphere",
+    "sourceRefs": [
+     "balloon-example"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start with the geometric equation relating volume V and radius r.",
+      "durationMs": 4000,
+      "latex": "V = \\frac{4}{3}\\pi r^3",
+      "note": "Relate the variables first"
+     },
+     {
+      "narration": "Differentiate both sides with respect to time t using the chain rule on r.",
+      "durationMs": 5000,
+      "latex": "\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}",
+      "note": "Apply the chain rule to r(t)"
+     },
+     {
+      "narration": "Finally, isolate the unknown derivative and substitute the known numerical values.",
+      "durationMs": 5000,
+      "latex": "\\frac{dr}{dt} = \\frac{1}{4\\pi r^2} \\frac{dV}{dt}",
+      "note": "Substitute known values after differentiating"
+     }
+    ]
+   },
+   {
+    "id": "timing-substitution",
+    "title": "Avoiding Early Substitution",
+    "sourceRefs": [
+     "substitution-warning"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A very common error in related rates is substituting specific variable values too early in the process.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "If you plug in a changing quantity's value before differentiating, the variable becomes a ",
+        "highlight": false
+       },
+       {
+        "text": "constant with a derivative of zero",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Always complete the chain rule differentiation step before plugging in instantaneous numbers.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Always differentiate both sides first, and only ",
+        "highlight": false
+       },
+       {
+        "text": "substitute numerical values at the very end",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "concept-check",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "strategy-steps",
+     "substitution-warning"
+    ],
+    "type": "practice",
+    "prompt": "When solving a related rates problem, at what point should you substitute instantaneous numerical values for changing variables?",
+    "choices": [
+     {
+      "text": "Before drawing a diagram or writing down any equations.",
+      "feedback": "Incorrect. Drawing a diagram and setting up variables happens before working with equations."
+     },
+     {
+      "text": "Before differentiating the relating equation with respect to time.",
+      "feedback": "Incorrect. Substituting changing values before differentiating makes them constants and loses their derivatives."
+     },
+     {
+      "text": "After differentiating the equation with respect to time.",
+      "feedback": "Correct! You must differentiate first using the chain rule so that rates of change are present, then substitute known values."
+     },
+     {
+      "text": "It does not matter whether you substitute before or after differentiating.",
+      "feedback": "Incorrect. Early substitution turns dynamic variables into constants, producing incorrect derivatives."
+     }
+    ],
+    "correctIndex": 2,
+    "steps": [
+     {
+      "narration": "Think about what happens to a variable's derivative if you replace it with a fixed number before taking the derivative.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "case": "bio-osmosis",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 8,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 16.33,
+ "prompt_tokens": 4763,
+ "output_tokens": 2906,
+ "quotes": [
+  {
+   "id": "osmosis-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 5,
+   "on_gold": true
+  },
+  {
+   "id": "hypotonic-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 6,
+   "on_gold": true
+  },
+  {
+   "id": "hypertonic-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 6,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A is correctly marked as the single right answer because red blood cells swell and lyse in hypotonic solutions.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "osmosis-and-solution-tonicity-b88829",
+  "title": "Osmosis and Solution Tonicity",
+  "subject": "Biology",
+  "concept": "Understanding Osmosis, Hypotonic, and Hypertonic Solutions",
+  "sources": [
+   {
+    "id": "osmosis-def",
+    "title": "5.2 Passive Transport",
+    "locator": "Page 143",
+    "excerpt": "Osmosis is the movement of free water molecules through a semipermeable membrane according to the water's concentration gradient across the membrane, which is inversely proportional to the solutes' concentration."
+   },
+   {
+    "id": "hypotonic-def",
+    "title": "5.2 Passive Transport",
+    "locator": "Page 144",
+    "excerpt": "In a hypotonic situation, the extracellular fluid has lower osmolarity than the fluid inside the cell, and water enters the cell."
+   },
+   {
+    "id": "hypertonic-def",
+    "title": "5.2 Passive Transport",
+    "locator": "Page 144",
+    "excerpt": "As for a hypertonic solution, the prefix hyper- refers to the extracellular fluid having a higher osmolarity than the cell's cytoplasm; therefore, the fluid contains less water than the cell does. Because the cell has a relatively higher water concentration, water will leave the cell."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "mechanism-of-osmosis",
+    "title": "The Mechanism of Osmosis",
+    "sourceRefs": [
+     "osmosis-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Osmosis is a special form of passive transport involving the movement of free water molecules across a semipermeable membrane.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Osmosis moves ",
+        "highlight": false
+       },
+       {
+        "text": "free water molecules",
+        "highlight": true
+       },
+       {
+        "text": " across a selectively permeable membrane.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Water naturally diffuses down its concentration gradient from an area with higher free water content to an area with lower free water content.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Water moves toward areas with ",
+        "highlight": false
+       },
+       {
+        "text": "higher solute concentration",
+        "highlight": true
+       },
+       {
+        "text": " because solute particles reduce the concentration of free water.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hypotonic-vs-hypertonic",
+    "title": "Hypotonic vs. Hypertonic Solutions",
+    "sourceRefs": [
+     "hypotonic-def",
+     "hypertonic-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In a hypotonic solution, the surrounding fluid has a lower solute concentration and higher water concentration than inside the cell.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "In a hypotonic environment, water flows ",
+        "highlight": false
+       },
+       {
+        "text": "into the cell",
+        "highlight": true
+       },
+       {
+        "text": ", causing the cell to swell or burst.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In a hypertonic solution, the surrounding fluid has a higher solute concentration and lower water concentration than the cell interior.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "In a hypertonic environment, water flows ",
+        "highlight": false
+       },
+       {
+        "text": "out of the cell",
+        "highlight": true
+       },
+       {
+        "text": ", causing the cell to shrink or crenate.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tonicity-practice",
+    "title": "Practice: Identifying Tonicity",
+    "sourceRefs": [
+     "hypotonic-def",
+     "hypertonic-def"
+    ],
+    "type": "practice",
+    "prompt": "If a red blood cell is placed in an unknown solution and swells until it bursts (lyses), what type of solution was it in?",
+    "choices": [
+     {
+      "text": "Hypotonic solution",
+      "feedback": "Correct! A hypotonic solution has a lower solute concentration than the cell interior, causing water to rush into the cell and lyse it."
+     },
+     {
+      "text": "Hypertonic solution",
+      "feedback": "Incorrect. A hypertonic solution causes water to exit the cell, making it shrivel rather than burst."
+     },
+     {
+      "text": "Isotonic solution",
+      "feedback": "Incorrect. In an isotonic solution, water movement into and out of the cell is equal, so the cell shape does not change."
+     },
+     {
+      "text": "Concentrated salt solution",
+      "feedback": "Incorrect. A concentrated salt solution is hypertonic relative to the cytoplasm, which draws water out of the cell."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider which direction water must flow to cause a cell to swell and burst.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

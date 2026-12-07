@@ -1,0 +1,187 @@
+{
+ "case": "stats-t-interval",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 28.41,
+ "prompt_tokens": 63004,
+ "output_tokens": 4551,
+ "quotes": [
+  {
+   "id": "known-vs-unknown-sigma",
+   "status": "verified",
+   "score": 100.0,
+   "page": 52,
+   "on_gold": true
+  },
+  {
+   "id": "t-distribution-ebm",
+   "status": "unverified",
+   "score": 83.3,
+   "page": 67,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the correct choice because the population standard deviation is unknown and degrees of freedom equal n - 1 = 19.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "when-to-use-student-s-t-distribution-7608b4",
+  "title": "When to Use Student's t-Distribution",
+  "subject": "Statistics",
+  "concept": "Selecting between t-distribution and z-distribution for confidence intervals",
+  "sources": [
+   {
+    "id": "known-vs-unknown-sigma",
+    "title": "A Single Population Mean using the Student t Distribution",
+    "locator": "Page 53",
+    "excerpt": "If you draw a simple random sample of size n from a population that has an approximately normal distribution with mean μ and unknown population standard deviation σ and calculate the t-score... then the t-scores follow a Student's t-distribution with n – 1 degrees of freedom."
+   },
+   {
+    "id": "t-distribution-ebm",
+    "title": "Formula Review for Single Population Mean",
+    "locator": "Page 69",
+    "excerpt": "In many cases, the researcher does not know the population standard deviation, σ. In these cases, it is common to use the sample standard deviation, s, as an estimate of σ... Student's t-distribution is much better."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explain-t-dist-conditions",
+    "title": "Choosing Between t and z Distributions",
+    "sourceRefs": [
+     "known-vs-unknown-sigma",
+     "t-distribution-ebm"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When estimating a population mean with a confidence interval, the main factor is whether the population standard deviation is known or unknown.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "When estimating a population mean, your choice of distribution depends on whether ",
+        "highlight": false
+       },
+       {
+        "text": "the population standard deviation is known or unknown",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If the population standard deviation sigma is unknown, we estimate it with the sample standard deviation s and use the Student t-distribution.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "When population standard deviation σ is unknown, use the sample standard deviation s and the ",
+        "highlight": false
+       },
+       {
+        "text": "Student t-distribution with n minus 1 degrees of freedom",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If the population standard deviation sigma is already known, we use the standard normal z-distribution instead.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "If the population standard deviation σ is known, use the ",
+        "highlight": false
+       },
+       {
+        "text": "standard normal distribution z-score",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "compare-error-bounds",
+    "title": "Margin of Error Comparison",
+    "sourceRefs": [
+     "t-distribution-ebm"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "When sigma is unknown, the error bound uses the t critical value with n minus 1 degrees of freedom and the sample standard deviation s.",
+      "durationMs": 5500,
+      "latex": "\\text{EBM} = t_{\\frac{\\alpha}{2}} \\cdot \\left(\\frac{s}{\\sqrt{n}}\\right)",
+      "note": "Population standard deviation σ is unknown"
+     },
+     {
+      "narration": "In contrast, when sigma is known, the error bound uses the z critical value and the population standard deviation sigma.",
+      "durationMs": 5500,
+      "latex": "\\text{EBM} = z_{\\frac{\\alpha}{2}} \\cdot \\left(\\frac{\\sigma}{\\sqrt{n}}\\right)",
+      "note": "Population standard deviation σ is known"
+     }
+    ]
+   },
+   {
+    "id": "practice-t-dist-selection",
+    "title": "Practice Distribution Selection",
+    "sourceRefs": [
+     "known-vs-unknown-sigma",
+     "t-distribution-ebm"
+    ],
+    "type": "practice",
+    "prompt": "A researcher surveys a random sample of 20 college students and finds a sample mean study time of 14 hours per week with a sample standard deviation of 3 hours. The population standard deviation is unknown, and study times are roughly normal. Which distribution should be used for a 95% confidence interval?",
+    "choices": [
+     {
+      "text": "Student's t-distribution with 19 degrees of freedom",
+      "feedback": "Correct! Because the population standard deviation σ is unknown, we use the Student's t-distribution with df = n - 1 = 19."
+     },
+     {
+      "text": "Standard normal distribution (z-distribution)",
+      "feedback": "Incorrect. The z-distribution is used when the population standard deviation σ is known."
+     },
+     {
+      "text": "Student's t-distribution with 20 degrees of freedom",
+      "feedback": "Incorrect. The degrees of freedom for a single mean are calculated as n - 1, which equals 19."
+     },
+     {
+      "text": "Uniform distribution",
+      "feedback": "Incorrect. We use the Student's t-distribution for sampling distributions of the mean when σ is unknown."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Check whether the population standard deviation is known or estimated from the sample, and remember how to calculate degrees of freedom.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

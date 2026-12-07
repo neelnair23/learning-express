@@ -1,0 +1,228 @@
+{
+ "case": "ca-complex-numbers",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   59,
+   58,
+   60,
+   57,
+   62,
+   61,
+   56,
+   101,
+   4,
+   10
+  ],
+  "scores": [
+   0.712,
+   0.625,
+   0.622,
+   0.616,
+   0.591,
+   0.562,
+   0.495,
+   0.487,
+   0.482,
+   0.465
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.7,
+ "prompt_tokens": 5803,
+ "output_tokens": 4174,
+ "quotes": [
+  {
+   "id": "complex-number-definition",
+   "status": "verified",
+   "score": 96.4,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "multiplying-complex-numbers-source",
+   "status": "unverified",
+   "score": 77.1,
+   "page": 59,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the correct simplification of (3 - 4i)(2 + 3i) = 6 + 9i - 8i + 12 = 18 + i, and no other option is correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-and-multiplying-complex-numbers-3b2358",
+  "title": "Understanding and Multiplying Complex Numbers",
+  "subject": "Algebra",
+  "concept": "Definition of complex numbers and multiplication using the FOIL method",
+  "sources": [
+   {
+    "id": "complex-number-definition",
+    "title": "2.4 Complex Numbers",
+    "locator": "Page 123",
+    "excerpt": "A complex number is a number of the form a + bi where a is the real part of the complex number and b is the imaginary part of the complex number."
+   },
+   {
+    "id": "multiplying-complex-numbers-source",
+    "title": "2.4 Complex Numbers",
+    "locator": "Page 126",
+    "excerpt": "We can use either the distributive property or more specifically the FOIL method because we are dealing with binomials. The difference with complex numbers is that when we get a squared term, i^2, it equals -1."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-explanation",
+    "title": "What is a Complex Number?",
+    "sourceRefs": [
+     "complex-number-definition",
+     "multiplying-complex-numbers-source"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A complex number consists of a real component and an imaginary component combined in standard form.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A complex number is written in standard form as ",
+        "highlight": false
+       },
+       {
+        "text": "a + bi",
+        "highlight": true
+       },
+       {
+        "text": ", where a is the real part and b is the imaginary part.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To multiply two complex numbers, treat them like algebraic binomials and apply the FOIL method.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When multiplying complex numbers, use FOIL and substitute ",
+        "highlight": false
+       },
+       {
+        "text": "i^2 = -1",
+        "highlight": true
+       },
+       {
+        "text": " to simplify the result into standard form.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "foil-expansion",
+    "title": "Multiplying Binomial Terms",
+    "sourceRefs": [
+     "multiplying-complex-numbers-source"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us multiply four plus three i by two minus five i.",
+      "durationMs": 4000,
+      "latex": "(4 + 3i)(2 - 5i)",
+      "note": "Problem statement"
+     },
+     {
+      "narration": "First expand the product using the FOIL method, multiplying First, Outer, Inner, and Last terms.",
+      "durationMs": 5000,
+      "latex": "= 4(2) - 4(5i) + 3i(2) - (3i)(5i)",
+      "note": "Apply FOIL method"
+     },
+     {
+      "narration": "Multiply the coefficients to compute each term.",
+      "durationMs": 4500,
+      "latex": "= 8 - 20i + 6i - 15i^2",
+      "note": "Multiply terms"
+     }
+    ]
+   },
+   {
+    "id": "simplify-i-squared",
+    "title": "Substituting i^2 = -1 and Combining Terms",
+    "sourceRefs": [
+     "multiplying-complex-numbers-source"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Replace i squared with negative one, changing negative fifteen i squared to positive fifteen.",
+      "durationMs": 5000,
+      "latex": "= 8 - 20i + 6i - 15(-1)",
+      "note": "Substitute i^2 = -1"
+     },
+     {
+      "narration": "Group the real numbers together and combine the imaginary i terms.",
+      "durationMs": 4500,
+      "latex": "= (8 + 15) + (-20 + 6)i",
+      "note": "Group real and imaginary parts"
+     },
+     {
+      "narration": "Simplifying gives twenty-three minus fourteen i in standard form.",
+      "durationMs": 4000,
+      "latex": "= 23 - 14i",
+      "note": "Final answer in a + bi form"
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Practice Multiplication",
+    "sourceRefs": [
+     "multiplying-complex-numbers-source"
+    ],
+    "type": "practice",
+    "prompt": "Find the product of (3 - 4i) and (2 + 3i) written in standard form a + bi.",
+    "choices": [
+     {
+      "text": "18 + i",
+      "feedback": "Correct! FOIL yields 6 + 9i - 8i - 12i^2. Since -12i^2 equals +12, the real part is 6 + 12 = 18 and the imaginary part is 9i - 8i = i."
+     },
+     {
+      "text": "6 - 12i",
+      "feedback": "Incorrect. Be sure to use FOIL to multiply all inner and outer terms, not just the real and imaginary components separately."
+     },
+     {
+      "text": "6 + i - 12i^2",
+      "feedback": "Incorrect. You need to simplify i^2 by replacing it with -1 and combining the resulting real numbers."
+     },
+     {
+      "text": "-6 + i",
+      "feedback": "Incorrect. Remember that -12(-1) becomes +12, which adds to 6 to make +18."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Use FOIL to expand the expression, then replace i squared with negative one and combine like terms.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

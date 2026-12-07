@@ -1,0 +1,192 @@
+{
+ "case": "micro-price-ceiling",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.52,
+ "prompt_tokens": 43238,
+ "output_tokens": 3194,
+ "quotes": [
+  {
+   "id": "price-ceiling-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "price-ceiling-shortage",
+   "status": "verified",
+   "score": 100.0,
+   "page": 45,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B correctly states that a binding price ceiling results in a shortage because quantity demanded exceeds quantity supplied.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "government-price-ceilings-and-market-shortages-51d1a6",
+  "title": "Government Price Ceilings and Market Shortages",
+  "subject": "Economics",
+  "concept": "Effects of a Binding Price Ceiling",
+  "sources": [
+   {
+    "id": "price-ceiling-def",
+    "title": "Demand and Supply",
+    "locator": "Page 45, Section 3.4",
+    "excerpt": "A price ceiling is a legal maximum price that one pays for some good or service. A government imposes price ceilings in order to keep the price of some necessary good or service affordable."
+   },
+   {
+    "id": "price-ceiling-shortage",
+    "title": "Demand and Supply",
+    "locator": "Page 46, Section 3.4",
+    "excerpt": "when the market price is not allowed to rise to the equilibrium level, quantity demanded exceeds quantity supplied, and thus a shortage occurs."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-1",
+    "title": "Understanding Price Ceilings",
+    "sourceRefs": [
+     "price-ceiling-def",
+     "price-ceiling-shortage"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A price ceiling is a legal limit set by the government on how high a price can be charged for a product.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A price ceiling is a legal maximum price set by the government to keep essential goods ",
+        "highlight": false
+       },
+       {
+        "text": "affordable for consumers",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When a price ceiling is set below the equilibrium price, it prevents the market price from rising to balance supply and demand.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "If the maximum price is set below equilibrium, ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded increases",
+        "highlight": true
+       },
+       {
+        "text": " while quantity supplied falls.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because consumers want to buy more than producers are willing to supply at that capped price, a shortage occurs.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "This imbalance creates a persistent ",
+        "highlight": false
+       },
+       {
+        "text": "market shortage",
+        "highlight": true
+       },
+       {
+        "text": " where demand exceeds supply.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-2",
+    "title": "Shortage Under a Price Ceiling",
+    "sourceRefs": [
+     "price-ceiling-shortage"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "A price ceiling is binding only when it is fixed below the market equilibrium price.",
+      "durationMs": 5000,
+      "latex": "P_{ceiling} < P_{equilibrium}",
+      "note": "Binding Price Ceiling Condition"
+     },
+     {
+      "narration": "At this lower price level, buyers demand more units than sellers are willing to produce.",
+      "durationMs": 5000,
+      "latex": "Q_d > Q_s",
+      "note": "Excess Demand"
+     },
+     {
+      "narration": "The resulting shortage equals quantity demanded minus quantity supplied.",
+      "durationMs": 5000,
+      "latex": "\\text{Shortage} = Q_d - Q_s",
+      "note": "Calculating Shortage"
+     }
+    ]
+   },
+   {
+    "id": "scene-3",
+    "title": "Practice: Price Ceiling Effects",
+    "sourceRefs": [
+     "price-ceiling-shortage"
+    ],
+    "type": "practice",
+    "prompt": "What is the primary market result when the government sets a binding price ceiling below the equilibrium price?",
+    "choices": [
+     {
+      "text": "A surplus, because producers supply more at lower prices.",
+      "feedback": "Incorrect. Lower prices discourage suppliers, reducing quantity supplied rather than creating a surplus."
+     },
+     {
+      "text": "A shortage, because quantity demanded exceeds quantity supplied.",
+      "feedback": "Correct! Lower prices increase quantity demanded while decreasing quantity supplied, leading to a shortage."
+     },
+     {
+      "text": "An immediate shift of the supply curve to the right.",
+      "feedback": "Incorrect. A price control causes movement along existing supply and demand curves, not a curve shift."
+     },
+     {
+      "text": "No effect on the market price or quantity.",
+      "feedback": "Incorrect. If the ceiling is set below equilibrium, it is binding and forces the price down, creating a shortage."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about how buyers and sellers react when the legal price is kept below equilibrium.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

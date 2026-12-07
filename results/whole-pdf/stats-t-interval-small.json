@@ -1,0 +1,193 @@
+{
+ "case": "stats-t-interval",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 4,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.78,
+ "prompt_tokens": 2684,
+ "output_tokens": 4102,
+ "quotes": [
+  {
+   "id": "t-dist-when-s-used",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "unknown-sigma-assumption",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice A is uniquely correct because the t-distribution with n - 1 = 14 degrees of freedom is required when the population standard deviation is unknown.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "when-to-use-the-student-s-t-distribution-017980",
+  "title": "When to Use the Student's t-Distribution",
+  "subject": "Statistics",
+  "concept": "Identifying when to use the Student's t-distribution for confidence intervals for a population mean",
+  "sources": [
+   {
+    "id": "t-dist-when-s-used",
+    "title": "Introductory Statistics",
+    "locator": "Page 417, Section 8.2",
+    "excerpt": "With graphing calculators and computers, the practice now is to use the Student's t-distribution whenever s is used as an estimate for σ."
+   },
+   {
+    "id": "unknown-sigma-assumption",
+    "title": "Introductory Statistics",
+    "locator": "Page 417, Section 8.2",
+    "excerpt": "If you draw a simple random sample of size n from a population that has an approximately normal distribution with mean μ and unknown population standard deviation σ and calculate the t-score... then the t-scores follow a Student's t-distribution with n – 1 degrees of freedom."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-t-dist",
+    "title": "When to Use Student's t-Distribution",
+    "sourceRefs": [
+     "t-dist-when-s-used",
+     "unknown-sigma-assumption"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When calculating a confidence interval for a population mean, your choice of distribution depends on whether the population standard deviation is known.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When constructing a confidence interval for a population mean, ",
+        "highlight": false
+       },
+       {
+        "text": "check if population standard deviation is known or unknown",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If the population standard deviation sigma is unknown, you must estimate it using the sample standard deviation s.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Whenever you use the sample standard deviation s as an estimate for sigma, ",
+        "highlight": false
+       },
+       {
+        "text": "use the Student's t-distribution",
+        "highlight": true
+       },
+       {
+        "text": " instead of the standard normal distribution.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This method assumes the underlying population is approximately normally distributed, and uses degrees of freedom based on sample size.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The t-distribution accounts for extra variability and requires ",
+        "highlight": false
+       },
+       {
+        "text": "n minus 1 degrees of freedom",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ebm-formulas",
+    "title": "Comparing Error Bound Formulas",
+    "sourceRefs": [
+     "t-dist-when-s-used"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "If the population standard deviation sigma is known, we calculate error bound using the normal z-score.",
+      "durationMs": 5000,
+      "latex": "\\text{Known } \\sigma: \\quad EBM = z_{\\frac{\\alpha}{2}} \\cdot \\left(\\frac{\\sigma}{\\sqrt{n}}\\right)",
+      "note": "Use z-distribution when sigma is known."
+     },
+     {
+      "narration": "When sigma is unknown, we replace it with sample standard deviation s and use the critical t-score instead.",
+      "durationMs": 5000,
+      "latex": "\\text{Unknown } \\sigma: \\quad EBM = t_{\\frac{\\alpha}{2}} \\cdot \\left(\\frac{s}{\\sqrt{n}}\\right)",
+      "note": "Use t-distribution when sigma is unknown and estimated by s."
+     },
+     {
+      "narration": "The degrees of freedom for finding the correct t-score equal the sample size minus one.",
+      "durationMs": 4500,
+      "latex": "df = n - 1",
+      "note": "Degrees of freedom parameter for t-distribution."
+     }
+    ]
+   },
+   {
+    "id": "practice-scene",
+    "title": "Practice Question",
+    "sourceRefs": [
+     "t-dist-when-s-used",
+     "unknown-sigma-assumption"
+    ],
+    "type": "practice",
+    "prompt": "A researcher constructs a 95% confidence interval for mean sensory rates using a sample of 15 subjects. They calculate a sample standard deviation s = 1.67, but the population standard deviation σ is unknown. Which distribution should be used?",
+    "choices": [
+     {
+      "text": "Student's t-distribution with 14 degrees of freedom",
+      "feedback": "Correct! Because the population standard deviation σ is unknown and estimated by s, use the t-distribution with df = 15 - 1 = 14."
+     },
+     {
+      "text": "Standard normal distribution (z-distribution)",
+      "feedback": "Incorrect. The z-distribution is used when the population standard deviation σ is known."
+     },
+     {
+      "text": "Student's t-distribution with 15 degrees of freedom",
+      "feedback": "Incorrect. Degrees of freedom is n - 1, so for n = 15, df = 14, not 15."
+     },
+     {
+      "text": "No confidence interval can be constructed without knowing σ",
+      "feedback": "Incorrect. We can construct a confidence interval by estimating σ with s and using the Student's t-distribution."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider whether population standard deviation sigma is known or estimated by sample standard deviation s, and check how degrees of freedom are calculated.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

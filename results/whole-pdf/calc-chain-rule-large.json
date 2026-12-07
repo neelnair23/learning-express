@@ -1,0 +1,197 @@
+{
+ "case": "calc-chain-rule",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 26.99,
+ "prompt_tokens": 63001,
+ "output_tokens": 5711,
+ "quotes": [
+  {
+   "id": "chain-rule-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  },
+  {
+   "id": "chain-rule-strategy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because differentiating the outer function sin(u) yields cos(x^3) and multiplying by the derivative of the inner function x^3 gives 3x^2 cos(x^3).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "applying-the-chain-rule-ba64ff",
+  "title": "Applying the Chain Rule",
+  "subject": "Calculus",
+  "concept": "Differentiating composite functions using the chain rule",
+  "sources": [
+   {
+    "id": "chain-rule-def",
+    "title": "The Chain Rule",
+    "locator": "Page 58, Rule: The Chain Rule",
+    "excerpt": "The derivative of the composite function h(x) = f(g(x)) is given by h'(x) = f'(g(x)) g'(x)."
+   },
+   {
+    "id": "chain-rule-strategy",
+    "title": "Problem-Solving Strategy: Applying the Chain Rule",
+    "locator": "Page 58, Problem-Solving Strategy",
+    "excerpt": "To differentiate h(x) = f(g(x)), begin by identifying f(x) and g(x). Find f'(x) and evaluate it at g(x) to obtain f'(g(x)). Find g'(x). Write h'(x) = f'(g(x)) g'(x)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-scene",
+    "title": "Understanding Composite Functions and the Chain Rule",
+    "sourceRefs": [
+     "chain-rule-def",
+     "chain-rule-strategy"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When a function is nested inside another, we call it a composite function and use the chain rule to differentiate it.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To differentiate composite functions, we apply ",
+        "highlight": false
+       },
+       {
+        "text": "the chain rule",
+        "highlight": true
+       },
+       {
+        "text": ", which handles nested mathematical operations.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "First, split the expression into an inner function, g of x, and an outer function, f of u.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Identify the ",
+        "highlight": false
+       },
+       {
+        "text": "inner and outer functions",
+        "highlight": true
+       },
+       {
+        "text": " that form the composite structure.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Take the derivative of the outer function with respect to the inner one, then multiply by the derivative of the inner function.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Multiply the outer derivative by the ",
+        "highlight": false
+       },
+       {
+        "text": "derivative of the inner function",
+        "highlight": true
+       },
+       {
+        "text": " to complete the calculation.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-scene",
+    "title": "Worked Example: Step-by-Step Chain Rule",
+    "sourceRefs": [
+     "chain-rule-strategy"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us differentiate the function h of x equals the quantity 3 x squared plus 1 raised to the fourth power.",
+      "durationMs": 4500,
+      "latex": "h(x) = (3x^2 + 1)^4",
+      "note": "Given composite function"
+     },
+     {
+      "narration": "We identify the inner function as g of x equals 3 x squared plus 1, and the outer function as f of u equals u to the fourth.",
+      "durationMs": 5000,
+      "latex": "u = g(x) = 3x^2 + 1, \\quad f(u) = u^4",
+      "note": "Identify inner g(x) and outer f(u)"
+     },
+     {
+      "narration": "Differentiating f of u gives 4 u cubed, and differentiating g of x gives 6 x.",
+      "durationMs": 4500,
+      "latex": "f'(u) = 4u^3, \\quad g'(x) = 6x",
+      "note": "Find individual derivatives"
+     },
+     {
+      "narration": "Finally, multiply f prime evaluated at g of x by g prime of x to get 24 x times 3 x squared plus 1 cubed.",
+      "durationMs": 5500,
+      "latex": "h'(x) = 4(3x^2 + 1)^3 \\cdot 6x = 24x(3x^2 + 1)^3",
+      "note": "Apply h'(x) = f'(g(x)) g'(x)"
+     }
+    ]
+   },
+   {
+    "id": "practice-scene",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "chain-rule-def"
+    ],
+    "type": "practice",
+    "prompt": "What is the derivative of h(x) = sin(x^3) with respect to x?",
+    "choices": [
+     {
+      "text": "3x^2 cos(x^3)",
+      "feedback": "Correct! The derivative of the outer function is cos(u) evaluated at x^3, multiplied by the derivative of x^3, which is 3x^2."
+     },
+     {
+      "text": "cos(3x^2)",
+      "feedback": "Incorrect. The derivative of the outer function sine must remain evaluated at the original inner function x^3."
+     },
+     {
+      "text": "cos(x^3)",
+      "feedback": "Incorrect. Remember to multiply by the derivative of the inner function x^3."
+     },
+     {
+      "text": "3x^2 sin(x^3)",
+      "feedback": "Incorrect. The derivative of sine is cosine, not sine."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify sine as the outer function and x cubed as the inner function, then apply the chain rule formula.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

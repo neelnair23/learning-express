@@ -1,0 +1,211 @@
+{
+ "case": "stats-t-interval",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   68,
+   52,
+   40,
+   69,
+   91,
+   92,
+   102,
+   54,
+   55,
+   59
+  ],
+  "scores": [
+   0.692,
+   0.586,
+   0.553,
+   0.55,
+   0.534,
+   0.525,
+   0.51,
+   0.508,
+   0.501,
+   0.49
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 16.73,
+ "prompt_tokens": 5804,
+ "output_tokens": 3331,
+ "quotes": [
+  {
+   "id": "source-t-dist-intro",
+   "status": "verified",
+   "score": 95.9,
+   "page": 51,
+   "on_gold": true
+  },
+  {
+   "id": "source-unknown-sigma",
+   "status": "verified",
+   "score": 100.0,
+   "page": 68,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (B) correctly identifies the condition of an unknown population standard deviation requiring the sample standard deviation, while the distractors are false.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "when-to-use-the-student-s-t-distribution-25b9c2",
+  "title": "When to Use the Student's t-Distribution",
+  "subject": "Statistics",
+  "concept": "Conditions for using the Student's t-distribution for confidence intervals",
+  "sources": [
+   {
+    "id": "source-t-dist-intro",
+    "title": "Introductory Statistics",
+    "locator": "Page 417, Section 8.2",
+    "excerpt": "If you draw a simple random sample of size n from a population that has an approximately normal distribution with mean μ and unknown population standard deviation σ and calculate the t-score t = (xbar - μ)/(s/sqrt(n)), then the t-scores follow a Student's t-distribution with n – 1 degrees of freedom."
+   },
+   {
+    "id": "source-unknown-sigma",
+    "title": "Introductory Statistics",
+    "locator": "Page 433, Section 8.2",
+    "excerpt": "In many cases, the researcher does not know the population standard deviation, σ, of the measure being studied. In these cases, it is common to use the sample standard deviation, s, as an estimate of σ."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-scene",
+    "title": "Understanding When to Use Student's t",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "We use the Student's t-distribution when estimating a population mean and the population standard deviation is unknown.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When constructing a confidence interval for a mean, use the Student's t-distribution whenever ",
+        "highlight": false
+       },
+       {
+        "text": "the population standard deviation is unknown",
+        "highlight": true
+       },
+       {
+        "text": " and is estimated by the sample standard deviation.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because the sample standard deviation varies from sample to sample, the t-distribution has heavier tails to model this uncertainty.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Using the ",
+        "highlight": false
+       },
+       {
+        "text": "sample standard deviation s",
+        "highlight": true
+       },
+       {
+        "text": " adds extra variability, requiring wider critical bounds from the t-distribution.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The underlying data should come from an approximately normal population, especially when the sample size is small.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "This method assumes the sample is drawn from an ",
+        "highlight": false
+       },
+       {
+        "text": "approximately normally distributed population",
+        "highlight": true
+       },
+       {
+        "text": " using random sampling.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-scene",
+    "title": "Error Bound Formula with Student's t",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "When population standard deviation sigma is unknown, calculate the error bound for the mean using the sample standard deviation s and a critical t-score.",
+      "durationMs": 5000,
+      "latex": "\\text{EBM} = t_{\\frac{\\alpha}{2}} \\left( \\frac{s}{\\sqrt{n}} \\right)",
+      "note": "Error bound for a mean with unknown sigma"
+     },
+     {
+      "narration": "The degrees of freedom for the Student's t-distribution equal the sample size minus one.",
+      "durationMs": 4500,
+      "latex": "df = n - 1",
+      "note": "Degrees of freedom"
+     },
+     {
+      "narration": "The confidence interval is then formed by subtracting and adding the error bound to the sample mean.",
+      "durationMs": 5000,
+      "latex": "(\\bar{x} - \\text{EBM}, \\bar{x} + \\text{EBM})",
+      "note": "Confidence interval form"
+     }
+    ]
+   },
+   {
+    "id": "practice-scene",
+    "title": "Practice Question",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "When constructing a confidence interval for a population mean, under which condition MUST you use the Student's t-distribution instead of the normal distribution?",
+    "choices": [
+     {
+      "text": "When the population standard deviation is known and the sample size is small.",
+      "feedback": "Incorrect. If the population standard deviation (sigma) is known, you use the standard normal distribution (z-distribution)."
+     },
+     {
+      "text": "When the population standard deviation is unknown and estimated using the sample standard deviation.",
+      "feedback": "Correct! Whenever sigma is unknown, s is used as an estimate, requiring the Student's t-distribution with n - 1 degrees of freedom."
+     },
+     {
+      "text": "Only when estimating a population proportion.",
+      "feedback": "Incorrect. Population proportions use the normal distribution with sample proportion p-prime, not the t-distribution."
+     },
+     {
+      "text": "When the degrees of freedom are equal to the sample size n.",
+      "feedback": "Incorrect. Degrees of freedom for a single population mean are n - 1, not n."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about whether you know the true population standard deviation or if you only have the sample standard deviation.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

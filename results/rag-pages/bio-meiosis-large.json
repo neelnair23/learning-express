@@ -1,0 +1,223 @@
+{
+ "case": "bio-meiosis",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 63,
+ "retrieval": {
+  "pages": [
+   35,
+   36,
+   37,
+   29,
+   34
+  ],
+  "scores": [
+   0.723,
+   0.716,
+   0.705,
+   0.69,
+   0.651
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.98,
+ "prompt_tokens": 3195,
+ "output_tokens": 4273,
+ "quotes": [
+  {
+   "id": "mitosis-overview",
+   "status": "verified",
+   "score": 100.0,
+   "page": 35,
+   "on_gold": true
+  },
+  {
+   "id": "meiosis-overview",
+   "status": "verified",
+   "score": 100.0,
+   "page": 35,
+   "on_gold": true
+  },
+  {
+   "id": "reductional-division",
+   "status": "unverified",
+   "score": 77.1,
+   "page": 35,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correct because synapsis and crossing over occur exclusively during meiosis I and do not take place during mitosis.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "comparing-meiosis-and-mitosis-fe413d",
+  "title": "Comparing Meiosis and Mitosis",
+  "subject": "Biology",
+  "concept": "Key differences between meiosis and mitosis in cell division",
+  "sources": [
+   {
+    "id": "mitosis-overview",
+    "title": "Comparing Meiosis and Mitosis",
+    "locator": "Page 299",
+    "excerpt": "Mitosis is a single nuclear division that results in two nuclei that are usually partitioned into two new cells. The nuclei resulting from a mitotic division are genetically identical to the original nucleus."
+   },
+   {
+    "id": "meiosis-overview",
+    "title": "Comparing Meiosis and Mitosis",
+    "locator": "Page 299",
+    "excerpt": "In contrast, meiosis consists of two nuclear divisions resulting in four nuclei that are usually partitioned into four new, genetically distinct cells. The four nuclei produced during meiosis are not genetically identical, and they contain one chromosome set only."
+   },
+   {
+    "id": "reductional-division",
+    "title": "Meiosis I Reductional Division",
+    "locator": "Page 300",
+    "excerpt": "When the chiasmata resolve and the tetrad is broken up with the homologous chromosomes moving to one pole or another, the ploidy level... has been reduced from two to one. For this reason, meiosis I is referred to as a reductional division."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "divisions-and-outcomes",
+    "title": "Nuclear Divisions and Cell Outcomes",
+    "sourceRefs": [
+     "mitosis-overview",
+     "meiosis-overview"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis involves a single nuclear division, producing two genetically identical daughter cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis results in ",
+        "highlight": false
+       },
+       {
+        "text": "two genetically identical daughter cells",
+        "highlight": true
+       },
+       {
+        "text": " from a single nuclear division.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Meiosis involves two consecutive nuclear divisions, resulting in four genetically distinct haploid cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis undergoes two divisions to produce ",
+        "highlight": false
+       },
+       {
+        "text": "four genetically distinct cells",
+        "highlight": true
+       },
+       {
+        "text": " with half the chromosomes.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ploidy-and-recombination",
+    "title": "Ploidy Reduction and Unique Events",
+    "sourceRefs": [
+     "reductional-division"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Meiosis I acts as a reductional division because it reduces the ploidy level from diploid to haploid.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis I is a ",
+        "highlight": false
+       },
+       {
+        "text": "reductional division",
+        "highlight": true
+       },
+       {
+        "text": " that halves the number of chromosome sets.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Unique events like synapsis and crossing over occur exclusively in meiosis I to create genetic variation.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Processes like synapsis and crossing over ",
+        "highlight": false
+       },
+       {
+        "text": "occur only in meiosis I",
+        "highlight": true
+       },
+       {
+        "text": " to generate diversity.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "check-understanding",
+    "title": "Concept Check: Meiosis vs Mitosis",
+    "sourceRefs": [
+     "mitosis-overview",
+     "meiosis-overview",
+     "reductional-division"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following processes occurs during meiosis I but does NOT occur during mitosis?",
+    "choices": [
+     {
+      "text": "Separation of sister chromatids to opposite poles",
+      "feedback": "Incorrect. Sister chromatids separate in anaphase of mitosis and anaphase II of meiosis, not in meiosis I."
+     },
+     {
+      "text": "Synapsis and crossing over of homologous chromosomes",
+      "feedback": "Correct! Homologous chromosomes pair up in synapsis and undergo crossing over exclusively during meiosis I."
+     },
+     {
+      "text": "DNA replication prior to nuclear division",
+      "feedback": "Incorrect. DNA replication occurs during interphase prior to both mitosis and meiosis."
+     },
+     {
+      "text": "Formation of two genetically identical daughter cells",
+      "feedback": "Incorrect. Mitosis produces two identical cells, while meiosis produces four genetically unique haploid cells."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about the unique pairing and exchange events that generate genetic diversity in meiosis I.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

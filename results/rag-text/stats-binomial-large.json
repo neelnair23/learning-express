@@ -1,0 +1,249 @@
+{
+ "case": "stats-binomial",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   82,
+   60,
+   85,
+   63
+  ],
+  "scores": [
+   0.567,
+   0.566,
+   0.473,
+   0.457,
+   0.45
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 22.25,
+ "prompt_tokens": 4268,
+ "output_tokens": 4167,
+ "quotes": [
+  {
+   "id": "binomial-characteristics",
+   "status": "unverified",
+   "score": 71.0,
+   "page": 82,
+   "on_gold": false
+  },
+  {
+   "id": "binomial-formula",
+   "status": "unverified",
+   "score": 78.4,
+   "page": 81,
+   "on_gold": false
+  },
+  {
+   "id": "sampling-independence",
+   "status": "verified",
+   "score": 100.0,
+   "page": 63,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly identifies that the number of trials n is 20 and the probability of guessing correctly on a 4-choice question p is 0.25.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "binomial-distribution-criteria-and-probabilities-140413",
+  "title": "Binomial Distribution Criteria and Probabilities",
+  "subject": "Statistics",
+  "concept": "Identify binomial experiments and calculate their probabilities",
+  "sources": [
+   {
+    "id": "binomial-characteristics",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 59",
+    "excerpt": "There are three characteristics of a binomial experiment. 1. There are a fixed number of trials. 2. There are only two possible outcomes, called \"success\" and \"failure,\" for each trial. 3. The n trials are independent and are repeated using identical conditions."
+   },
+   {
+    "id": "binomial-formula",
+    "title": "Key Terms",
+    "locator": "Page 83",
+    "excerpt": "Binomial Probability Distribution a discrete random variable (RV) that arises from Bernoulli trials; there are a fixed number, n, of independent trials. Under these circumstances the binomial RV X is defined as the number of successes in n trials. The notation is: X ~ B(n, p)."
+   },
+   {
+    "id": "sampling-independence",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 64",
+    "excerpt": "The names of all committee members are put into a box, and two names are drawn without replacement. The first name drawn determines the chairperson and the second name the recorder. There are two trials. However, the trials are not independent because the outcome of the first trial affects the outcome of the second trial."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "binomial-conditions",
+    "title": "The Three Binomial Criteria",
+    "sourceRefs": [
+     "binomial-characteristics"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A scenario is binomial if it consists of a fixed number of trials n, with each trial having only two outcomes: success or failure.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A binomial experiment requires a ",
+        "highlight": false
+       },
+       {
+        "text": "fixed number of trials",
+        "highlight": true
+       },
+       {
+        "text": " and only two possible outcomes per trial: success or failure.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Additionally, all trials must be independent and conducted under identical conditions so that the success probability p remains constant.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "All trials must be ",
+        "highlight": false
+       },
+       {
+        "text": "independent with a constant probability",
+        "highlight": true
+       },
+       {
+        "text": " of success p for every single trial.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "binomial-formulas",
+    "title": "Binomial Notation and Formulas",
+    "sourceRefs": [
+     "binomial-formula"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We write X follows B of n comma p to denote a binomial random variable with n independent trials and success probability p.",
+      "durationMs": 4500,
+      "latex": "X \\sim B(n, p)",
+      "note": "Binomial distribution notation"
+     },
+     {
+      "narration": "The probability of getting exactly x successes in n trials is calculated using the binomial probability formula.",
+      "durationMs": 5500,
+      "latex": "P(X = x) = \\binom{n}{x} p^x q^{n-x}",
+      "note": "where q = 1 - p"
+     },
+     {
+      "narration": "The mean and standard deviation of a binomial distribution are determined directly by n and p.",
+      "durationMs": 5000,
+      "latex": "\\mu = np, \\quad \\sigma = \\sqrt{npq}",
+      "note": "Mean and standard deviation"
+     }
+    ]
+   },
+   {
+    "id": "checking-independence",
+    "title": "Checking Independence",
+    "sourceRefs": [
+     "sampling-independence"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Sampling without replacement from a finite group changes the probability of success on subsequent choices.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Sampling without replacement ",
+        "highlight": false
+       },
+       {
+        "text": "violates the independence condition",
+        "highlight": true
+       },
+       {
+        "text": " because outcome probabilities change on each draw.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If trials affect one another or the probability changes, the situation cannot be modeled with a binomial distribution.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When independence fails, the scenario is ",
+        "highlight": false
+       },
+       {
+        "text": "not a binomial distribution",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "binomial-practice",
+    "title": "Identify Binomial Parameters",
+    "sourceRefs": [
+     "binomial-characteristics",
+     "binomial-formula"
+    ],
+    "type": "practice",
+    "prompt": "A student takes a 20-question multiple-choice test with 4 choices per question and guesses randomly on every question. Which binomial distribution models the number of correct answers X?",
+    "choices": [
+     {
+      "text": "X ~ B(20, 0.25)",
+      "feedback": "Correct! There are n = 20 independent trials and the probability of guessing correctly on each 4-choice question is p = 1/4 = 0.25."
+     },
+     {
+      "text": "X ~ B(4, 20)",
+      "feedback": "Incorrect. In B(n, p), n is the number of trials (20 questions) and p is the probability of success (0.25)."
+     },
+     {
+      "text": "X ~ B(20, 0.50)",
+      "feedback": "Incorrect. With 4 choices per question, guessing randomly gives a success probability of 0.25, not 0.50."
+     },
+     {
+      "text": "Not binomial because questions differ",
+      "feedback": "Incorrect. Each question is an independent trial with only two outcomes (correct/incorrect) and constant probability of success."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the total number of fixed trials n and the probability of success p on a single random guess.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

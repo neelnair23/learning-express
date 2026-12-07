@@ -42,6 +42,10 @@ class Source(Model):
     title: ShortText
     locator: ShortText | None = None  # e.g. "Section 2.3, p. 41"
     excerpt: LongText
+    # Set by the server's citation check (app.grounding), never by the model:
+    # verified = found in the uploaded text; unverified = not found word-for-word;
+    # unchecked = couldn't be checked (e.g. it may come from a screenshot).
+    check: Literal["verified", "unverified", "unchecked"] | None = None
 
 
 class Step(Model):

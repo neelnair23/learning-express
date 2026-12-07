@@ -1,0 +1,223 @@
+{
+ "case": "stats-standard-deviation",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   55,
+   57,
+   64,
+   56,
+   62
+  ],
+  "scores": [
+   0.612,
+   0.601,
+   0.566,
+   0.518,
+   0.506
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.83,
+ "prompt_tokens": 3200,
+ "output_tokens": 3942,
+ "quotes": [
+  {
+   "id": "source-sd-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  },
+  {
+   "id": "source-sd-variation",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  },
+  {
+   "id": "source-sd-variance",
+   "status": "verified",
+   "score": 100.0,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "source-sample-formula",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correctly marked as the right answer because a higher standard deviation indicates greater variation in wait times.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "measures-of-spread-standard-deviation-1907d2",
+  "title": "Measures of Spread: Standard Deviation",
+  "subject": "Statistics",
+  "concept": "How standard deviation is calculated and what it measures",
+  "sources": [
+   {
+    "id": "source-sd-definition",
+    "title": "2.7 Measures of the Spread of the Data",
+    "locator": "Page 107",
+    "excerpt": "The standard deviation is a number that measures how far data values are from their mean."
+   },
+   {
+    "id": "source-sd-variation",
+    "title": "2.7 Measures of the Spread of the Data",
+    "locator": "Page 107",
+    "excerpt": "The standard deviation is small when the data are all concentrated close to the mean, exhibiting little variation or spread. The standard deviation is larger when the data values are more spread out from the mean."
+   },
+   {
+    "id": "source-sd-variance",
+    "title": "Calculating the Standard Deviation",
+    "locator": "Page 108",
+    "excerpt": "To calculate the standard deviation, we need to calculate the variance first. The variance is the average of the squares of the deviations."
+   },
+   {
+    "id": "source-sample-formula",
+    "title": "Formulas for the Sample Standard Deviation",
+    "locator": "Page 109",
+    "excerpt": "For the sample standard deviation, the denominator is n - 1, that is the sample size MINUS 1."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-standard-deviation",
+    "title": "What Standard Deviation Measures",
+    "sourceRefs": [
+     "source-sd-definition",
+     "source-sd-variation"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Standard deviation is a statistical measure that tells us how far data values tend to lie from their mean.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Standard deviation provides a numerical measure of the ",
+        "highlight": false
+       },
+       {
+        "text": "overall variation",
+        "highlight": true
+       },
+       {
+        "text": " in a data set.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When data values are tightly clustered around the mean, standard deviation is small. When they are widely scattered, it is larger.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A larger standard deviation means data values are ",
+        "highlight": false
+       },
+       {
+        "text": "more spread out",
+        "highlight": true
+       },
+       {
+        "text": " from the average.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "calculating-sample-sd",
+    "title": "Step-by-Step Calculation",
+    "sourceRefs": [
+     "source-sd-variance",
+     "source-sample-formula"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, find the deviation of each individual data point by subtracting the mean.",
+      "durationMs": 4500,
+      "latex": "\\text{Deviation} = x - \\bar{x}",
+      "note": "Difference between data value and mean"
+     },
+     {
+      "narration": "Next, square each deviation and sum them together to make all values positive.",
+      "durationMs": 4500,
+      "latex": "\\sum (x - \\bar{x})^2",
+      "note": "Sum of squared deviations"
+     },
+     {
+      "narration": "Divide this sum of squares by sample size minus 1 to get the sample variance.",
+      "durationMs": 5000,
+      "latex": "s^2 = \\frac{\\sum (x - \\bar{x})^2}{n - 1}",
+      "note": "Sample variance"
+     },
+     {
+      "narration": "Finally, take the square root of the variance to arrive at the sample standard deviation.",
+      "durationMs": 5000,
+      "latex": "s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}",
+      "note": "Sample standard deviation"
+     }
+    ]
+   },
+   {
+    "id": "practice-sd-meaning",
+    "title": "Practice: Interpreting Standard Deviation",
+    "sourceRefs": [
+     "source-sd-variation"
+    ],
+    "type": "practice",
+    "prompt": "Supermarket A has a wait time standard deviation of 2 minutes, while Supermarket B has a wait time standard deviation of 4 minutes. Both have an average wait time of 5 minutes. What does this comparison reveal?",
+    "choices": [
+     {
+      "text": "Supermarket A has higher variation in customer wait times.",
+      "feedback": "Incorrect. A lower standard deviation means wait times are more concentrated near the mean, so variation is smaller."
+     },
+     {
+      "text": "Supermarket B has more variation in wait times than Supermarket A.",
+      "feedback": "Correct! A higher standard deviation indicates that wait times are more spread out from the average."
+     },
+     {
+      "text": "Customers at Supermarket B always wait exactly 4 minutes.",
+      "feedback": "Incorrect. Standard deviation measures overall data spread, not a fixed individual wait time."
+     },
+     {
+      "text": "Supermarket A has a higher average wait time than Supermarket B.",
+      "feedback": "Incorrect. Both supermarkets share the same average wait time of 5 minutes."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall what a larger standard deviation value indicates about how data is spread around the average.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

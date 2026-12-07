@@ -1,0 +1,168 @@
+{
+ "case": "stats-clt",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 23.59,
+ "prompt_tokens": 62999,
+ "output_tokens": 3291,
+ "quotes": [
+  {
+   "id": "clt-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 31,
+   "on_gold": true
+  },
+  {
+   "id": "standard-error",
+   "status": "unverified",
+   "score": 79.5,
+   "page": 32,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is mathematically correct because standard error is calculated as population standard deviation divided by the square root of n, causing it to decrease as n increases.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "central-limit-theorem-for-sample-means-117b66",
+  "title": "Central Limit Theorem for Sample Means",
+  "subject": "Statistics",
+  "concept": "Distribution of sample means under the Central Limit Theorem",
+  "sources": [
+   {
+    "id": "clt-definition",
+    "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+    "locator": "page 32",
+    "excerpt": "If you draw random samples of size n, then as n increases, the random variable which consists of sample means, tends to be normally distributed"
+   },
+   {
+    "id": "standard-error",
+    "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+    "locator": "page 33",
+    "excerpt": "sigma_xbar = sigma_X / sqrt(n) = standard deviation of X-bar and is called the standard error of the mean."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "clt-overview",
+    "title": "Overview of the Central Limit Theorem",
+    "sourceRefs": [
+     "clt-definition"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When repeatedly drawing random samples of size n from any population, the distribution of sample means approaches a normal curve as sample size increases.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "As the sample size n increases, the distribution of sample means tends toward a ",
+        "highlight": false
+       },
+       {
+        "text": "normal distribution",
+        "highlight": true
+       },
+       {
+        "text": " regardless of the original population shape.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The average of all these sample means equals the original population mean.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The mean of the sampling distribution is equal to the ",
+        "highlight": false
+       },
+       {
+        "text": "population mean",
+        "highlight": true
+       },
+       {
+        "text": " of the original data.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clt-formulas",
+    "title": "Sampling Distribution Formula",
+    "sourceRefs": [
+     "clt-definition",
+     "standard-error"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The distribution of sample means is written using normal distribution notation.",
+      "durationMs": 5000,
+      "latex": "\\bar{X} \\sim N\\left(\\mu_X, \\frac{\\sigma_X}{\\sqrt{n}}\\right)",
+      "note": "Distribution of sample means"
+     },
+     {
+      "narration": "The variability of the sample means is measured by the standard error of the mean.",
+      "durationMs": 5000,
+      "latex": "\\sigma_{\\bar{X}} = \\frac{\\sigma_X}{\\sqrt{n}}",
+      "note": "Standard error of the mean"
+     }
+    ]
+   },
+   {
+    "id": "clt-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "standard-error"
+    ],
+    "type": "practice",
+    "prompt": "According to the Central Limit Theorem, what happens to the standard error of the mean as the sample size n increases?",
+    "choices": [
+     {
+      "text": "It increases proportional to n.",
+      "feedback": "Incorrect. Dividing by the square root of a larger n makes the standard error smaller, not larger."
+     },
+     {
+      "text": "It decreases because it is divided by the square root of n.",
+      "feedback": "Correct! Standard error equals sigma divided by sqrt(n), so larger sample sizes decrease the spread of sample means."
+     },
+     {
+      "text": "It remains equal to the population standard deviation.",
+      "feedback": "Incorrect. The standard deviation of sample means is smaller than the population standard deviation for n > 1."
+     },
+     {
+      "text": "It instantly becomes zero for any n greater than 1.",
+      "feedback": "Incorrect. Standard error decreases as n increases, but only approaches zero as n becomes very large."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider how the sample size n appears in the denominator of the standard error formula.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

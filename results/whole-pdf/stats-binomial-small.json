@@ -1,0 +1,206 @@
+{
+ "case": "stats-binomial",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 5,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 22.05,
+ "prompt_tokens": 3202,
+ "output_tokens": 4352,
+ "quotes": [
+  {
+   "id": "source-characteristics",
+   "status": "unverified",
+   "score": 74.4,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "source-notation",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "source-formulas",
+   "status": "verified",
+   "score": 94.6,
+   "page": 0,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately identifies the parameters n = 10, p = 0.6, and calculates the mean as 6, making it the unique correct answer.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "binomial-distribution-essentials-b1229e",
+  "title": "Binomial Distribution Essentials",
+  "subject": "Statistics",
+  "concept": "Identifying binomial experiments and calculating their parameters",
+  "sources": [
+   {
+    "id": "source-characteristics",
+    "title": "Introductory Statistics",
+    "locator": "Page 237, Section 4.3",
+    "excerpt": "There are three characteristics of a binomial experiment. 1. There are a fixed number of trials... 2. There are only two possible outcomes, called 'success' and 'failure'... 3. The n trials are independent..."
+   },
+   {
+    "id": "source-notation",
+    "title": "Introductory Statistics",
+    "locator": "Page 239, Section 4.3",
+    "excerpt": "X ~ B(n, p) Read this as 'X is a random variable with a binomial distribution.' The parameters are n and p; n = number of trials, p = probability of a success on each trial."
+   },
+   {
+    "id": "source-formulas",
+    "title": "Introductory Statistics",
+    "locator": "Page 237, Section 4.3",
+    "excerpt": "The mean, μ, and variance, σ2, for the binomial probability distribution are μ = np and σ2 = npq. The standard deviation, σ, is then σ = \\sqrt{npq}."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "binomial-characteristics",
+    "title": "Characteristics of a Binomial Experiment",
+    "sourceRefs": [
+     "source-characteristics"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A situation is binomial if it consists of a fixed number of independent trials under identical conditions.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "A binomial experiment consists of a ",
+        "highlight": false
+       },
+       {
+        "text": "fixed number of independent trials",
+        "highlight": true
+       },
+       {
+        "text": ", denoted by n.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Each trial must result in one of only two outcomes: success or failure, with constant probability.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Each trial has only two outcomes, ",
+        "highlight": false
+       },
+       {
+        "text": "success or failure",
+        "highlight": true
+       },
+       {
+        "text": ", with success probability p and failure probability q.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The discrete random variable X counts the total number of successes obtained across all n trials.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "The random variable X counts the total ",
+        "highlight": false
+       },
+       {
+        "text": "number of successes",
+        "highlight": true
+       },
+       {
+        "text": " achieved in those n trials.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "binomial-notation-and-formulas",
+    "title": "Binomial Notation and Statistics",
+    "sourceRefs": [
+     "source-notation",
+     "source-formulas"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We write that X follows a binomial distribution with parameters n trials and success probability p.",
+      "durationMs": 4500,
+      "latex": "X \\sim B(n, p)",
+      "note": "Binomial random variable notation"
+     },
+     {
+      "narration": "The mean or expected number of successes is found by multiplying the number of trials by the probability of success.",
+      "durationMs": 4500,
+      "latex": "\\mu = n \\cdot p",
+      "note": "Mean of a binomial distribution"
+     },
+     {
+      "narration": "The standard deviation measures the spread and uses the probability of failure q, which equals 1 minus p.",
+      "durationMs": 5000,
+      "latex": "\\sigma = \\sqrt{n \\cdot p \\cdot q}",
+      "note": "Standard deviation where q = 1 - p"
+     }
+    ]
+   },
+   {
+    "id": "binomial-practice",
+    "title": "Practice Identifying Binomial Parameters",
+    "sourceRefs": [
+     "source-characteristics",
+     "source-notation"
+    ],
+    "type": "practice",
+    "prompt": "A coin biased to land on heads with probability 0.6 is flipped 10 times independently. If X is the count of heads, which statement correctly identifies the distribution and mean?",
+    "choices": [
+     {
+      "text": "X ~ B(10, 0.6) with mean μ = 6",
+      "feedback": "Correct! n = 10 trials, p = 0.6 probability of success, so μ = np = 10 * 0.6 = 6."
+     },
+     {
+      "text": "X ~ B(6, 0.1) with mean μ = 0.6",
+      "feedback": "Incorrect. The total number of trials n is 10 and the success probability p is 0.6."
+     },
+     {
+      "text": "X ~ B(10, 0.4) with mean μ = 4",
+      "feedback": "Incorrect. The probability of success p is 0.6, whereas 0.4 is the failure probability q."
+     },
+     {
+      "text": "X ~ B(10, 0.6) with mean μ = 2.4",
+      "feedback": "Incorrect. The mean formula is μ = np, which equals 10 * 0.6 = 6, not 2.4."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the total number of independent trials n and success probability p, then calculate the mean using μ = np.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

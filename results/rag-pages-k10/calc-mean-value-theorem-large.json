@@ -1,0 +1,187 @@
+{
+ "case": "calc-mean-value-theorem",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   63,
+   60,
+   62,
+   59,
+   57,
+   56,
+   64,
+   61,
+   45
+  ],
+  "scores": [
+   0.606,
+   0.6,
+   0.598,
+   0.593,
+   0.573,
+   0.488,
+   0.479,
+   0.466,
+   0.418,
+   0.381
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.7,
+ "prompt_tokens": 5802,
+ "output_tokens": 3026,
+ "quotes": [
+  {
+   "id": "mvt-theorem",
+   "status": "verified",
+   "score": 100.0,
+   "page": 59,
+   "on_gold": true
+  },
+  {
+   "id": "mvt-geometric",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (C) is the only function that is continuous on [-1, 1] and differentiable on (-1, 1).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-mean-value-theorem-8b6969",
+  "title": "The Mean Value Theorem",
+  "subject": "Calculus",
+  "concept": "Hypotheses and application of the Mean Value Theorem",
+  "sources": [
+   {
+    "id": "mvt-theorem",
+    "title": "Calculus Volume 1 - The Mean Value Theorem",
+    "locator": "page 5, Theorem 4.5",
+    "excerpt": "Let f be continuous over the closed interval [a, b] and differentiable over the open interval (a, b). Then, there exists at least one point c in (a, b) such that f'(c) = (f(b) - f(a)) / (b - a)."
+   },
+   {
+    "id": "mvt-geometric",
+    "title": "Calculus Volume 1 - The Mean Value Theorem",
+    "locator": "page 4, Section 4.4",
+    "excerpt": "The Mean Value Theorem states that if f is continuous over the closed interval [a, b] and differentiable over the open interval (a, b), then there exists a point c in (a, b) such that the tangent line to the graph of f at c is parallel to the secant line"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "mvt-explanation",
+    "title": "Understanding the Mean Value Theorem",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The Mean Value Theorem connects the average rate of change of a function over an interval to its instantaneous rate of change at an interior point.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The Mean Value Theorem connects the average rate of change over an interval to an ",
+        "highlight": false
+       },
+       {
+        "text": "instantaneous rate of change",
+        "highlight": true
+       },
+       {
+        "text": " at some interior point.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "For the theorem to apply, two key conditions must be met: the function must be continuous on the closed interval and differentiable on the open interval.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The function must be ",
+        "highlight": false
+       },
+       {
+        "text": "continuous on [a, b] and differentiable on (a, b)",
+        "highlight": true
+       },
+       {
+        "text": " for the theorem to guarantee a solution.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-formula",
+    "title": "The MVT Equation",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, compute the average rate of change, which is the slope of the secant line connecting the endpoints.",
+      "durationMs": 4500,
+      "latex": "\\text{Average Slope} = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Slope of the secant line"
+     },
+     {
+      "narration": "The Mean Value Theorem states there is at least one point c inside the interval where the derivative equals this average slope.",
+      "durationMs": 5000,
+      "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Instantaneous slope equals average slope"
+     }
+    ]
+   },
+   {
+    "id": "mvt-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which of the following functions on the interval [-1, 1] satisfies the hypotheses of the Mean Value Theorem?",
+    "choices": [
+     {
+      "text": "f(x) = |x|",
+      "feedback": "Incorrect. The absolute value function is not differentiable at x = 0, which lies inside the open interval (-1, 1)."
+     },
+     {
+      "text": "f(x) = 1 / x",
+      "feedback": "Incorrect. This function is discontinuous at x = 0, failing the continuity requirement on [-1, 1]."
+     },
+     {
+      "text": "f(x) = x^2",
+      "feedback": "Correct! Polynomials are continuous and differentiable everywhere, including on the interval [-1, 1]."
+     },
+     {
+      "text": "f(x) = floor(x)",
+      "feedback": "Incorrect. The floor function has jump discontinuities on [-1, 1]."
+     }
+    ],
+    "correctIndex": 2,
+    "steps": [
+     {
+      "narration": "Remember to check whether the function is both continuous on the closed interval and differentiable on the open interval.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

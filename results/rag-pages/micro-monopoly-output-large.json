@@ -1,0 +1,240 @@
+{
+ "case": "micro-monopoly-output",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 72,
+ "retrieval": {
+  "pages": [
+   34,
+   55,
+   42,
+   39,
+   35
+  ],
+  "scores": [
+   0.649,
+   0.637,
+   0.605,
+   0.604,
+   0.601
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.8,
+ "prompt_tokens": 3203,
+ "output_tokens": 4440,
+ "quotes": [
+  {
+   "id": "mr-mc-rule",
+   "status": "verified",
+   "score": 100.0,
+   "page": 39,
+   "on_gold": true
+  },
+  {
+   "id": "monopoly-price-step",
+   "status": "verified",
+   "score": 99.5,
+   "page": 41,
+   "on_gold": true
+  },
+  {
+   "id": "mr-below-demand",
+   "status": "verified",
+   "score": 100.0,
+   "page": 42,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately describes how a monopoly sets quantity using MR = MC and price using the demand curve, while all other options are incorrect.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "monopoly-output-and-price-decisions-d373fc",
+  "title": "Monopoly Output and Price Decisions",
+  "subject": "Economics",
+  "concept": "How a Monopoly Chooses Output and Price",
+  "sources": [
+   {
+    "id": "mr-mc-rule",
+    "title": "9.2 How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "Page 3, Section 9.2",
+    "excerpt": "Thus, a profit-maximizing monopoly should follow the rule of producing up to the quantity where marginal revenue is equal to marginal cost—that is, MR = MC."
+   },
+   {
+    "id": "monopoly-price-step",
+    "title": "9.2 How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "Page 4, Figure 9.7",
+    "excerpt": "In Step 1, the monopoly chooses the profit-maximizing level of output Q1, by choosing the quantity where MR = MC. In Step 2, the monopoly decides how much to charge for output level Q1 by drawing a line straight up from Q1 to point R on its perceived demand curve."
+   },
+   {
+    "id": "mr-below-demand",
+    "title": "9.2 How a Profit-Maximizing Monopoly Chooses Output and Price",
+    "locator": "Page 4, Clear It Up",
+    "excerpt": "Because of the lower price on all units sold, the marginal revenue of selling a unit is less than the price of that unit—and the marginal revenue curve is below the demand curve."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-monopoly-rule",
+    "title": "The Monopoly Profit-Maximization Rule",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A monopoly maximizes profit by choosing the output level where marginal revenue equals marginal cost.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To find the optimal output level, a firm compares the additional revenue from selling one more unit with the additional cost of producing it, setting ",
+        "highlight": false
+       },
+       {
+        "text": "MR equal to MC",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Unlike a competitive firm, a monopoly faces a downward-sloping demand curve, so marginal revenue is less than price.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Because selling an extra unit requires lowering the price on all units sold, the ",
+        "highlight": false
+       },
+       {
+        "text": "marginal revenue curve lies below demand",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "monopoly-step-by-step",
+    "title": "Two-Step Decision Process",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, identify the profit-maximizing quantity where marginal revenue equals marginal cost.",
+      "durationMs": 5000,
+      "latex": "Q^* \\text{ where } MR = MC",
+      "note": "Step 1: Choose output Q where MR equals MC"
+     },
+     {
+      "narration": "Next, trace up from that quantity to the demand curve to determine the highest price consumers will pay.",
+      "durationMs": 5000,
+      "latex": "P^* = \\text{Demand}(Q^*)",
+      "note": "Step 2: Find price P on the perceived demand curve"
+     },
+     {
+      "narration": "Finally, calculate total profit by subtracting total cost from total revenue at that output and price.",
+      "durationMs": 5500,
+      "latex": "\\text{Profit} = (P^* - AC) \\times Q^*",
+      "note": "Step 3: Profit equals total revenue minus total cost"
+     }
+    ]
+   },
+   {
+    "id": "price-determination-details",
+    "title": "Determining Monopoly Price vs Output",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Remember that the monopoly does not set price directly equal to marginal cost.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The monopoly uses MR = MC solely to determine quantity, while ",
+        "highlight": false
+       },
+       {
+        "text": "price is set by demand",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The demand curve constrains the price the monopolist can charge for its chosen quantity.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Even with no direct competitors, the firm cannot charge an arbitrary price because consumer demand creates a ",
+        "highlight": false
+       },
+       {
+        "text": "price constraint at output Q",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "monopoly-decision-quiz",
+    "title": "Practice: Monopoly Output & Price",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "How does a profit-maximizing monopoly determine its output quantity and the price to charge?",
+    "choices": [
+     {
+      "text": "It sets quantity where MR = MC, then finds the price for that quantity on the demand curve.",
+      "feedback": "Correct! The firm finds quantity where MR = MC and then uses the demand curve to set the highest price consumers will pay for that quantity."
+     },
+     {
+      "text": "It sets price where Price = MC, then sells whatever quantity consumers demand.",
+      "feedback": "Incorrect. Price equals MC occurs in perfect competition, not monopoly profit maximization."
+     },
+     {
+      "text": "It chooses any high price it wants, and output is fixed by government regulation.",
+      "feedback": "Incorrect. A monopolist is constrained by the market demand curve and cannot set price independently of quantity."
+     },
+     {
+      "text": "It sets quantity where Total Revenue equals Total Cost to maximize output.",
+      "feedback": "Incorrect. Where Total Revenue equals Total Cost, economic profit is zero, not maximized."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about the two-step decision process: first find the quantity using marginal curves, then look at consumer demand for the price.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

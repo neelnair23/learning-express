@@ -1,0 +1,222 @@
+{
+ "case": "micro-demand-shifts",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {
+  "pages": [
+   32,
+   31,
+   29,
+   23,
+   30
+  ],
+  "scores": [
+   0.748,
+   0.678,
+   0.656,
+   0.655,
+   0.629
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.3,
+ "prompt_tokens": 3202,
+ "output_tokens": 3530,
+ "quotes": [
+  {
+   "id": "openstax-demand-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 23,
+   "on_gold": false
+  },
+  {
+   "id": "openstax-price-movement",
+   "status": "verified",
+   "score": 100.0,
+   "page": 32,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-demand-shift",
+   "status": "verified",
+   "score": 100.0,
+   "page": 31,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because an increase in the price of gasoline causes a movement along its demand curve, while the other options represent non-price factors that shift the curve.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "demand-shifts-vs-movement-along-the-curve-09a1da",
+  "title": "Demand Shifts vs. Movement Along the Curve",
+  "subject": "Economics",
+  "concept": "Distinguishing between movements along a demand curve and shifts of the curve",
+  "sources": [
+   {
+    "id": "openstax-demand-def",
+    "title": "Principles of Economics",
+    "locator": "Page 50, Clear It Up",
+    "excerpt": "In short, demand refers to the curve and quantity demanded refers to a (specific) point on the curve."
+   },
+   {
+    "id": "openstax-price-movement",
+    "title": "Principles of Economics",
+    "locator": "Page 59, Factors That Shift Demand Curves",
+    "excerpt": "A change in the price of a good or service causes a movement along a specific demand curve, and it typically leads to some change in the quantity demanded, but it does not shift the demand curve."
+   },
+   {
+    "id": "openstax-demand-shift",
+    "title": "Principles of Economics",
+    "locator": "Page 58, Shift in Demand",
+    "excerpt": "Therefore, a shift in demand happens when a change in some economic factor (other than price) causes a different quantity to be demanded at every price."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "movement-vs-shift-overview",
+    "title": "Movement Along vs. Shift of a Demand Curve",
+    "sourceRefs": [
+     "openstax-demand-def",
+     "openstax-price-movement"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When the price of a good changes, you move to a new point on the existing curve.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A change in price causes a ",
+        "highlight": false
+       },
+       {
+        "text": "movement along the demand curve",
+        "highlight": true
+       },
+       {
+        "text": ", altering the quantity demanded.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When non-price economic factors change, the entire curve moves to a new position.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Changes in underlying economic factors cause a ",
+        "highlight": false
+       },
+       {
+        "text": "shift of the demand curve",
+        "highlight": true
+       },
+       {
+        "text": " to the left or right.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "factors-shifting-demand",
+    "title": "What Causes a Shift in Demand?",
+    "sourceRefs": [
+     "openstax-demand-shift"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Factors like consumer income, tastes, population, and prices of related goods shift the entire curve.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "A shift happens because buyers change the quantity demanded at every price due to ",
+        "highlight": false
+       },
+       {
+        "text": "non-price economic factors",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Remember that a change in price never shifts the demand curve itself.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "A price change only alters the quantity demanded along the ",
+        "highlight": false
+       },
+       {
+        "text": "existing demand curve",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-movement-vs-shift",
+    "title": "Practice: Identifying Demand Shifts",
+    "sourceRefs": [
+     "openstax-price-movement",
+     "openstax-demand-shift"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following scenarios results in a movement along the demand curve for gasoline, rather than a shift of the demand curve?",
+    "choices": [
+     {
+      "text": "The price of gasoline increases from $1.50 to $2.00 per gallon.",
+      "feedback": "Correct! A change in the price of the good itself causes a movement along the curve."
+     },
+     {
+      "text": "Consumer incomes rise across the country.",
+      "feedback": "Incorrect. Changes in income are non-price factors that shift the entire demand curve."
+     },
+     {
+      "text": "Electric cars become significantly cheaper.",
+      "feedback": "Incorrect. A change in the price of a substitute good shifts the demand curve."
+     },
+     {
+      "text": "A campaign increases consumer preference for gas-powered cars.",
+      "feedback": "Incorrect. Changes in consumer tastes shift the entire demand curve."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider whether the scenario describes a change in the price of gasoline itself or an outside economic factor.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "case": "ca-transformations",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 31,
+ "retrieval": {
+  "pages": [
+   1,
+   6,
+   3,
+   7,
+   5
+  ],
+  "scores": [
+   0.782,
+   0.715,
+   0.701,
+   0.663,
+   0.634
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 16.03,
+ "prompt_tokens": 2390,
+ "output_tokens": 4691,
+ "quotes": [
+  {
+   "id": "vertical-shift-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "horizontal-shift-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 3,
+   "on_gold": true
+  },
+  {
+   "id": "combining-shifts",
+   "status": "verified",
+   "score": 100.0,
+   "page": 7,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A is correctly marked as the right answer because subtracting 4 inside the function shifts the graph 4 units right and adding 2 outside shifts it 2 units up.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "vertical-and-horizontal-shifts-of-functions-5640b7",
+  "title": "Vertical and Horizontal Shifts of Functions",
+  "subject": "Algebra",
+  "concept": "How adding constants inside or outside a function causes horizontal and vertical graph shifts.",
+  "sources": [
+   {
+    "id": "vertical-shift-definition",
+    "title": "Transformation of Functions",
+    "locator": "Page 2",
+    "excerpt": "Given a function f(x), a new function g(x) = f(x) + k, where k is a constant, is a vertical shift of the function f(x). All the output values change by k units. If k is positive, the graph will shift up. If k is negative, the graph will shift down."
+   },
+   {
+    "id": "horizontal-shift-definition",
+    "title": "Transformation of Functions",
+    "locator": "Page 4",
+    "excerpt": "Given a function f(x), a new function g(x) = f(x - h), where h is a constant, is a horizontal shift of the function f(x). If h is positive, the graph will shift right. If h is negative, the graph will shift left."
+   },
+   {
+    "id": "combining-shifts",
+    "title": "Transformation of Functions",
+    "locator": "Page 8",
+    "excerpt": "Vertical shifts are outside changes that affect the output (y-) values and shift the function up or down. Horizontal shifts are inside changes that affect the input (x-) values and shift the function left or right."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "shift-concepts-overview",
+    "title": "Overview of Function Shifts",
+    "sourceRefs": [
+     "vertical-shift-definition",
+     "horizontal-shift-definition",
+     "combining-shifts"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Vertical shifts change the output of a function by moving its graph straight up or down.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Adding a constant outside the function modifies output values, ",
+        "highlight": false
+       },
+       {
+        "text": "shifting the graph vertically",
+        "highlight": true
+       },
+       {
+        "text": " without changing its horizontal position.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Horizontal shifts alter the input before the function is evaluated, moving the graph left or right.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Modifying the input value inside the function alters x-values, ",
+        "highlight": false
+       },
+       {
+        "text": "shifting the graph horizontally",
+        "highlight": true
+       },
+       {
+        "text": " across the coordinate plane.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Combining outside and inside changes allows you to shift a function both vertically and horizontally.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Outside changes control vertical movement while ",
+        "highlight": false
+       },
+       {
+        "text": "inside changes control horizontal movement",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "shift-formulas",
+    "title": "Mathematical Formulas for Shifts",
+    "sourceRefs": [
+     "vertical-shift-definition",
+     "horizontal-shift-definition"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Adding a constant outside the function changes the output y-values directly.",
+      "durationMs": 5000,
+      "latex": "g(x) = f(x) + k",
+      "note": "Vertical shift: up if k > 0, down if k < 0"
+     },
+     {
+      "narration": "Subtracting a constant inside the function arguments alters input x-values.",
+      "durationMs": 5000,
+      "latex": "g(x) = f(x - h)",
+      "note": "Horizontal shift: right if h > 0, left if h < 0"
+     }
+    ]
+   },
+   {
+    "id": "combined-shift-example",
+    "title": "Worked Example: Combined Shift",
+    "sourceRefs": [
+     "combining-shifts"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start with the toolkit quadratic function centered at the origin.",
+      "durationMs": 4000,
+      "latex": "f(x) = x^2",
+      "note": "Original toolkit function with vertex at (0, 0)"
+     },
+     {
+      "narration": "Replacing x with x plus 1 alters the input inside, shifting the graph left by 1 unit.",
+      "durationMs": 5000,
+      "latex": "g(x) = (x + 1)^2",
+      "note": "Inside change: shift left by 1 unit"
+     },
+     {
+      "narration": "Subtracting 3 on the outside alters the output, shifting the graph down by 3 units.",
+      "durationMs": 5000,
+      "latex": "g(x) = (x + 1)^2 - 3",
+      "note": "Outside change: shift down by 3 units"
+     }
+    ]
+   },
+   {
+    "id": "practice-shift-direction",
+    "title": "Practice: Identifying Graph Shifts",
+    "sourceRefs": [
+     "combining-shifts"
+    ],
+    "type": "practice",
+    "prompt": "Given a parent function f(x), how does the graph of g(x) = f(x - 4) + 2 differ from f(x)?",
+    "choices": [
+     {
+      "text": "Shifted right 4 units and up 2 units",
+      "feedback": "Correct! Subtracting 4 inside shifts the graph right by 4 units, and adding 2 outside shifts it up by 2 units."
+     },
+     {
+      "text": "Shifted left 4 units and up 2 units",
+      "feedback": "Incorrect. An inside subtraction of 4 requires larger x-values to yield the same output, shifting the graph right, not left."
+     },
+     {
+      "text": "Shifted right 4 units and down 2 units",
+      "feedback": "Incorrect. Adding 2 outside increases output y-values, which moves the graph up, not down."
+     },
+     {
+      "text": "Shifted left 4 units and down 2 units",
+      "feedback": "Incorrect. Inside subtraction shifts right, while outside addition shifts up."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about how changes inside the function affect horizontal movement and changes outside affect vertical movement.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

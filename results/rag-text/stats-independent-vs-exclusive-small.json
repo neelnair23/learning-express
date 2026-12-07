@@ -1,0 +1,203 @@
+{
+ "case": "stats-independent-vs-exclusive",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 7,
+ "retrieval": {
+  "pages": [
+   5,
+   3,
+   1,
+   6,
+   4
+  ],
+  "scores": [
+   0.55,
+   0.506,
+   0.477,
+   0.475,
+   0.427
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.84,
+ "prompt_tokens": 4467,
+ "output_tokens": 4267,
+ "quotes": [
+  {
+   "id": "openstax-ind-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-ex-3-8",
+   "status": "verified",
+   "score": 100.0,
+   "page": 3,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-ex-3-10",
+   "status": "verified",
+   "score": 100.0,
+   "page": 5,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (B) is correctly marked as the only correct answer because P(C) * P(D) = 0.75 * 0.30 = 0.225 = P(C AND D), establishing independence, and P(C AND D) != 0 shows they are not mutually exclusive.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "independent-vs-mutually-exclusive-events-62f1eb",
+  "title": "Independent vs. Mutually Exclusive Events",
+  "subject": "Probability and Statistics",
+  "concept": "Distinguishing independent events from mutually exclusive events",
+  "sources": [
+   {
+    "id": "openstax-ind-def",
+    "title": "Introductory Statistics",
+    "locator": "Section 3.2, Page 173",
+    "excerpt": "Two events A and B are independent events if the knowledge that one occurred does not affect the chance the other occurs."
+   },
+   {
+    "id": "openstax-ex-3-8",
+    "title": "Introductory Statistics",
+    "locator": "Section 3.2, Page 175",
+    "excerpt": "P(C AND D) = 0 because you cannot have an odd and even face at the same time. Therefore, C and D are mutually exclusive events."
+   },
+   {
+    "id": "openstax-ex-3-10",
+    "title": "Introductory Statistics",
+    "locator": "Section 3.2, Page 177",
+    "excerpt": "Yes, because P(C|D) = P(C). b. No, because P(C AND D) is not equal to zero."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "concept-overview",
+    "title": "Understanding the Conceptual Difference",
+    "sourceRefs": [
+     "openstax-ind-def",
+     "openstax-ex-3-8"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Independent events mean that knowing one event happened gives you no new information about the chance of the other.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For independent events, ",
+        "highlight": false
+       },
+       {
+        "text": "one event does not affect the probability",
+        "highlight": true
+       },
+       {
+        "text": " of the other event.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Mutually exclusive events cannot happen at the same time. If one occurs, the other is impossible.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For mutually exclusive events, ",
+        "highlight": false
+       },
+       {
+        "text": "the joint probability is zero",
+        "highlight": true
+       },
+       {
+        "text": " because they cannot overlap.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mathematical-tests",
+    "title": "Mathematical Formulas for Each Concept",
+    "sourceRefs": [
+     "openstax-ex-3-10",
+     "openstax-ind-def"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To test if two events are independent, check whether the joint probability equals the product of their individual probabilities.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = P(A)P(B)",
+      "note": "Condition for Independence"
+     },
+     {
+      "narration": "Alternatively, two events are independent if the conditional probability of A given B equals the probability of A.",
+      "durationMs": 5000,
+      "latex": "P(A|B) = P(A)",
+      "note": "Alternative Independence Test"
+     },
+     {
+      "narration": "To test if two events are mutually exclusive, check if the probability of both happening together is zero.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = 0",
+      "note": "Condition for Mutually Exclusive Events"
+     }
+    ]
+   },
+   {
+    "id": "concept-practice",
+    "title": "Practice Question",
+    "sourceRefs": [
+     "openstax-ex-3-10"
+    ],
+    "type": "practice",
+    "prompt": "Suppose events C and D have P(C) = 0.75, P(D) = 0.30, and P(C AND D) = 0.225. Which statement is true about C and D?",
+    "choices": [
+     {
+      "text": "They are independent and mutually exclusive.",
+      "feedback": "Incorrect. They cannot be mutually exclusive because P(C AND D) = 0.225, which is not zero."
+     },
+     {
+      "text": "They are independent, but not mutually exclusive.",
+      "feedback": "Correct! P(C AND D) = 0.225 equals P(C) times P(D), making them independent. Since P(C AND D) is not zero, they are not mutually exclusive."
+     },
+     {
+      "text": "They are mutually exclusive, but not independent.",
+      "feedback": "Incorrect. For events to be mutually exclusive, P(C AND D) must equal zero."
+     },
+     {
+      "text": "They are neither independent nor mutually exclusive.",
+      "feedback": "Incorrect. Multiplying P(C) by P(D) yields 0.75 times 0.30 = 0.225, which equals P(C AND D), so they are independent."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Check if P(C AND D) equals P(C) times P(D) to test independence, and check if P(C AND D) equals zero for mutual exclusivity.",
+      "durationMs": 6000
+     }
+    ]
+   }
+  ]
+ }
+}

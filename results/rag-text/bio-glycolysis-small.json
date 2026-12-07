@@ -1,0 +1,210 @@
+{
+ "case": "bio-glycolysis",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 3,
+ "retrieval": {
+  "pages": [
+   1,
+   2,
+   0
+  ],
+  "scores": [
+   0.682,
+   0.638,
+   0.552
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.48,
+ "prompt_tokens": 2253,
+ "output_tokens": 3784,
+ "quotes": [
+  {
+   "id": "glycolysis-phases",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "glycolysis-net-output",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "glycolysis-location-and-definition",
+   "status": "unverified",
+   "score": 79.8,
+   "page": 0,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "The question correctly identifies 2 ATP as the net yield of ATP from one glucose molecule during glycolysis.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-glycolysis-a03c4b",
+  "title": "Understanding Glycolysis",
+  "subject": "Biology",
+  "concept": "The two phases and net yield of glycolysis",
+  "sources": [
+   {
+    "id": "glycolysis-phases",
+    "title": "Cellular Respiration",
+    "locator": "Page 2, Section 7.2",
+    "excerpt": "Glycolysis begins with an energy investment phase which requires 2 ATP to phosphorylate the starting glucose molecule. The 6-carbon intermediate is then split into 2, 3-carbon sugar molecules. In the energy recovery phase, each 3-carbon sugar is then oxidized to pyruvate with the energy transferred to form NADH and 2 ATP."
+   },
+   {
+    "id": "glycolysis-net-output",
+    "title": "Cellular Respiration",
+    "locator": "Page 3, Section 7.2",
+    "excerpt": "Both of these molecules will proceed through the second half of the pathway, and sufficient energy will be extracted to pay back the two ATP molecules used as an initial investment and produce a profit for the cell of two additional ATP molecules and two even higher-energy NADH molecules."
+   },
+   {
+    "id": "glycolysis-location-and-definition",
+    "title": "Cellular Respiration",
+    "locator": "Page 1, Section 7.2",
+    "excerpt": "Glycolysis is the first step in the breakdown of glucose to extract energy for cellular metabolism. Glycolysis takes place in the cytoplasm of both prokaryotic and eukaryotic cells. The process does not use oxygen directly and therefore is termed anaerobic."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "glycolysis-overview-explanation",
+    "title": "Overview of Glycolysis",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Glycolysis takes place in the cytoplasm of the cell and breaks down one six-carbon glucose molecule into two three-carbon pyruvate molecules without using oxygen.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Glycolysis occurs in the cytoplasm and breaks glucose into ",
+        "highlight": false
+       },
+       {
+        "text": "two three-carbon pyruvate molecules",
+        "highlight": true
+       },
+       {
+        "text": " anaerobically.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The first half is the energy investment phase, which consumes two ATP molecules to modify and split glucose into two smaller three-carbon sugars.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In the energy investment phase, the cell spends ",
+        "highlight": false
+       },
+       {
+        "text": "two ATP molecules",
+        "highlight": true
+       },
+       {
+        "text": " to phosphorylate and split the sugar.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The second half is the energy releasing phase, which oxidizes the three-carbon sugars to produce four ATP and two NADH molecules.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The energy releasing phase generates ",
+        "highlight": false
+       },
+       {
+        "text": "four ATP and two NADH",
+        "highlight": true
+       },
+       {
+        "text": " per glucose molecule.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "glycolysis-chemical-accounting",
+    "title": "Glycolysis Net Yield",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We start with one glucose molecule and invest two ATP molecules during the first phase of the pathway.",
+      "durationMs": 4500,
+      "latex": "\\text{Glucose} + 2 \\text{ ATP} \\rightarrow 2 \\text{ G3P} + 2 \\text{ ADP}",
+      "note": "Energy Investment Phase"
+     },
+     {
+      "narration": "The two intermediate sugars are oxidized in the second phase, producing four ATP and two NADH molecules.",
+      "durationMs": 5000,
+      "latex": "2 \\text{ G3P} + 2 \\text{ NAD}^+ + 4 \\text{ ADP} + 2 \\text{ P}_i \\rightarrow 2 \\text{ Pyruvate} + 2 \\text{ NADH} + 4 \\text{ ATP}",
+      "note": "Energy Releasing Phase"
+     },
+     {
+      "narration": "Subtracting the initial investment of two ATP gives a net yield of two ATP, two NADH, and two pyruvate molecules.",
+      "durationMs": 5000,
+      "latex": "\\text{Net Equation: Glucose} + 2 \\text{ NAD}^+ + 2 \\text{ ADP} + 2 \\text{ P}_i \\rightarrow 2 \\text{ Pyruvate} + 2 \\text{ NADH} + 2 \\text{ ATP}",
+      "note": "Overall Net Yield"
+     }
+    ]
+   },
+   {
+    "id": "glycolysis-practice-question",
+    "title": "Test Your Knowledge",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "What is the net gain of ATP molecules produced from one molecule of glucose during glycolysis?",
+    "choices": [
+     {
+      "text": "4 ATP",
+      "feedback": "Incorrect. Although 4 ATP are produced in the second phase, 2 ATP were used in the first phase, making the net yield lower."
+     },
+     {
+      "text": "2 ATP",
+      "feedback": "Correct! Investing 2 ATP and producing 4 ATP results in a net gain of 2 ATP for the cell."
+     },
+     {
+      "text": "0 ATP",
+      "feedback": "Incorrect. Glycolysis provides a net energy gain for cellular processes."
+     },
+     {
+      "text": "36 ATP",
+      "feedback": "Incorrect. This is closer to the total energy yield from complete cellular respiration, not just glycolysis alone."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Subtract the ATP invested in the first phase from the total ATP produced in the second phase.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

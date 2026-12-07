@@ -1,0 +1,179 @@
+{
+ "case": "calc-limit-laws",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 15,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.45,
+ "prompt_tokens": 8398,
+ "output_tokens": 3909,
+ "quotes": [
+  {
+   "id": "theorem-limit-laws",
+   "status": "unverified",
+   "score": 84.2,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "example-limit-laws",
+   "status": "unverified",
+   "score": 78.3,
+   "page": 0,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "The Constant Multiple Law correctly describes moving a constant factor outside of a limit.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-using-limit-laws-0d09d5",
+  "title": "Evaluating Limits Using Limit Laws",
+  "subject": "Calculus",
+  "concept": "How limit laws allow step-by-step evaluation of algebraic limits",
+  "sources": [
+   {
+    "id": "theorem-limit-laws",
+    "title": "2.3 The Limit Laws",
+    "locator": "Page 141, Theorem 2.5",
+    "excerpt": "Let f(x) and g(x) be defined for all x != a over some open interval containing a. Assume that lim_{x->a} f(x) = L and lim_{x->a} g(x) = M. Let c be a constant."
+   },
+   {
+    "id": "example-limit-laws",
+    "title": "2.3 The Limit Laws",
+    "locator": "Page 141, Example 2.14",
+    "excerpt": "Use the limit laws to evaluate lim_{x->-3} (4x + 2). Solution: lim_{x->-3}(4x+2) = lim_{x->-3} 4x + lim_{x->-3} 2 = 4 lim_{x->-3} x + lim_{x->-3} 2 = 4(-3) + 2 = -10."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-limit-laws",
+    "title": "How Limit Laws Work",
+    "sourceRefs": [
+     "theorem-limit-laws"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to evaluate complicated limits by breaking them down into simpler component limits.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws allow us to evaluate complicated limits by ",
+        "highlight": false
+       },
+       {
+        "text": "breaking them down into simpler component limits",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Instead of computing the limit of an entire function at once, we apply rules for addition, multiplication, and constants to evaluate each piece.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "We apply individual algebraic rules to ",
+        "highlight": false
+       },
+       {
+        "text": "evaluate each basic piece individually",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "example-equation-steps",
+    "title": "Step-by-Step Limit Evaluation",
+    "sourceRefs": [
+     "example-limit-laws"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us evaluate the limit of 4x plus 2 as x approaches negative 3.",
+      "durationMs": 4000,
+      "latex": "\\lim_{x \\to -3} (4x + 2)",
+      "note": "Original limit"
+     },
+     {
+      "narration": "First, we split the sum into two separate limits using the sum law.",
+      "durationMs": 4500,
+      "latex": "= \\lim_{x \\to -3} 4x + \\lim_{x \\to -3} 2",
+      "note": "Apply Sum Law"
+     },
+     {
+      "narration": "Next, we factor out the constant 4 using the constant multiple law.",
+      "durationMs": 4500,
+      "latex": "= 4 \\lim_{x \\to -3} x + \\lim_{x \\to -3} 2",
+      "note": "Apply Constant Multiple Law"
+     },
+     {
+      "narration": "Finally, we evaluate the basic limits to get 4 times negative 3 plus 2, which equals negative 10.",
+      "durationMs": 5000,
+      "latex": "= 4(-3) + 2 = -10",
+      "note": "Evaluate basic limit results"
+     }
+    ]
+   },
+   {
+    "id": "practice-limit-law",
+    "title": "Test Your Understanding",
+    "sourceRefs": [
+     "theorem-limit-laws"
+    ],
+    "type": "practice",
+    "prompt": "Which limit law justifies moving a constant coefficient outside of a limit, such as converting lim(c * f(x)) to c * lim(f(x))?",
+    "choices": [
+     {
+      "text": "Sum Law",
+      "feedback": "Incorrect. The sum law splits a limit of a sum into a sum of limits."
+     },
+     {
+      "text": "Constant Multiple Law",
+      "feedback": "Correct! The constant multiple law allows a constant factor to be pulled out in front of the limit operator."
+     },
+     {
+      "text": "Product Law",
+      "feedback": "Incorrect. The product law applies to the product of two variable functions."
+     },
+     {
+      "text": "Power Law",
+      "feedback": "Incorrect. The power law is used when raising a function to an exponent."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider which rule explicitly deals with multiplying a function by a fixed constant number.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

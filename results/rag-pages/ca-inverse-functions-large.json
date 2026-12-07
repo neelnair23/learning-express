@@ -1,0 +1,218 @@
+{
+ "case": "ca-inverse-functions",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   61,
+   59,
+   55,
+   64,
+   58
+  ],
+  "scores": [
+   0.618,
+   0.593,
+   0.579,
+   0.561,
+   0.543
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.14,
+ "prompt_tokens": 3205,
+ "output_tokens": 3770,
+ "quotes": [
+  {
+   "id": "testing-inverse-composition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  },
+  {
+   "id": "finding-inverse-algebraically",
+   "status": "unverified",
+   "score": 67.5,
+   "page": 60,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) correctly identifies the requirement that composing inverse functions in both orders must yield x, and it is the only correct choice.",
+  "errors": [
+   "Equal functions are not inverse functions unless f(x) = x."
+  ]
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-verifying-inverse-functions-baf09b",
+  "title": "Finding and Verifying Inverse Functions",
+  "subject": "Algebra",
+  "concept": "Finding the inverse of a function algebraically and verifying it using composition",
+  "sources": [
+   {
+    "id": "testing-inverse-composition",
+    "title": "Inverse Functions",
+    "locator": "Page 290, How To",
+    "excerpt": "Determine whether f(g(x)) = x or g(f(x)) = x. If both statements are true, then g = f^-1 and f = g^-1."
+   },
+   {
+    "id": "finding-inverse-algebraically",
+    "title": "Inverse Functions",
+    "locator": "Page 296, Example 8",
+    "excerpt": "Set up an equation y = f(x), solve for x in terms of y, then swap variables to express the inverse function."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "overview-inverse-steps",
+    "title": "Two-Step Process: Find and Verify",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To find an inverse algebraically, replace f of x with y, isolate x, and swap the variables x and y.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To find an inverse function algebraically, replace f(x) with y, solve the equation for x, and then ",
+        "highlight": false
+       },
+       {
+        "text": "swap the variables x and y",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To verify that your candidate inverse is correct, compose the original function with its inverse to ensure it simplifies to x.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To verify that your candidate inverse is correct, test whether ",
+        "highlight": false
+       },
+       {
+        "text": "f(f^-1(x)) = x",
+        "highlight": true
+       },
+       {
+        "text": " for all valid inputs.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "find-inverse-algebraically",
+    "title": "Finding the Inverse of a Function",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us find the inverse of f(x) = 3x - 5. Start by replacing f(x) with y.",
+      "durationMs": 4500,
+      "latex": "y = 3x - 5",
+      "note": "Set y equal to f(x)"
+     },
+     {
+      "narration": "Next, isolate x by adding 5 to both sides of the equation.",
+      "durationMs": 4000,
+      "latex": "y + 5 = 3x",
+      "note": "Add 5 to both sides"
+     },
+     {
+      "narration": "Divide both sides by 3 to solve completely for x.",
+      "durationMs": 4000,
+      "latex": "x = \\frac{y + 5}{3}",
+      "note": "Divide by 3"
+     },
+     {
+      "narration": "Finally, swap x and y to write the inverse function in standard inverse notation.",
+      "durationMs": 4500,
+      "latex": "f^{-1}(x) = \\frac{x + 5}{3}",
+      "note": "Swap x and y to state the inverse"
+     }
+    ]
+   },
+   {
+    "id": "verify-inverse-composition",
+    "title": "Verifying using Composition",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Now we verify our answer by substituting the inverse function into the original function f.",
+      "durationMs": 5000,
+      "latex": "f(f^{-1}(x)) = 3\\left(\\frac{x + 5}{3}\\right) - 5",
+      "note": "Substitute f^{-1}(x) into f(x)"
+     },
+     {
+      "narration": "The factor of 3 in the numerator and denominator cancel out.",
+      "durationMs": 4000,
+      "latex": "f(f^{-1}(x)) = (x + 5) - 5",
+      "note": "Simplify multiplication"
+     },
+     {
+      "narration": "Subtracting 5 leaves us with x, confirming that our inverse function is correct.",
+      "durationMs": 4500,
+      "latex": "f(f^{-1}(x)) = x",
+      "note": "Result is x, so the inverse is verified"
+     }
+    ]
+   },
+   {
+    "id": "inverse-practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which algebraic condition proves that g(x) is the inverse of f(x)?",
+    "choices": [
+     {
+      "text": "f(x) + g(x) = 0",
+      "feedback": "Incorrect. Adding a function and its inverse does not equal 0; that defines an additive inverse."
+     },
+     {
+      "text": "f(g(x)) = x and g(f(x)) = x",
+      "feedback": "Correct! Two functions are inverses if and only if composing them in either order simplifies to x."
+     },
+     {
+      "text": "f(x) * g(x) = 1",
+      "feedback": "Incorrect. Multiplication equaling 1 means g(x) is the reciprocal of f(x), not its inverse function."
+     },
+     {
+      "text": "f(x) = g(x)",
+      "feedback": "Incorrect. Equal functions are not inverse functions unless f(x) = x."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall what operation undoes an output when one function is applied directly after another.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

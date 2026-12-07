@@ -1,0 +1,207 @@
+{
+ "case": "stats-binomial",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   82,
+   60,
+   85,
+   63
+  ],
+  "scores": [
+   0.567,
+   0.566,
+   0.473,
+   0.457,
+   0.45
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.16,
+ "prompt_tokens": 3202,
+ "output_tokens": 4091,
+ "quotes": [
+  {
+   "id": "binomial-conditions",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  },
+  {
+   "id": "binomial-formula",
+   "status": "unverified",
+   "score": 87.6,
+   "page": 81,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correctly marked because there are 10 questions (n = 10) and a 1 in 4 chance of guessing correctly (p = 0.25).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-binomial-distributions-d30852",
+  "title": "Understanding Binomial Distributions",
+  "subject": "Statistics",
+  "concept": "Identifying binomial experiments and calculating exact binomial probabilities",
+  "sources": [
+   {
+    "id": "binomial-conditions",
+    "title": "Binomial Distribution",
+    "locator": "Page 1, Section 4.3",
+    "excerpt": "There are three characteristics of a binomial experiment. 1. There are a fixed number of trials. Think of trials as repetitions of an experiment. The letter n denotes the number of trials. 2. There are only two possible outcomes, called 'success' and 'failure,' for each trial."
+   },
+   {
+    "id": "binomial-formula",
+    "title": "Key Terms",
+    "locator": "Page 4, Key Terms",
+    "excerpt": "The notation is: X ~ B(n, p). The mean is μ = np and the standard deviation is σ = sqrt(npq). The probability of exactly x successes in n trials is P(X = x) = (n choose x) * p^x * q^(n-x)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-explanation",
+    "title": "Characteristics of a Binomial Experiment",
+    "sourceRefs": [
+     "binomial-conditions"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "An experiment is binomial if it consists of a fixed number of independent trials under identical conditions.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "An experiment is binomial if it has a ",
+        "highlight": false
+       },
+       {
+        "text": "fixed number of independent trials",
+        "highlight": true
+       },
+       {
+        "text": " under identical conditions.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Each trial must have exactly two outcomes, labeled success with probability p and failure with probability q.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Each trial has only two outcomes: ",
+        "highlight": false
+       },
+       {
+        "text": "success p and failure q",
+        "highlight": true
+       },
+       {
+        "text": ", where p plus q equals 1.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The random variable X counts total successes in n trials, denoted as X follows B of n, p.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The random variable X represents total successes, written as ",
+        "highlight": false
+       },
+       {
+        "text": "X ~ B(n, p)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-formula",
+    "title": "Calculating Binomial Probabilities",
+    "sourceRefs": [
+     "binomial-formula"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To find the probability of getting exactly x successes, we use the binomial probability formula.",
+      "durationMs": 5000,
+      "latex": "P(X = x) = \\binom{n}{x} p^x q^{n - x}",
+      "note": "Binomial Probability Formula"
+     },
+     {
+      "narration": "Identify the trial parameters n, p, and q, along with the desired number of successes x.",
+      "durationMs": 5000,
+      "latex": "n = 20, \\quad p = 0.55, \\quad q = 0.45",
+      "note": "Define parameters"
+     },
+     {
+      "narration": "Substitute these values into the formula to compute the exact probability of 15 successes.",
+      "durationMs": 5000,
+      "latex": "P(X = 15) = \\binom{20}{15} (0.55)^{15} (0.45)^{5}",
+      "note": "Substitute and solve"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Practice Binomial Parameters",
+    "sourceRefs": [
+     "binomial-conditions"
+    ],
+    "type": "practice",
+    "prompt": "Suppose a student takes a 10-question multiple-choice quiz where each question has 4 options and 1 correct answer. If they guess randomly on every question, what are the parameters n and p for the binomial distribution X ~ B(n, p)?",
+    "choices": [
+     {
+      "text": "n = 10, p = 0.25",
+      "feedback": "Correct! There are 10 independent question trials (n = 10), and guessing 1 out of 4 choices gives a success probability p = 0.25."
+     },
+     {
+      "text": "n = 10, p = 0.75",
+      "feedback": "Incorrect. 0.75 is the failure probability q (guessing wrong), not the success probability p."
+     },
+     {
+      "text": "n = 4, p = 0.10",
+      "feedback": "Incorrect. The number of trials n is 10 (the total questions), not 4 (the answer choices per question)."
+     },
+     {
+      "text": "n = 10, p = 4.00",
+      "feedback": "Incorrect. Probabilities must always be between 0 and 1."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the fixed number of trials n and the probability of getting a correct answer on a single trial p.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

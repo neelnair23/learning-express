@@ -1,0 +1,203 @@
+{
+ "case": "calc-chain-rule",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 9,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 38.16,
+ "prompt_tokens": 5281,
+ "output_tokens": 4705,
+ "quotes": [
+  {
+   "id": "chain-rule-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "problem-solving-strategy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "chain-rule-example",
+   "status": "unverified",
+   "score": 88.1,
+   "page": 2,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because the derivative of (3x^2 + 1)^4 is 4(3x^2 + 1)^3 multiplied by 6x, which equals 24x(3x^2 + 1)^3, and none of the other choices are correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "applying-the-chain-rule-e3d46c",
+  "title": "Applying the Chain Rule",
+  "subject": "Calculus",
+  "concept": "Differentiating composite functions using the chain rule",
+  "sources": [
+   {
+    "id": "chain-rule-def",
+    "title": "The Chain Rule",
+    "locator": "Page 251, Section 3.6",
+    "excerpt": "Let f and g be functions. For all x in the domain of g for which g is differentiable at x and f is differentiable at g(x), the derivative of the composite function h(x) = (f o g)(x) = f(g(x)) is given by h'(x) = f'(g(x)) g'(x)."
+   },
+   {
+    "id": "problem-solving-strategy",
+    "title": "Problem-Solving Strategy: Applying the Chain Rule",
+    "locator": "Page 251, Section 3.6",
+    "excerpt": "1. To differentiate h(x) = f(g(x)), begin by identifying f(x) and g(x). 2. Find f'(x) and evaluate it at g(x) to obtain f'(g(x)). 3. Find g'(x). 4. Write h'(x) = f'(g(x)) · g'(x)."
+   },
+   {
+    "id": "chain-rule-example",
+    "title": "Using the Chain Rule on a Cosine Function",
+    "locator": "Page 253, Section 3.6",
+    "excerpt": "Let g(x) = 5x^2. Then g'(x) = 10x. Using the result from the previous example, h'(x) = -sin(5x^2) · 10x = -10x sin(5x^2)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-explanation",
+    "title": "Understanding Composite Functions and the Chain Rule",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A composite function nests an inner function inside an outer function. To differentiate it, we must account for how both layers change.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A composite function nests an ",
+        "highlight": false
+       },
+       {
+        "text": "inner function inside an outer function",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The Chain Rule states that the derivative of a composite function is the derivative of the outer function evaluated at the inner function, multiplied by the derivative of the inner function.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Multiply the outer derivative by the ",
+        "highlight": false
+       },
+       {
+        "text": "derivative of the inner function",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "A common mistake is evaluating the outer derivative at the inner derivative. Always keep the original inner function inside the outer derivative.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Never evaluate the outer derivative at the ",
+        "highlight": false
+       },
+       {
+        "text": "derivative of the inner function",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-equations",
+    "title": "Step-by-Step Chain Rule Calculation",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us differentiate h of x equals cosine of five x squared.",
+      "durationMs": 4000,
+      "latex": "h(x) = \\cos(5x^2)",
+      "note": "Outer function f(u) = cos(u), inner function g(x) = 5x^2"
+     },
+     {
+      "narration": "First, take the derivative of the outer cosine function to get negative sine, keeping five x squared as the input.",
+      "durationMs": 5000,
+      "latex": "f'(g(x)) = -\\sin(5x^2)",
+      "note": "Derivative of cos(u) is -sin(u), evaluated at u = 5x^2"
+     },
+     {
+      "narration": "Next, find the derivative of the inner function five x squared using the power rule.",
+      "durationMs": 4000,
+      "latex": "g'(x) = 10x",
+      "note": "Derivative of 5x^2 is 10x"
+     },
+     {
+      "narration": "Finally, multiply the outer derivative by the inner derivative to get negative ten x sine of five x squared.",
+      "durationMs": 5000,
+      "latex": "h'(x) = -\\sin(5x^2) \\cdot 10x = -10x \\sin(5x^2)",
+      "note": "Combine f'(g(x)) and g'(x)"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Find the derivative of h(x) = (3x^2 + 1)^4.",
+    "choices": [
+     {
+      "text": "24x (3x^2 + 1)^3",
+      "feedback": "Correct! The derivative of the outer function is 4(3x^2 + 1)^3, and the derivative of the inner function is 6x. Multiplying them gives 24x(3x^2 + 1)^3."
+     },
+     {
+      "text": "4(3x^2 + 1)^3",
+      "feedback": "Incorrect. You differentiated the outer power function but forgot to multiply by the derivative of the inner function, which is 6x."
+     },
+     {
+      "text": "24x (6x)^3",
+      "feedback": "Incorrect. Remember never to evaluate the outer derivative at the derivative of the inner function. Keep (3x^2 + 1) inside."
+     },
+     {
+      "text": "12x (3x^2 + 1)^4",
+      "feedback": "Incorrect. Don't forget to decrease the exponent of the outer function from 4 to 3 when applying the power rule."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the outer function as raising to the fourth power and the inner function as three x squared plus one.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

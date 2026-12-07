@@ -1,0 +1,203 @@
+{
+ "case": "stats-binomial",
+ "size": "small",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 5,
+ "retrieval": {
+  "pages": [
+   0,
+   2,
+   1,
+   3,
+   4
+  ],
+  "scores": [
+   0.567,
+   0.473,
+   0.407,
+   0.406,
+   0.394
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.31,
+ "prompt_tokens": 3202,
+ "output_tokens": 3643,
+ "quotes": [
+  {
+   "id": "binomial-criteria",
+   "status": "unverified",
+   "score": 68.5,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "binomial-notation",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "binomial-formulas",
+   "status": "verified",
+   "score": 94.6,
+   "page": 0,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) accurately describes why the situation is a binomial experiment by correctly identifying the fixed number of independent trials, binary outcomes, and constant probability of success.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-binomial-distributions-7b7667",
+  "title": "Understanding Binomial Distributions",
+  "subject": "Statistics",
+  "concept": "Identifying binomial experiments and using their parameters",
+  "sources": [
+   {
+    "id": "binomial-criteria",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 1",
+    "excerpt": "There are three characteristics of a binomial experiment. 1. There are a fixed number of trials. 2. There are only two possible outcomes, called 'success' and 'failure'. 3. The n trials are independent and are repeated using identical conditions."
+   },
+   {
+    "id": "binomial-notation",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 3",
+    "excerpt": "Notation for the Binomial: B = Binomial Probability Distribution Function. X ~ B(n, p). Read this as 'X is a random variable with a binomial distribution.' The parameters are n and p."
+   },
+   {
+    "id": "binomial-formulas",
+    "title": "4.3 Binomial Distribution",
+    "locator": "Page 1",
+    "excerpt": "The mean, μ, and variance, σ^2, for the binomial probability distribution are μ = np and σ^2 = npq. The standard deviation, σ, is then σ = sqrt(npq)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-conditions",
+    "title": "Characteristics of a Binomial Experiment",
+    "sourceRefs": [
+     "binomial-criteria"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A binomial experiment requires a fixed number of independent trials, with only two possible outcomes for each trial: success or failure.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A binomial experiment requires a fixed number of independent trials with ",
+        "highlight": false
+       },
+       {
+        "text": "two possible outcomes",
+        "highlight": true
+       },
+       {
+        "text": " (success or failure) per trial.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The probability of success, p, remains constant across all trials, while the probability of failure is q, which equals 1 minus p.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The success probability p remains ",
+        "highlight": false
+       },
+       {
+        "text": "constant for every trial",
+        "highlight": true
+       },
+       {
+        "text": ", and failure probability is q = 1 - p.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-formulas",
+    "title": "Binomial Notation and Parameters",
+    "sourceRefs": [
+     "binomial-notation",
+     "binomial-formulas"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We write that a random variable X follows a binomial distribution with n trials and success probability p.",
+      "durationMs": 4500,
+      "latex": "X \\sim B(n, p)",
+      "note": "X counts total successes in n independent trials"
+     },
+     {
+      "narration": "The mean or expected value of X is calculated by multiplying the number of trials n by the success probability p.",
+      "durationMs": 4000,
+      "latex": "\\mu = n p",
+      "note": "Mean of a binomial distribution"
+     },
+     {
+      "narration": "The standard deviation measures spread and is equal to the square root of n times p times q.",
+      "durationMs": 4500,
+      "latex": "\\sigma = \\sqrt{n p q}",
+      "note": "Standard deviation where q = 1 - p"
+     }
+    ]
+   },
+   {
+    "id": "practice-identifying-binomial",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "binomial-criteria"
+    ],
+    "type": "practice",
+    "prompt": "A student randomly guesses on all 20 questions of a multiple-choice quiz. Each question has 4 options with 1 correct answer. Why does this situation represent a binomial experiment?",
+    "choices": [
+     {
+      "text": "There are n = 20 fixed independent trials, 2 outcomes per trial (correct/incorrect), and constant success probability p = 0.25.",
+      "feedback": "Correct! The number of trials is fixed at 20, outcomes are binary (correct or wrong), and p = 1/4 = 0.25 for every question."
+     },
+     {
+      "text": "The probability of guessing correctly increases as more questions are answered.",
+      "feedback": "Incorrect. Random guessing on identical questions keeps the success probability constant at 0.25 for every trial."
+     },
+     {
+      "text": "Because there are 4 options per question, there are 4 distinct outcomes per trial.",
+      "feedback": "Incorrect. Even though each question has 4 choices, the trial outcome is classified into just 2 categories: success (correct) or failure (incorrect)."
+     },
+     {
+      "text": "The total number of trials n varies based on how many questions the student answers correctly.",
+      "feedback": "Incorrect. The total number of trials n is fixed ahead of time at 20 questions."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Check whether the number of questions is fixed, if each question yields a success or failure, and whether the probability of guessing correctly stays constant.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

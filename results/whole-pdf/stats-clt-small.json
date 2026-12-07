@@ -1,0 +1,226 @@
+{
+ "case": "stats-clt",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 4,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 16.5,
+ "prompt_tokens": 2679,
+ "output_tokens": 4193,
+ "quotes": [
+  {
+   "id": "clt-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "clt-formula",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "standard-error",
+   "status": "unverified",
+   "score": 78.8,
+   "page": 1,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correct because the standard error is calculated as 15 divided by the square root of 25, which equals 3.",
+  "errors": [
+   "The mean of the sample means remains approximately the same."
+  ]
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-central-limit-theorem-for-sample-means-8596ab",
+  "title": "The Central Limit Theorem for Sample Means",
+  "subject": "Statistics",
+  "concept": "Central Limit Theorem for Sample Means",
+  "sources": [
+   {
+    "id": "clt-definition",
+    "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+    "locator": "Page 366",
+    "excerpt": "The central limit theorem for sample means says that if you repeatedly draw samples of a given size (such as repeatedly rolling ten dice) and calculate their means, those means tend to follow a normal distribution (the sampling distribution)."
+   },
+   {
+    "id": "clt-formula",
+    "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+    "locator": "Page 366",
+    "excerpt": "If you draw random samples of size n, then as n increases, the random variable which consists of sample means, tends to be normally distributed"
+   },
+   {
+    "id": "standard-error",
+    "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+    "locator": "Page 367",
+    "excerpt": "\\sigma_{\\bar{X}} = \\frac{\\sigma_X}{\\sqrt{n}} = standard deviation of \\bar{X} and is called the standard error of the mean."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "clt-intro",
+    "title": "The Central Limit Theorem Concept",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When you repeatedly draw random samples of size n and calculate their sample means, those means form their own distribution.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Repeatedly calculating sample means creates the ",
+        "highlight": false
+       },
+       {
+        "text": "sampling distribution of the mean",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "As the sample size n increases, the distribution of sample means approaches a normal distribution, even if the population distribution is unknown or non-normal.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Regardless of the original shape, sample means tend toward a ",
+        "highlight": false
+       },
+       {
+        "text": "normal distribution",
+        "highlight": true
+       },
+       {
+        "text": " as sample size increases.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clt-formulas",
+    "title": "Sampling Distribution Parameters",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The average of the sample means equals the mean of the original population.",
+      "durationMs": 4500,
+      "latex": "\\mu_{\\bar{X}} = \\mu_X",
+      "note": "Mean of sample means equals population mean"
+     },
+     {
+      "narration": "The standard deviation of the sample means is called the standard error of the mean.",
+      "durationMs": 5000,
+      "latex": "\\sigma_{\\bar{X}} = \\frac{\\sigma_X}{\\sqrt{n}}",
+      "note": "Standard error of the mean"
+     },
+     {
+      "narration": "Thus, the sampling distribution of X-bar is normally distributed with mean mu and standard error sigma divided by square root of n.",
+      "durationMs": 6000,
+      "latex": "\\bar{X} \\sim N\\left(\\mu_X, \\frac{\\sigma_X}{\\sqrt{n}}\\right)",
+      "note": "Sampling distribution formula"
+     }
+    ]
+   },
+   {
+    "id": "clt-effects",
+    "title": "Effects of Sample Size",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "As the sample size increases, the center of the sample mean distribution stays aligned with the original population mean.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": " The mean of the sample means ",
+        "highlight": false
+       },
+       {
+        "text": "remains approximately the same",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because we divide the standard deviation by the square root of n, larger samples lead to smaller standard errors, making the graph narrower.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": " The spread gets smaller, making the graph appear ",
+        "highlight": false
+       },
+       {
+        "text": "steeper and thinner",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clt-quiz",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "If a population has a mean of 90 and a standard deviation of 15, what is the standard error of the sample mean for samples of size n = 25?",
+    "choices": [
+     {
+      "text": "15",
+      "feedback": "Incorrect. 15 is the population standard deviation sigma, not the standard error."
+     },
+     {
+      "text": "3",
+      "feedback": "Correct! The standard error is sigma divided by sqrt(n), which is 15 / sqrt(25) = 15 / 5 = 3."
+     },
+     {
+      "text": "0.6",
+      "feedback": "Incorrect. You divided 15 by 25 directly instead of dividing by the square root of 25."
+     },
+     {
+      "text": "90",
+      "feedback": "Incorrect. 90 is the mean of the distribution, not its standard error."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Calculate the standard error using the formula sigma divided by the square root of sample size n.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

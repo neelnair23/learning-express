@@ -1,0 +1,218 @@
+{
+ "case": "bio-enzymes",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 49,
+ "retrieval": {
+  "pages": [
+   22,
+   23,
+   24,
+   29,
+   27,
+   42,
+   32,
+   25,
+   45,
+   8
+  ],
+  "scores": [
+   0.67,
+   0.594,
+   0.587,
+   0.564,
+   0.524,
+   0.489,
+   0.478,
+   0.475,
+   0.467,
+   0.452
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.3,
+ "prompt_tokens": 5796,
+ "output_tokens": 2745,
+ "quotes": [
+  {
+   "id": "enzymes-lower-activation-energy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 22,
+   "on_gold": true
+  },
+  {
+   "id": "induced-fit-model",
+   "status": "verified",
+   "score": 100.0,
+   "page": 23,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (B) is the uniquely correct answer as enzymes accelerate reactions by lowering the activation energy required to reach the transition state.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-enzymes-speed-up-chemical-reactions-2f663a",
+  "title": "How Enzymes Speed Up Chemical Reactions",
+  "subject": "Biology",
+  "concept": "Enzymes accelerate chemical reactions by lowering activation energy through induced fit without altering ΔG",
+  "sources": [
+   {
+    "id": "enzymes-lower-activation-energy",
+    "title": "Metabolism",
+    "locator": "Page 2, Section 6.5",
+    "excerpt": "Enzymes do this by binding to the reactant molecules, and holding them in such a way as to make the chemical bond-breaking and bond-forming processes take place more readily. It is important to remember that enzymes do not change the reaction's ΔG."
+   },
+   {
+    "id": "induced-fit-model",
+    "title": "Metabolism",
+    "locator": "Page 3, Section 6.5",
+    "excerpt": "As the enzyme and substrate come together, their interaction causes a mild shift in the enzyme's structure that confirms an ideal binding arrangement between the enzyme and the substrate's transition state."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "lowering-activation-energy",
+    "title": "Lowering Activation Energy",
+    "sourceRefs": [
+     "enzymes-lower-activation-energy"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Enzymes act as biological catalysts that speed up chemical reactions inside living cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Enzymes speed up reactions by lowering the ",
+        "highlight": false
+       },
+       {
+        "text": "activation energy barrier",
+        "highlight": true
+       },
+       {
+        "text": " required for a reaction to start.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Importantly, enzymes lower the energy required to reach the transition state without changing the overall free energy of reactants or products.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Enzymes accelerate reactions without altering the reaction's ",
+        "highlight": false
+       },
+       {
+        "text": "overall free energy change (ΔG)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "induced-fit-mechanism",
+    "title": "The Induced Fit Model",
+    "sourceRefs": [
+     "induced-fit-model"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When a substrate binds to an enzyme's active site, the enzyme alters its shape slightly to achieve an optimal fit.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "This dynamic binding interaction is known as the ",
+        "highlight": false
+       },
+       {
+        "text": "induced fit model",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "By contorting substrate bonds into the high-energy transition state, the active site makes bond-breaking and bond-forming easier.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The enzyme contorts the substrate into its ",
+        "highlight": false
+       },
+       {
+        "text": "transition state",
+        "highlight": true
+       },
+       {
+        "text": ", significantly increasing reaction rate.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "enzymes-lower-activation-energy",
+     "induced-fit-model"
+    ],
+    "type": "practice",
+    "prompt": "How do enzymes increase the rate of a biochemical reaction?",
+    "choices": [
+     {
+      "text": "They increase the free energy of the products, changing ΔG.",
+      "feedback": "Incorrect. Enzymes do not change the free energy of reactants or products, so ΔG remains unchanged."
+     },
+     {
+      "text": "They lower the activation energy needed to reach the transition state.",
+      "feedback": "Correct! Enzymes lower activation energy by facilitating transition state formation while leaving ΔG unchanged."
+     },
+     {
+      "text": "They add heat energy directly to the reactant molecules.",
+      "feedback": "Incorrect. Enzymes catalyze reactions by lowering activation energy through binding, not by supplying heat energy."
+     },
+     {
+      "text": "They eliminate the transition state entirely from the reaction path.",
+      "feedback": "Incorrect. The transition state still occurs; enzymes simply reduce the energy required to reach it."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about how an enzyme interacts with its substrate at the active site and which energy value it modifies.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

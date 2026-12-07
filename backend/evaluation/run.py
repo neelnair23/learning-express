@@ -71,11 +71,13 @@ def run_job(case: dict, size: str, cfg: str, gen: GeminiProvider, judge: GeminiP
     result: dict[str, Any] = {
         "case": case["id"], "size": size, "config": cfg, "model": model,
         "book": case["book"], "pages": len(pages), "retrieval": inputs.info,
+        "prompt": inputs.prompt,
     }
     lesson = None
     try:
         lesson, _ = with_retries(lambda: generate_lesson(
-            rec, store, question=case["question"], notes=inputs.notes, attachments=inputs.attachments
+            rec, store, question=case["question"], notes=inputs.notes, attachments=inputs.attachments,
+            prompt=inputs.prompt,
         ))
         result["validation_errors"] = []
     except LessonGenerationFailed as exc:

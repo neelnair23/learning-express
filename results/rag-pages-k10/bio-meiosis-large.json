@@ -1,0 +1,304 @@
+{
+ "case": "bio-meiosis",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 63,
+ "retrieval": {
+  "pages": [
+   35,
+   36,
+   37,
+   29,
+   34,
+   41,
+   3,
+   6,
+   4,
+   24
+  ],
+  "scores": [
+   0.723,
+   0.716,
+   0.705,
+   0.69,
+   0.651,
+   0.642,
+   0.605,
+   0.604,
+   0.602,
+   0.59
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 27.55,
+ "prompt_tokens": 5795,
+ "output_tokens": 5508,
+ "quotes": [
+  {
+   "id": "mitosis-vs-meiosis-overview",
+   "status": "unverified",
+   "score": 83.7,
+   "page": 34,
+   "on_gold": false
+  },
+  {
+   "id": "meiosis-reduction-division",
+   "status": "verified",
+   "score": 100.0,
+   "page": 36,
+   "on_gold": true
+  },
+  {
+   "id": "meiosis-unique-events",
+   "status": "verified",
+   "score": 100.0,
+   "page": 36,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is correctly marked as the only process listed that uniquely occurs during prophase I of meiosis.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "comparing-meiosis-and-mitosis-3802aa",
+  "title": "Comparing Meiosis and Mitosis",
+  "subject": "Biology",
+  "concept": "Key differences between meiotic and mitotic cell division",
+  "sources": [
+   {
+    "id": "mitosis-vs-meiosis-overview",
+    "title": "Comparing Meiosis and Mitosis",
+    "locator": "Page 299, Section 11.1",
+    "excerpt": "Mitosis is a single nuclear division that results in two nuclei that are usually partitioned into two new cells. The nuclei resulting from a mitotic division are genetically identical to the original nucleus. In contrast, meiosis consists of two nuclear divisions resulting in four nuclei..."
+   },
+   {
+    "id": "meiosis-reduction-division",
+    "title": "Comparing Meiosis and Mitosis",
+    "locator": "Page 300, Section 11.1",
+    "excerpt": "the ploidy level—the number of sets of chromosomes in each future nucleus—has been reduced from two to one. For this reason, meiosis I is referred to as a reductional division. There is no such reduction in ploidy level during mitosis."
+   },
+   {
+    "id": "meiosis-unique-events",
+    "title": "Comparing Meiosis and Mitosis",
+    "locator": "Page 300, Section 11.1",
+    "excerpt": "In meiosis I, the homologous chromosome pairs physically meet and are bound together with the synaptonemal complex. Following this, the chromosomes develop chiasmata and undergo crossover between nonsister chromatids."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "divisions-and-outcome",
+    "title": "Number of Divisions and Cell Outcomes",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis involves a single nuclear division that produces two genetically identical daughter cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis consists of a ",
+        "highlight": false
+       },
+       {
+        "text": "single nuclear division",
+        "highlight": true
+       },
+       {
+        "text": " resulting in two genetically identical daughter cells.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Meiosis, on the other hand, consists of two consecutive nuclear divisions, resulting in four daughter cells.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis involves ",
+        "highlight": false
+       },
+       {
+        "text": "two nuclear divisions",
+        "highlight": true
+       },
+       {
+        "text": " that ultimately produce four daughter cells.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "While mitosis maintains the parent cell's ploidy level, meiosis cuts the chromosome set in half.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis preserves ploidy, whereas meiosis produces ",
+        "highlight": false
+       },
+       {
+        "text": "haploid daughter cells",
+        "highlight": true
+       },
+       {
+        "text": " with only one chromosome set.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meiosis-i-unique-events",
+    "title": "Meiosis I and Genetic Diversity",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "During prophase I of meiosis, homologous chromosomes pair up and exchange genetic material through crossover.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Homologous chromosomes pair up and undergo ",
+        "highlight": false
+       },
+       {
+        "text": "crossover during prophase I",
+        "highlight": true
+       },
+       {
+        "text": ", generating novel gene combinations.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because homologous pairs separate in meiosis I, the ploidy level is halved from diploid to haploid.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis I functions as a ",
+        "highlight": false
+       },
+       {
+        "text": "reductional division",
+        "highlight": true
+       },
+       {
+        "text": " by separating homologous chromosome pairs.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In contrast, mitotic division features no chromosome pairing or crossover, keeping daughter nuclei identical.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis features ",
+        "highlight": false
+       },
+       {
+        "text": "no homologous pairing",
+        "highlight": true
+       },
+       {
+        "text": " or crossing over, maintaining exact genetic copies.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "summary-comparison",
+    "title": "Summary of Key Differences",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis produces two identical diploid cells for growth and tissue repair.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis forms identical diploid cells for ",
+        "highlight": false
+       },
+       {
+        "text": "growth and tissue maintenance",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Meiosis produces four genetically distinct haploid gametes required for sexual reproduction.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Meiosis creates four distinct ",
+        "highlight": false
+       },
+       {
+        "text": "haploid gametes",
+        "highlight": true
+       },
+       {
+        "text": " for sexual reproduction.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which of the following processes occurs uniquely during meiosis I and does not happen during mitosis?",
+    "choices": [
+     {
+      "text": "Alignment of chromosomes along the cell equator",
+      "feedback": "Incorrect. Chromosomes align along the metaphase plate in both mitosis and meiosis."
+     },
+     {
+      "text": "Synapsis of homologous chromosomes and genetic crossover",
+      "feedback": "Correct! Homologous chromosome pairing (synapsis) and crossing over occur exclusively during prophase I of meiosis."
+     },
+     {
+      "text": "Separation of sister chromatids to opposite poles",
+      "feedback": "Incorrect. Sister chromatids separate during both mitotic anaphase and meiotic anaphase II."
+     },
+     {
+      "text": "Reformation of nuclear envelopes during telophase",
+      "feedback": "Incorrect. Nuclear envelopes reform around separated chromosomes in telophase of both mitosis and meiosis."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall which event brings homologous chromosomes together to swap genetic segments.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

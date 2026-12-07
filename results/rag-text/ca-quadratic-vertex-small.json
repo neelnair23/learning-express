@@ -1,0 +1,257 @@
+{
+ "case": "ca-quadratic-vertex",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 19,
+ "retrieval": {
+  "pages": [
+   3,
+   17,
+   8,
+   4,
+   7
+  ],
+  "scores": [
+   0.713,
+   0.66,
+   0.657,
+   0.647,
+   0.64
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 25.95,
+ "prompt_tokens": 2070,
+ "output_tokens": 5135,
+ "quotes": [
+  {
+   "id": "vertex-form-def",
+   "status": "unverified",
+   "score": 89.1,
+   "page": 3,
+   "on_gold": false
+  },
+  {
+   "id": "vertex-from-general",
+   "status": "verified",
+   "score": 100.0,
+   "page": 4,
+   "on_gold": true
+  },
+  {
+   "id": "max-min-interpretation",
+   "status": "unverified",
+   "score": 74.3,
+   "page": 6,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) correctly identifies the vertex at (2, 5) as a maximum since the leading coefficient a = -1 is negative.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-interpreting-the-vertex-of-a-quadrat-8bcbb9",
+  "title": "Finding and Interpreting the Vertex of a Quadratic Function",
+  "subject": "Algebra",
+  "concept": "Finding the vertex of a quadratic function and determining if it is a maximum or minimum",
+  "sources": [
+   {
+    "id": "vertex-form-def",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 4",
+    "excerpt": "The standard form of a quadratic function is f(x)=a(x-h)^2+k. The vertex is located at (h, k)."
+   },
+   {
+    "id": "vertex-from-general",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 5",
+    "excerpt": "it is usually easier to remember that k is the output value of the function when the input is h=-b/(2a), so k=f(-b/(2a))."
+   },
+   {
+    "id": "max-min-interpretation",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 8",
+    "excerpt": "this point will inform us where the maximum or minimum value of the output occurs... If a is positive, the parabola has a minimum. If a is negative, the parabola has a maximum."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-the-vertex",
+    "title": "What is the Vertex?",
+    "sourceRefs": [
+     "vertex-form-def",
+     "max-min-interpretation"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The vertex of a parabola is its highest or lowest point, representing the maximum or minimum output value.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The vertex of a parabola represents its highest or lowest point, acting as the ",
+        "highlight": false
+       },
+       {
+        "text": "maximum or minimum value",
+        "highlight": true
+       },
+       {
+        "text": " of the function.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When a quadratic is given in vertex form, the vertex coordinates are given directly by h comma k.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When a quadratic is in vertex form, the vertex is directly given by the point ",
+        "highlight": false
+       },
+       {
+        "text": "(h, k)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In general form, calculate the horizontal coordinate using negative b over two a, then evaluate the function at h to find k.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "In general form, calculate the horizontal coordinate using ",
+        "highlight": false
+       },
+       {
+        "text": "h = -b / (2a)",
+        "highlight": true
+       },
+       {
+        "text": " and evaluate the function at h to find k.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vertex-formula-steps",
+    "title": "Finding Vertex from General Form",
+    "sourceRefs": [
+     "vertex-from-general"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start with the general form of a quadratic function, f of x equals a x squared plus b x plus c.",
+      "durationMs": 4500,
+      "latex": "f(x) = a x^2 + b x + c",
+      "note": "General form of a quadratic function"
+     },
+     {
+      "narration": "Calculate the x-coordinate of the vertex using the formula h equals negative b divided by 2 a.",
+      "durationMs": 4500,
+      "latex": "h = -\\frac{b}{2a}",
+      "note": "x-coordinate of the vertex"
+     },
+     {
+      "narration": "Substitute h back into the original function to evaluate the y-coordinate k.",
+      "durationMs": 5000,
+      "latex": "k = f(h) = f\\left(-\\frac{b}{2a}\\right)",
+      "note": "y-coordinate of the vertex"
+     }
+    ]
+   },
+   {
+    "id": "worked-example",
+    "title": "Worked Example",
+    "sourceRefs": [
+     "vertex-from-general",
+     "max-min-interpretation"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "For the function f of x equals 2 x squared minus 8 x plus 5, identify the coefficients a, b, and c.",
+      "durationMs": 4500,
+      "latex": "a = 2, \\quad b = -8, \\quad c = 5",
+      "note": "Identify coefficients"
+     },
+     {
+      "narration": "Calculate h by taking negative negative 8 over 2 times 2, which simplifies to 8 divided by 4, equaling 2.",
+      "durationMs": 5000,
+      "latex": "h = -\\frac{-8}{2(2)} = \\frac{8}{4} = 2",
+      "note": "Find x-coordinate h"
+     },
+     {
+      "narration": "Evaluate f of 2 to find k, which equals 2 times 2 squared minus 8 times 2 plus 5, yielding negative 3.",
+      "durationMs": 5500,
+      "latex": "k = f(2) = 2(2)^2 - 8(2) + 5 = -3",
+      "note": "Find y-coordinate k"
+     },
+     {
+      "narration": "Since a is positive, the parabola opens upward, making the vertex at 2 comma negative 3 a minimum.",
+      "durationMs": 5000,
+      "latex": "\\text{Vertex at } (2, -3) \\quad (\\text{Minimum value } -3)",
+      "note": "Interpret the vertex"
+     }
+    ]
+   },
+   {
+    "id": "vertex-practice-question",
+    "title": "Practice Finding the Vertex",
+    "sourceRefs": [
+     "vertex-from-general",
+     "max-min-interpretation"
+    ],
+    "type": "practice",
+    "prompt": "For the quadratic function f(x) = -x^2 + 4x + 1, what is the vertex, and does it represent a maximum or a minimum?",
+    "choices": [
+     {
+      "text": "(2, 5), which is a maximum",
+      "feedback": "Correct! h = -4 / (2 * -1) = 2, and f(2) = -(2)^2 + 4(2) + 1 = 5. Since a = -1 is negative, the vertex is a maximum."
+     },
+     {
+      "text": "(2, 5), which is a minimum",
+      "feedback": "Incorrect. While the vertex coordinates (2, 5) are correct, since a = -1 is negative, the parabola opens downward, making it a maximum."
+     },
+     {
+      "text": "(-2, -11), which is a maximum",
+      "feedback": "Incorrect. Remember that h = -b / (2a). Here b = 4 and a = -1, so h = -4 / (-2) = +2, not -2."
+     },
+     {
+      "text": "(4, 1), which is a minimum",
+      "feedback": "Incorrect. The value 4 is the coefficient b, not the vertex x-coordinate h = -b / (2a)."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Calculate the x-coordinate using negative b over two a, then evaluate the function at that x-value and check the sign of leading coefficient a.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

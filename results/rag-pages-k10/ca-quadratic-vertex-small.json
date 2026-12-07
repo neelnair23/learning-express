@@ -1,0 +1,214 @@
+{
+ "case": "ca-quadratic-vertex",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 19,
+ "retrieval": {
+  "pages": [
+   3,
+   17,
+   8,
+   4,
+   7,
+   13,
+   12,
+   11,
+   2,
+   1
+  ],
+  "scores": [
+   0.713,
+   0.66,
+   0.657,
+   0.647,
+   0.64,
+   0.62,
+   0.587,
+   0.586,
+   0.571,
+   0.547
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.14,
+ "prompt_tokens": 5806,
+ "output_tokens": 3611,
+ "quotes": [
+  {
+   "id": "vertex-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "vertex-location",
+   "status": "verified",
+   "score": 100.0,
+   "page": 4,
+   "on_gold": true
+  },
+  {
+   "id": "domain-range-vertex",
+   "status": "verified",
+   "score": 100.0,
+   "page": 7,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) correctly identifies the vertex as (2, -3) and interprets -3 as the minimum value because a = 2 > 0.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-interpreting-the-vertex-95444b",
+  "title": "Finding and Interpreting the Vertex",
+  "subject": "Algebra",
+  "concept": "Finding the vertex of a quadratic function and interpreting it as a maximum or minimum value",
+  "sources": [
+   {
+    "id": "vertex-definition",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 390, Recognizing Characteristics of Parabolas",
+    "excerpt": "One important feature of the graph is that it has an extreme point, called the vertex. If the parabola opens up, the vertex represents the lowest point on the graph, or the minimum value of the quadratic function."
+   },
+   {
+    "id": "vertex-location",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 393, Forms of Quadratic Functions",
+    "excerpt": "The standard form of a quadratic function is f(x) = a(x - h)^2 + k where a != 0. The vertex (h, k) is located at h = -b / (2a), k = f(h)."
+   },
+   {
+    "id": "domain-range-vertex",
+    "title": "5.1 Quadratic Functions",
+    "locator": "Page 396, Finding the Domain and Range of a Quadratic Function",
+    "excerpt": "Since the vertex of a parabola will be either a maximum or a minimum, the range will consist of all y-values greater than or equal to the y-coordinate at the turning point or less than or equal to the y-coordinate at the turning point"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-vertex",
+    "title": "What the Vertex Represents",
+    "sourceRefs": [
+     "vertex-definition",
+     "domain-range-vertex"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The vertex of a parabola is its turning point, representing either the highest or lowest point on the graph.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The vertex is the turning point of a parabola, marking its ",
+        "highlight": false
+       },
+       {
+        "text": "maximum or minimum value",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "If the parabola opens upward, the y-coordinate of the vertex gives the minimum value. If it opens downward, it gives the maximum value.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The y-coordinate of the vertex determines the ",
+        "highlight": false
+       },
+       {
+        "text": "bound for the range of the function",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "finding-vertex-formulas",
+    "title": "Calculating the Vertex Coordinates",
+    "sourceRefs": [
+     "vertex-location"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "In standard form, you can directly identify the vertex coordinates as h and k.",
+      "durationMs": 5000,
+      "latex": "f(x) = a(x - h)^2 + k \\implies \\text{Vertex} = (h, k)",
+      "note": "Standard Form"
+     },
+     {
+      "narration": "In general form, find the x-coordinate h using negative b divided by two a.",
+      "durationMs": 5000,
+      "latex": "h = -\\frac{b}{2a}",
+      "note": "x-coordinate in General Form"
+     },
+     {
+      "narration": "Then evaluate the function at h to find the y-coordinate k of the vertex.",
+      "durationMs": 5000,
+      "latex": "k = f(h) = f\\left(-\\frac{b}{2a}\\right)",
+      "note": "y-coordinate in General Form"
+     }
+    ]
+   },
+   {
+    "id": "vertex-practice",
+    "title": "Vertex Finding Practice",
+    "sourceRefs": [
+     "vertex-definition",
+     "vertex-location"
+    ],
+    "type": "practice",
+    "prompt": "For the quadratic function f(x) = 2x^2 - 8x + 5, what is the vertex, and what does its y-coordinate represent?",
+    "choices": [
+     {
+      "text": "(2, -3), representing the minimum value of -3",
+      "feedback": "Correct! h = -(-8)/(2*2) = 2, and f(2) = 2(4) - 8(2) + 5 = -3. Since a > 0, -3 is the minimum value."
+     },
+     {
+      "text": "(2, -3), representing the maximum value of -3",
+      "feedback": "Incorrect. Because a = 2 is positive, the parabola opens upward, making -3 a minimum value, not a maximum."
+     },
+     {
+      "text": "(-2, 29), representing the minimum value of 29",
+      "feedback": "Incorrect. Remember that h = -b / (2a), which gives h = -(-8)/(4) = 2, not -2."
+     },
+     {
+      "text": "(4, 5), representing the y-intercept",
+      "feedback": "Incorrect. Use h = -b / (2a) to find the x-coordinate of the vertex, which yields h = 2."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "First calculate h using negative b over two a, then substitute h into f of x to find k, keeping in mind that a positive value of a means the parabola opens upward.",
+      "durationMs": 6000
+     }
+    ]
+   }
+  ]
+ }
+}

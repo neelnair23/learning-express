@@ -1,0 +1,256 @@
+{
+ "case": "calc-limit-laws",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 15,
+ "retrieval": {
+  "pages": [
+   0,
+   7,
+   1,
+   6,
+   3,
+   14,
+   2,
+   5,
+   4,
+   8
+  ],
+  "scores": [
+   0.626,
+   0.618,
+   0.61,
+   0.61,
+   0.581,
+   0.562,
+   0.561,
+   0.558,
+   0.515,
+   0.503
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.14,
+ "prompt_tokens": 5798,
+ "output_tokens": 4457,
+ "quotes": [
+  {
+   "id": "basic-limit-results",
+   "status": "unverified",
+   "score": 87.5,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "limit-laws-theorem",
+   "status": "unverified",
+   "score": 76.1,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "polynomial-rational-limits",
+   "status": "unverified",
+   "score": 84.8,
+   "page": 1,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because substituting x = 2 into 3x^2 - 5x + 4 yields 3(4) - 10 + 4 = 6.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-using-limit-laws-cd3ff6",
+  "title": "Evaluating Limits Using Limit Laws",
+  "subject": "Calculus",
+  "concept": "How to evaluate limits using basic limit laws and direct substitution",
+  "sources": [
+   {
+    "id": "basic-limit-results",
+    "title": "The Limit Laws",
+    "locator": "Page 140, Theorem 2.4",
+    "excerpt": "For any real number a and any constant c, lim_{x->a} x = a and lim_{x->a} c = c."
+   },
+   {
+    "id": "limit-laws-theorem",
+    "title": "The Limit Laws",
+    "locator": "Page 141, Theorem 2.5",
+    "excerpt": "Sum law for limits: lim_{x->a} (f(x) + g(x)) = lim_{x->a} f(x) + lim_{x->a} g(x). Constant multiple law for limits: lim_{x->a} c f(x) = c lim_{x->a} f(x)."
+   },
+   {
+    "id": "polynomial-rational-limits",
+    "title": "Limits of Polynomial and Rational Functions",
+    "locator": "Page 142, Theorem 2.6",
+    "excerpt": "Let p(x) and q(x) be polynomial functions. Let a be a real number. Then lim_{x->a} p(x) = p(a) and lim_{x->a} p(x)/q(x) = p(a)/q(a) when q(a) != 0."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-limit-laws",
+    "title": "Understanding Limit Laws",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to evaluate complex limits by breaking them down into simpler basic components.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws allow us to evaluate complex limits by breaking them down into ",
+        "highlight": false
+       },
+       {
+        "text": "simpler basic components",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "For basic building blocks, the limit of x is simply a, and the limit of a constant is that constant.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For basic building blocks, the limit of x is simply a, and the limit of a constant is ",
+        "highlight": false
+       },
+       {
+        "text": "the constant itself",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "For polynomials and rational functions defined at a target point, these laws justify using direct substitution.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "For polynomials and rational functions defined at a point, limit laws justify using ",
+        "highlight": false
+       },
+       {
+        "text": "direct substitution",
+        "highlight": true
+       },
+       {
+        "text": " to find the limit.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "linear-example",
+    "title": "Evaluating a Linear Limit Step-by-Step",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We want to find the limit of four x plus two as x approaches negative three.",
+      "durationMs": 4000,
+      "latex": "\\lim_{x \\to -3} (4x + 2)",
+      "note": "Original limit expression"
+     },
+     {
+      "narration": "First, apply the sum law to split the limit into two separate limits.",
+      "durationMs": 5000,
+      "latex": "= \\lim_{x \\to -3} 4x + \\lim_{x \\to -3} 2",
+      "note": "Apply Sum Law"
+     },
+     {
+      "narration": "Next, pull the constant factor four out using the constant multiple law.",
+      "durationMs": 5000,
+      "latex": "= 4 \\lim_{x \\to -3} x + \\lim_{x \\to -3} 2",
+      "note": "Apply Constant Multiple Law"
+     },
+     {
+      "narration": "Finally, evaluate the basic limits and simplify the expression to get negative ten.",
+      "durationMs": 5000,
+      "latex": "= 4(-3) + 2 = -10",
+      "note": "Basic limit results & simplify"
+     }
+    ]
+   },
+   {
+    "id": "rational-example",
+    "title": "Evaluating Rational Functions by Direct Substitution",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To evaluate the limit of a rational function, check if the denominator is zero at the limit point.",
+      "durationMs": 5000,
+      "latex": "\\lim_{x \\to 3} \\frac{2x^2 - 3x + 1}{5x + 4}",
+      "note": "Rational function limit"
+     },
+     {
+      "narration": "Since the denominator five times three plus four is non-zero, we apply direct substitution.",
+      "durationMs": 6000,
+      "latex": "= \\frac{2(3)^2 - 3(3) + 1}{5(3) + 4}",
+      "note": "Direct substitution"
+     },
+     {
+      "narration": "Simplifying the numerator and denominator yields ten over nineteen.",
+      "durationMs": 4000,
+      "latex": "= \\frac{18 - 9 + 1}{15 + 4} = \\frac{10}{19}",
+      "note": "Final simplified value"
+     }
+    ]
+   },
+   {
+    "id": "practice-limit-law",
+    "title": "Practice Applying Limit Laws",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Evaluate the limit: \\lim_{x \\to 2} (3x^2 - 5x + 4).",
+    "choices": [
+     {
+      "text": "6",
+      "feedback": "Correct! Direct substitution yields 3(2)^2 - 5(2) + 4 = 12 - 10 + 4 = 6."
+     },
+     {
+      "text": "10",
+      "feedback": "Incorrect. Remember to square 2 first to get 4, so 3(4) = 12."
+     },
+     {
+      "text": "2",
+      "feedback": "Incorrect. Check your arithmetic: 12 - 10 = 2, then add 4 to get 6."
+     },
+     {
+      "text": "14",
+      "feedback": "Incorrect. Make sure to subtract 5(2), not add it."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Substitute x equals 2 into the polynomial expression and evaluate each term carefully.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -6,7 +6,7 @@ import json
 import logging
 import re
 import secrets
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from pydantic import ValidationError
 
@@ -42,8 +42,11 @@ def generate_lesson(
     question: str,
     notes: str = "",
     attachments: Sequence[Attachment] = (),
+    prompt: str = "baseline",
+    finalize: Callable[[Lesson], Lesson] | None = None,
 ) -> tuple[Lesson, str]:
-    instructions = build_instructions(question, notes)
+    """`finalize` runs on the validated lesson before it is saved (e.g. citation labels)."""
+    instructions = build_instructions(question, notes, prompt)
     schema = for_gemini(generation_schema())
     feedback: str | None = None
     errors: list[str] = []
@@ -58,6 +61,10 @@ def generate_lesson(
                 raise ValueError("top level is not an object")
             # The server owns ids: unique, slug-shaped, never chosen by the model.
             data["id"] = lesson_id(str(data.get("title", "lesson")))
+            # Citation check results are the server's to set, never the model's.
+            for source in data.get("sources") or []:
+                if isinstance(source, dict):
+                    source.pop("check", None)
             lesson = Lesson.model_validate(data)
         except (json.JSONDecodeError, ValueError) as exc:
             if isinstance(exc, ValidationError):
@@ -70,6 +77,8 @@ def generate_lesson(
             )
             feedback = build_feedback(errors)
             continue
+        if finalize is not None:
+            lesson = finalize(lesson)
         path = store.save(lesson)
         log.info("Saved lesson %s (%d scenes) to %s", lesson.id, len(lesson.scenes), path.name)
         return lesson, model_name

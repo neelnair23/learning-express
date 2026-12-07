@@ -26,6 +26,8 @@ from typing import Literal
 import pymupdf
 from rapidfuzz import fuzz
 
+from .lesson_schema import Lesson
+
 VERIFIED_SCORE = 90.0
 MIN_WORDS = 4
 
@@ -75,3 +77,25 @@ def check_sources(sources: Sequence[tuple[str, str]], pages: Sequence[str]) -> l
     """Check (source id, excerpt) pairs against the materials' page texts."""
     pages_norm = [normalize(p) for p in pages]
     return [check_quote(sid, excerpt, pages_norm) for sid, excerpt in sources]
+
+
+def label_sources(lesson: Lesson, pages: Sequence[str], has_images: bool = False) -> Lesson:
+    """A copy of `lesson` whose sources carry the citation check result the player shows.
+
+    verified   - found in the uploaded text
+    unverified - not found word-for-word (paraphrased, misquoted or invented)
+    unchecked  - can't be judged: too short, no text was uploaded, or it may come
+                 from an uploaded image, whose text we can't read
+    """
+    checks = {c.source_id: c.status for c in check_sources([(s.id, s.excerpt) for s in lesson.sources], pages)}
+
+    def label(source_id: str) -> str:
+        status = checks[source_id]
+        if status == "verified":
+            return "verified"
+        if status == "too_short" or not any(p.strip() for p in pages) or has_images:
+            return "unchecked"
+        return "unverified"
+
+    sources = [s.model_copy(update={"check": label(s.id)}) for s in lesson.sources]
+    return lesson.model_copy(update={"sources": sources})

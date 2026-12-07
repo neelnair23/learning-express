@@ -1,0 +1,228 @@
+{
+ "case": "calc-limit-laws",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   60,
+   54,
+   59,
+   30
+  ],
+  "scores": [
+   0.626,
+   0.618,
+   0.61,
+   0.61,
+   0.601
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 24.56,
+ "prompt_tokens": 2398,
+ "output_tokens": 4750,
+ "quotes": [
+  {
+   "id": "basic-limit-results",
+   "status": "unverified",
+   "score": 80.8,
+   "page": 52,
+   "on_gold": false
+  },
+  {
+   "id": "limit-laws-theorem",
+   "status": "unverified",
+   "score": 55.4,
+   "page": 53,
+   "on_gold": false
+  },
+  {
+   "id": "limit-law-requirements",
+   "status": "verified",
+   "score": 100.0,
+   "page": 59,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   false,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because limit laws, including the sum law, require that the individual limits exist as finite real numbers.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "evaluating-limits-with-limit-laws-452abb",
+  "title": "Evaluating Limits with Limit Laws",
+  "subject": "Calculus",
+  "concept": "Using limit laws to break complex algebraic expressions into basic limits",
+  "sources": [
+   {
+    "id": "basic-limit-results",
+    "title": "Calculus Volume 1",
+    "locator": "Section 2.3, Page 54",
+    "excerpt": "Theorem 2.4 Basic Limit Results: For any real number a and any constant c, the limit of x as x approaches a is a, and the limit of c is c."
+   },
+   {
+    "id": "limit-laws-theorem",
+    "title": "Calculus Volume 1",
+    "locator": "Section 2.3, Page 55",
+    "excerpt": "Theorem 2.5 Limit Laws: Sum, Difference, Constant Multiple, Product, Quotient, Power, and Root laws hold provided the individual limits exist."
+   },
+   {
+    "id": "limit-law-requirements",
+    "title": "Calculus Volume 1",
+    "locator": "Section 2.3, Page 60",
+    "excerpt": "Since neither of the two functions has a limit at zero, we cannot apply the sum law for limits; we must use a different strategy."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-limit-laws",
+    "title": "How Limit Laws Work",
+    "sourceRefs": [
+     "basic-limit-results",
+     "limit-laws-theorem"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Limit laws allow us to simplify complex limit calculations by breaking them into smaller algebraic operations.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Limit laws allow us to break complex expressions into ",
+        "highlight": false
+       },
+       {
+        "text": "simpler component limits",
+        "highlight": true
+       },
+       {
+        "text": " that can each be evaluated easily.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "We start with foundational results, like the limit of x approaching a being a, and the limit of a constant being that constant.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The building blocks are ",
+        "highlight": false
+       },
+       {
+        "text": "basic limit results",
+        "highlight": true
+       },
+       {
+        "text": " for single variables and constant numbers.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "We then apply algebraic rules like sum, product, and quotient laws to combine these basic values into the final answer.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "We combine those values using algebraic rules like the ",
+        "highlight": false
+       },
+       {
+        "text": "sum and product laws",
+        "highlight": true
+       },
+       {
+        "text": " to find the full limit.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "step-by-step-evaluation",
+    "title": "Worked Limit Evaluation",
+    "sourceRefs": [
+     "limit-laws-theorem",
+     "basic-limit-results"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us evaluate the limit of 4x plus 3 as x approaches 2.",
+      "durationMs": 4000,
+      "latex": "\\lim_{x \\to 2} (4x + 3)",
+      "note": "Original limit expression"
+     },
+     {
+      "narration": "First, we apply the sum law to split the limit of the sum into the sum of two separate limits.",
+      "durationMs": 5000,
+      "latex": "= \\lim_{x \\to 2} (4x) + \\lim_{x \\to 2} 3",
+      "note": "Apply Sum Law"
+     },
+     {
+      "narration": "Next, we use the constant multiple law to factor out the constant factor 4.",
+      "durationMs": 5000,
+      "latex": "= 4 \\cdot \\lim_{x \\to 2} x + \\lim_{x \\to 2} 3",
+      "note": "Apply Constant Multiple Law"
+     },
+     {
+      "narration": "Finally, we evaluate the basic limits directly, substituting 2 for x and 3 for the constant to get 11.",
+      "durationMs": 5000,
+      "latex": "= 4(2) + 3 = 11",
+      "note": "Substitute basic limits"
+     }
+    ]
+   },
+   {
+    "id": "limit-law-prerequisites",
+    "title": "Checking Requirements for Limit Laws",
+    "sourceRefs": [
+     "limit-law-requirements"
+    ],
+    "type": "practice",
+    "prompt": "Which condition must be met before applying the Sum Law for limits?",
+    "choices": [
+     {
+      "text": "Both individual limits must exist as real numbers.",
+      "feedback": "Correct! Limit laws only apply when each component limit exists separately."
+     },
+     {
+      "text": "The function must equal zero at the target point.",
+      "feedback": "Incorrect. The function values do not need to equal zero."
+     },
+     {
+      "text": "The limits must approach infinity.",
+      "feedback": "Incorrect. Limit laws require finite real number limits to hold."
+     },
+     {
+      "text": "The function must be piecewise defined.",
+      "feedback": "Incorrect. Limit laws apply to general functions as long as the component limits exist."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall what requirement must hold for each sub-expression before combining them with algebraic limit laws.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

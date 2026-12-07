@@ -1,0 +1,219 @@
+{
+ "case": "stats-clt",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   30,
+   39,
+   54,
+   72
+  ],
+  "scores": [
+   0.625,
+   0.619,
+   0.617,
+   0.559,
+   0.553
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.66,
+ "prompt_tokens": 3199,
+ "output_tokens": 3900,
+ "quotes": [
+  {
+   "id": "clt-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 30,
+   "on_gold": false
+  },
+  {
+   "id": "clt-sample-size",
+   "status": "verified",
+   "score": 100.0,
+   "page": 30,
+   "on_gold": false
+  },
+  {
+   "id": "clt-formula-means",
+   "status": "unverified",
+   "score": 85.0,
+   "page": 31,
+   "on_gold": false
+  },
+  {
+   "id": "standard-error-def",
+   "status": "verified",
+   "score": 90.6,
+   "page": 52,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correct because a sample size of 36 satisfies the Central Limit Theorem threshold, resulting in an approximately normal distribution with standard deviation sigma / sqrt(36) = sigma / 6.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "central-limit-theorem-for-sample-means-3296d5",
+  "title": "Central Limit Theorem for Sample Means",
+  "subject": "Statistics",
+  "concept": "The distribution and properties of sample means according to the Central Limit Theorem",
+  "sources": [
+   {
+    "id": "clt-definition",
+    "title": "Introduction to The Central Limit Theorem",
+    "locator": "Page 1, Introduction",
+    "excerpt": "if we collect samples of size n with a \"large enough n,\" calculate each sample's mean, and create a histogram of those means, then the resulting histogram will tend to have an approximate normal bell shape."
+   },
+   {
+    "id": "clt-sample-size",
+    "title": "Introduction to The Central Limit Theorem",
+    "locator": "Page 1, Introduction",
+    "excerpt": "the sample size should be at least 30 or the data should come from a normal distribution"
+   },
+   {
+    "id": "clt-formula-means",
+    "title": "Formula Review - Central Limit Theorem for Sample Means",
+    "locator": "Page 4, Formula Review",
+    "excerpt": "The Central Limit Theorem for Sample Means: \\bar{X} ~ N(\\mu_X, \\frac{\\sigma_X}{\\sqrt{n}})"
+   },
+   {
+    "id": "standard-error-def",
+    "title": "Key Terms - Standard Error of the Mean",
+    "locator": "Page 3, Key Terms",
+    "excerpt": "Standard Error of the Mean the standard deviation of the distribution of the sample means, or \\frac{\\sigma}{\\sqrt{n}}."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "clt-explanation-scene",
+    "title": "What the Central Limit Theorem States",
+    "sourceRefs": [
+     "clt-definition",
+     "clt-sample-size"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The Central Limit Theorem tells us that when we take repeated samples from any population, the distribution of their sample means approaches a normal bell shape.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "When collecting random samples, the distribution of sample means tends toward an ",
+        "highlight": false
+       },
+       {
+        "text": "approximate normal bell shape",
+        "highlight": true
+       },
+       {
+        "text": " regardless of the population's original shape.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To ensure the sample mean distribution is approximately normal, the sample size must be sufficiently large, typically thirty or more, unless the population is already normal.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The sample size n should be ",
+        "highlight": false
+       },
+       {
+        "text": "at least 30",
+        "highlight": true
+       },
+       {
+        "text": " or drawn from an underlying normal distribution.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clt-equations-scene",
+    "title": "Formulas for the Sample Mean Distribution",
+    "sourceRefs": [
+     "clt-formula-means",
+     "standard-error-def"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Mathematically, the sample mean X-bar is normally distributed with mean equal to the population mean mu and standard deviation equal to sigma divided by the square root of n.",
+      "durationMs": 5500,
+      "latex": "\\bar{X} \\sim N\\left(\\mu, \\frac{\\sigma}{\\sqrt{n}}\\right)",
+      "note": "Distribution of the sample mean X-bar"
+     },
+     {
+      "narration": "The standard deviation of the sample mean distribution is called the standard error of the mean.",
+      "durationMs": 4500,
+      "latex": "\\text{Standard Error} = \\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}",
+      "note": "Standard error decreases as sample size n increases"
+     },
+     {
+      "narration": "We calculate the z-score for a sample mean by subtracting the population mean and dividing by the standard error.",
+      "durationMs": 5000,
+      "latex": "z = \\frac{\\bar{X} - \\mu}{\\frac{\\sigma}{\\sqrt{n}}}",
+      "note": "Z-score formula for sample means"
+     }
+    ]
+   },
+   {
+    "id": "clt-practice-scene",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "clt-definition",
+     "clt-formula-means",
+     "standard-error-def"
+    ],
+    "type": "practice",
+    "prompt": "According to the Central Limit Theorem, if you draw samples of size n = 36 from a population with mean μ and standard deviation σ, what is the distribution of the sample mean X-bar?",
+    "choices": [
+     {
+      "text": "Uniformly distributed with standard deviation σ",
+      "feedback": "Incorrect. The Central Limit Theorem shows that sample means approach a normal distribution, not a uniform distribution, and the standard deviation is divided by sqrt(n)."
+     },
+     {
+      "text": "Normally distributed with standard deviation σ / 6",
+      "feedback": "Correct! Since n = 36 is at least 30, the distribution of sample means is approximately normal with standard deviation σ / sqrt(36) = σ / 6."
+     },
+     {
+      "text": "Normally distributed with standard deviation 36 * σ",
+      "feedback": "Incorrect. As sample size increases, the standard deviation of the mean gets smaller (divided by sqrt(n)), not larger."
+     },
+     {
+      "text": "Identical to the population shape with standard deviation σ",
+      "feedback": "Incorrect. Regardless of the population shape, large sample sizes result in an approximately normal distribution for the sample mean."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall what shape the distribution of sample means takes when n is at least 30, and how the standard error depends on n.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "case": "stats-standard-deviation",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 11,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.25,
+ "prompt_tokens": 6320,
+ "output_tokens": 3937,
+ "quotes": [
+  {
+   "id": "sd-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "sd-formula",
+   "status": "unverified",
+   "score": 85.8,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "z-score-formula",
+   "status": "unverified",
+   "score": 75.0,
+   "page": 8,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly calculates the sample variance as 4 and accurately determines that a value of 6 is 2 standard deviations below the mean of 10.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-standard-deviation-2f88dd",
+  "title": "Understanding Standard Deviation",
+  "subject": "Statistics",
+  "concept": "Calculating sample standard deviation and interpreting variation from the mean",
+  "sources": [
+   {
+    "id": "sd-definition",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 107, Section 2.7",
+    "excerpt": "The standard deviation is a number that measures how far data values are from their mean. The standard deviation provides a numerical measure of the overall amount of variation in a data set."
+   },
+   {
+    "id": "sd-formula",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 109, Section 2.7",
+    "excerpt": "To calculate the standard deviation, we need to calculate the variance first. The variance is the average of the squares of the deviations... For sample standard deviation s = sqrt(sum(x - mean)^2 / (n - 1))."
+   },
+   {
+    "id": "z-score-formula",
+    "title": "Measures of the Spread of the Data",
+    "locator": "Page 116, Section 2.7",
+    "excerpt": "#ofSTDEVs is often called a 'z-score'... Sample: x = xbar + zs, z = (x - xbar) / s."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-intro",
+    "title": "What Standard Deviation Measures",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Standard deviation measures the overall variation or spread of data values around their mean.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Standard deviation provides a numerical measure of how far data values are ",
+        "highlight": false
+       },
+       {
+        "text": "spread out from their mean",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When data values are clustered close to the average, the standard deviation is small. When they are widely spread out, it is larger.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A small standard deviation means values are concentrated near the average, while a larger value indicates ",
+        "highlight": false
+       },
+       {
+        "text": "greater overall variation",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-calc",
+    "title": "Calculating Sample Standard Deviation",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, calculate each value's deviation from the sample mean, x minus x-bar.",
+      "durationMs": 4500,
+      "latex": "\\text{Deviation} = x - \\bar{x}",
+      "note": "Difference between a data value and the sample mean"
+     },
+     {
+      "narration": "Next, square each deviation and sum them up to eliminate negative values.",
+      "durationMs": 5000,
+      "latex": "\\text{Sum of Squared Deviations} = \\sum (x - \\bar{x})^2",
+      "note": "Squaring ensures all deviation values are positive"
+     },
+     {
+      "narration": "For a sample, divide this sum by n minus 1 to find the sample variance s squared.",
+      "durationMs": 5000,
+      "latex": "s^2 = \\frac{\\sum (x - \\bar{x})^2}{n - 1}",
+      "note": "Sample variance divides by degrees of freedom, n - 1"
+     },
+     {
+      "narration": "Finally, take the square root of the variance to get the sample standard deviation s.",
+      "durationMs": 5000,
+      "latex": "s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}",
+      "note": "Square root converts units back to original data scale"
+     }
+    ]
+   },
+   {
+    "id": "scene-zscore",
+    "title": "Measuring Distance from the Mean",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We can calculate how many standard deviations a specific value lies from the mean using a z-score.",
+      "durationMs": 5000,
+      "latex": "z = \\frac{x - \\bar{x}}{s}",
+      "note": "Z-score represents the number of standard deviations from mean"
+     },
+     {
+      "narration": "Rearranging this formula expresses any data value in terms of the mean plus standard deviation units.",
+      "durationMs": 5000,
+      "latex": "x = \\bar{x} + z \\cdot s",
+      "note": "Data value equals mean plus z times standard deviation"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Suppose a sample dataset has a mean of 10 and a standard deviation of 2. What is the sample variance, and what does a data value of 6 represent?",
+    "choices": [
+     {
+      "text": "Variance is 4; value 6 is 2 standard deviations below the mean.",
+      "feedback": "Correct! Variance is s^2 = 2^2 = 4, and (6 - 10) / 2 = -2, which means 2 standard deviations below the mean."
+     },
+     {
+      "text": "Variance is 4; value 6 is 2 standard deviations above the mean.",
+      "feedback": "Incorrect. Since 6 is less than the mean of 10, it is 2 standard deviations below the mean, not above."
+     },
+     {
+      "text": "Variance is 1.41; value 6 is 4 standard deviations below the mean.",
+      "feedback": "Incorrect. Variance is the square of standard deviation (2^2 = 4), not the square root."
+     },
+     {
+      "text": "Variance is 2; value 6 is 1 standard deviation below the mean.",
+      "feedback": "Incorrect. Standard deviation is 2, so variance is 2^2 = 4, and 6 is 2 standard deviations away from 10."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Square the standard deviation to find variance, then use the z-score formula to see how many standard deviations 6 is from 10.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

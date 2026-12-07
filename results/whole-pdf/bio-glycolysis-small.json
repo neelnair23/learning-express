@@ -1,0 +1,213 @@
+{
+ "case": "bio-glycolysis",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 3,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.98,
+ "prompt_tokens": 2153,
+ "output_tokens": 3906,
+ "quotes": [
+  {
+   "id": "source-glycolysis-location",
+   "status": "unverified",
+   "score": 71.9,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "source-glycolysis-phases",
+   "status": "unverified",
+   "score": 85.9,
+   "page": 0,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because glycolysis invests 2 ATP and produces 4 ATP and 2 NADH, giving a net yield of 2 ATP and 2 NADH.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "glycolysis-overview-c7500c",
+  "title": "Glycolysis Overview",
+  "subject": "Biology",
+  "concept": "Phases and Net Products of Glycolysis",
+  "sources": [
+   {
+    "id": "source-glycolysis-location",
+    "title": "Cellular Respiration - Glycolysis",
+    "locator": "Page 192, Section 7.2",
+    "excerpt": "Glycolysis takes place in the cytoplasm of both prokaryotic and eukaryotic cells. The process does not use oxygen directly and therefore is termed anaerobic."
+   },
+   {
+    "id": "source-glycolysis-phases",
+    "title": "Cellular Respiration - Glycolysis",
+    "locator": "Page 192-193, Section 7.2",
+    "excerpt": "Glycolysis consists of two distinct phases. The first part of the glycolysis pathway traps the glucose molecule in the cell and uses energy... Net products: 2 pyruvate molecules + 2 NADH + 2 ATP"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "glycolysis-overview",
+    "title": "Overview of Glycolysis",
+    "sourceRefs": [
+     "source-glycolysis-location"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Glycolysis takes place in the cytoplasm and breaks down one six-carbon glucose molecule into two three-carbon pyruvate molecules.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Glycolysis occurs in the cytoplasm and converts ",
+        "highlight": false
+       },
+       {
+        "text": "one 6-carbon glucose into two 3-carbon pyruvates",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because it does not require oxygen directly, glycolysis is an anaerobic pathway shared by prokaryotic and eukaryotic cells alike.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Because oxygen is not directly required, glycolysis is an ",
+        "highlight": false
+       },
+       {
+        "text": "anaerobic metabolic process",
+        "highlight": true
+       },
+       {
+        "text": " found in almost all living cells.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "glycolysis-two-phases",
+    "title": "Energy Investment and Payoff",
+    "sourceRefs": [
+     "source-glycolysis-phases"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In the energy investment phase, the cell consumes two ATP molecules to modify glucose and split it into two three-carbon sugars.",
+      "durationMs": 6000,
+      "segments": [
+       {
+        "text": "The first phase requires an ",
+        "highlight": false
+       },
+       {
+        "text": "investment of 2 ATP molecules",
+        "highlight": true
+       },
+       {
+        "text": " to phosphorylate and split glucose.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In the energy payoff phase, those three-carbon sugars are oxidized to produce four ATP molecules and two NADH molecules.",
+      "durationMs": 6000,
+      "segments": [
+       {
+        "text": "The second phase yields ",
+        "highlight": false
+       },
+       {
+        "text": "4 ATP and 2 NADH molecules",
+        "highlight": true
+       },
+       {
+        "text": ", generating a net energy profit for the cell.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "glycolysis-net-equation",
+    "title": "Net Chemical Equation",
+    "sourceRefs": [
+     "source-glycolysis-phases"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We start with one molecule of glucose, two NAD plus carriers, two ADP, and two inorganic phosphate groups.",
+      "durationMs": 5000,
+      "latex": "\\text{Glucose} + 2\\text{NAD}^+ + 2\\text{ADP} + 2\\text{P}_i",
+      "note": "Initial reactants"
+     },
+     {
+      "narration": "The overall pathway produces two pyruvate molecules, two NADH electron carriers, and a net gain of two ATP.",
+      "durationMs": 6000,
+      "latex": "\\rightarrow 2\\text{Pyruvate} + 2\\text{NADH} + 2\\text{ATP} + 2\\text{H}^+ + 2\\text{H}_2\\text{O}",
+      "note": "Net products"
+     }
+    ]
+   },
+   {
+    "id": "glycolysis-practice-check",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-glycolysis-phases"
+    ],
+    "type": "practice",
+    "prompt": "What is the net yield of ATP and NADH produced from one molecule of glucose during glycolysis?",
+    "choices": [
+     {
+      "text": "2 ATP and 2 NADH",
+      "feedback": "Correct! Glycolysis generates 4 ATP in the payoff phase but consumes 2 ATP in the investment phase, resulting in a net yield of 2 ATP and 2 NADH."
+     },
+     {
+      "text": "4 ATP and 2 NADH",
+      "feedback": "Incorrect. While 4 ATP are generated in the second phase, 2 ATP were invested in the first phase, so the net yield of ATP is 2."
+     },
+     {
+      "text": "2 ATP and 4 NADH",
+      "feedback": "Incorrect. Glycolysis reduces 2 NAD+ to form 2 NADH, not 4."
+     },
+     {
+      "text": "4 ATP and 4 NADH",
+      "feedback": "Incorrect. Remember that 2 ATP are invested early on, and only 2 NADH are produced in total."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider both the ATP consumed in the first half of glycolysis and the ATP produced in the second half.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

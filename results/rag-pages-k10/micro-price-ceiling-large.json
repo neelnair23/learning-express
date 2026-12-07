@@ -1,0 +1,218 @@
+{
+ "case": "micro-price-ceiling",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {
+  "pages": [
+   44,
+   73,
+   45,
+   49,
+   46,
+   57,
+   81,
+   47,
+   51,
+   75
+  ],
+  "scores": [
+   0.715,
+   0.553,
+   0.553,
+   0.543,
+   0.498,
+   0.436,
+   0.433,
+   0.414,
+   0.401,
+   0.399
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.45,
+ "prompt_tokens": 5798,
+ "output_tokens": 3478,
+ "quotes": [
+  {
+   "id": "source-price-ceiling-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "source-shortage-effect",
+   "status": "verified",
+   "score": 100.0,
+   "page": 45,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the uniquely correct choice because a binding price ceiling set below equilibrium results in quantity demanded exceeding quantity supplied, creating a shortage.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "effects-of-a-price-ceiling-9166ce",
+  "title": "Effects of a Price Ceiling",
+  "subject": "Economics",
+  "concept": "Understanding how government-imposed price ceilings create market shortages",
+  "sources": [
+   {
+    "id": "source-price-ceiling-def",
+    "title": "Principles of Economics",
+    "locator": "Page 71, Section 3.4",
+    "excerpt": "A price ceiling is a legal maximum price that one pays for some good or service. A government imposes price ceilings in order to keep the price of some necessary good or service affordable."
+   },
+   {
+    "id": "source-shortage-effect",
+    "title": "Principles of Economics",
+    "locator": "Page 72, Section 3.4",
+    "excerpt": "However, when the market price is not allowed to rise to the equilibrium level, quantity demanded exceeds quantity supplied, and thus a shortage occurs."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-price-ceilings",
+    "title": "What is a Price Ceiling?",
+    "sourceRefs": [
+     "source-price-ceiling-def",
+     "source-shortage-effect"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A price ceiling is a maximum legal price set by the government to keep necessary goods affordable.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A price ceiling sets a legal maximum price on a product to keep essential goods ",
+        "highlight": false
+       },
+       {
+        "text": "affordable for consumers",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When a price ceiling is set below the equilibrium price, buyers want to purchase more while suppliers produce less.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Because the capped price is lower than the market equilibrium, ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded exceeds quantity supplied",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "This gap between high demand and low supply creates a persistent shortage in the market.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When consumers demand more units than sellers provide at the restricted price, it creates a ",
+        "highlight": false
+       },
+       {
+        "text": "market shortage",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "shortage-formula",
+    "title": "Calculating Market Shortage",
+    "sourceRefs": [
+     "source-shortage-effect"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Market equilibrium occurs where quantity demanded equals quantity supplied.",
+      "durationMs": 4500,
+      "latex": "Q_d = Q_s",
+      "note": "Unregulated market equilibrium"
+     },
+     {
+      "narration": "Under a binding price ceiling, lower prices increase demand while reducing supply.",
+      "durationMs": 5000,
+      "latex": "Q_d(P_{ceiling}) > Q_s(P_{ceiling})",
+      "note": "Impact of ceiling price below equilibrium"
+     },
+     {
+      "narration": "The resulting excess demand or shortage equals quantity demanded minus quantity supplied at the ceiling price.",
+      "durationMs": 5000,
+      "latex": "\\text{Shortage} = Q_d - Q_s",
+      "note": "Shortage formula"
+     }
+    ]
+   },
+   {
+    "id": "price-ceiling-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-shortage-effect"
+    ],
+    "type": "practice",
+    "prompt": "What is the primary market outcome when a government sets a binding price ceiling below the equilibrium price?",
+    "choices": [
+     {
+      "text": "A surplus occurs because quantity supplied exceeds quantity demanded.",
+      "feedback": "Incorrect. A price set below equilibrium increases buyer demand while discouraging supply, creating a shortage rather than a surplus."
+     },
+     {
+      "text": "A shortage occurs because quantity demanded exceeds quantity supplied.",
+      "feedback": "Correct! When the price is capped below equilibrium, consumers want to buy more than suppliers are willing to sell, producing a shortage."
+     },
+     {
+      "text": "The market quickly adjusts to equilibrium at the price ceiling level.",
+      "feedback": "Incorrect. The legal ceiling prevents the price from rising to bring supply and demand into balance."
+     },
+     {
+      "text": "Supply automatically increases to meet the high demand.",
+      "feedback": "Incorrect. Lower prices reduce supplier incentive, causing quantity supplied to decrease rather than increase."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider how buyers and sellers react when the price of a good is forced below its natural market balance.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

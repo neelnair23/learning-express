@@ -1,0 +1,221 @@
+{
+ "case": "micro-ppf",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 76,
+ "retrieval": {
+  "pages": [
+   25,
+   32,
+   28,
+   29,
+   35
+  ],
+  "scores": [
+   0.645,
+   0.59,
+   0.587,
+   0.566,
+   0.537
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.97,
+ "prompt_tokens": 3196,
+ "output_tokens": 4351,
+ "quotes": [
+  {
+   "id": "ppf-resources",
+   "status": "verified",
+   "score": 100.0,
+   "page": 25,
+   "on_gold": true
+  },
+  {
+   "id": "ppf-tradeoff",
+   "status": "unverified",
+   "score": 76.6,
+   "page": 24,
+   "on_gold": false
+  },
+  {
+   "id": "ppf-efficiency-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 28,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is correctly marked as the right answer because points directly on the frontier represent productively efficient outcomes using all available resources.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-production-possibilities-frontier-ed48e4",
+  "title": "The Production Possibilities Frontier",
+  "subject": "Economics",
+  "concept": "How the Production Possibilities Frontier illustrates resource scarcity, tradeoffs, and productive efficiency.",
+  "sources": [
+   {
+    "id": "ppf-resources",
+    "title": "Choice in a World of Scarcity",
+    "locator": "Page 34, Section 2.2",
+    "excerpt": "Because society has limited resources (e.g., labor, land, capital, raw materials) at any point in time, there is a limit to the quantities of goods and services it can produce."
+   },
+   {
+    "id": "ppf-tradeoff",
+    "title": "Choice in a World of Scarcity",
+    "locator": "Page 34, Section 2.2",
+    "excerpt": "The production possibilities frontier clearly shows the tradeoff between healthcare and education. ... the only way society can obtain more education is by giving up some healthcare."
+   },
+   {
+    "id": "ppf-efficiency-def",
+    "title": "Choice in a World of Scarcity",
+    "locator": "Page 37, Section 2.2",
+    "excerpt": "Productive efficiency means that, given the available inputs and technology, it is impossible to produce more of one good without decreasing the quantity that is produced of another good."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "ppf-definition",
+    "title": "Defining the Frontier",
+    "sourceRefs": [
+     "ppf-resources",
+     "ppf-tradeoff"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The production possibilities frontier illustrates the maximum output combinations of two goods that a society can produce given its limited resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The Production Possibilities Frontier (PPF) shows the maximum combinations of two goods an economy can produce when ",
+        "highlight": false
+       },
+       {
+        "text": "resources are fully utilized",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because resources like labor and capital are limited, producing more of one product forces society to give up some of the other.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Due to resource scarcity, obtaining more of one good requires a ",
+        "highlight": false
+       },
+       {
+        "text": "tradeoff of another good",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-efficiency",
+    "title": "Efficiency and Feasibility",
+    "sourceRefs": [
+     "ppf-efficiency-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Points sitting directly on the curve reflect productive efficiency, meaning inputs are used without any waste.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "All combinations located directly on the curve display ",
+        "highlight": false
+       },
+       {
+        "text": "productive efficiency",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Operating inside the curve is wasteful, while points outside the frontier cannot be produced with existing resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Producing inside the curve is inefficient, whereas points outside the curve are ",
+        "highlight": false
+       },
+       {
+        "text": "unattainable with current resources",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "ppf-efficiency-def"
+    ],
+    "type": "practice",
+    "prompt": "What does any point lying directly on the Production Possibilities Frontier (PPF) represent?",
+    "choices": [
+     {
+      "text": "An unattainable level of production given available resources.",
+      "feedback": "Incorrect. Points outside the PPF are unattainable. Points on the curve can be achieved."
+     },
+     {
+      "text": "A productively efficient mix of goods using all available resources.",
+      "feedback": "Correct! Any point on the frontier uses all resources efficiently without waste."
+     },
+     {
+      "text": "An inefficient outcome where resources are left idle.",
+      "feedback": "Incorrect. Points inside the PPF represent inefficient resource usage."
+     },
+     {
+      "text": "A state where goods can be expanded without any opportunity cost.",
+      "feedback": "Incorrect. Scarcity dictates that moving along the frontier always involves an opportunity cost."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall what it means when an economy uses all its available inputs without wasting resources.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

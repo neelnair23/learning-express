@@ -1,0 +1,258 @@
+{
+ "case": "bio-osmosis",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 48,
+ "retrieval": {
+  "pages": [
+   26,
+   27,
+   25,
+   28,
+   23
+  ],
+  "scores": [
+   0.737,
+   0.626,
+   0.624,
+   0.575,
+   0.401
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 22.95,
+ "prompt_tokens": 3982,
+ "output_tokens": 4907,
+ "quotes": [
+  {
+   "id": "osmosis-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 25,
+   "on_gold": true
+  },
+  {
+   "id": "hypotonic-hypertonic-def",
+   "status": "unverified",
+   "score": 76.4,
+   "page": 25,
+   "on_gold": false
+  },
+  {
+   "id": "cell-effects",
+   "status": "unverified",
+   "score": 66.4,
+   "page": 26,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correct because distilled water has a lower solute concentration than the red blood cell cytoplasm, making it hypotonic and causing water to flow into the cell until it swells and lyses.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-osmosis-and-tonicity-87f553",
+  "title": "Understanding Osmosis and Tonicity",
+  "subject": "Biology",
+  "concept": "How water moves across cell membranes in response to solute concentrations",
+  "sources": [
+   {
+    "id": "osmosis-definition",
+    "title": "Structure and Function of Plasma Membranes",
+    "locator": "Page 26",
+    "excerpt": "Osmosis is the movement of free water molecules through a semipermeable membrane according to the water's concentration gradient across the membrane, which is inversely proportional to the solutes' concentration."
+   },
+   {
+    "id": "hypotonic-hypertonic-def",
+    "title": "Structure and Function of Plasma Membranes",
+    "locator": "Page 27",
+    "excerpt": "In a hypotonic situation, the extracellular fluid has lower osmolarity than the fluid inside the cell, and water enters the cell. As for a hypertonic solution, the prefix hyper- refers to the extracellular fluid having a higher osmolarity than the cell's cytoplasm."
+   },
+   {
+    "id": "cell-effects",
+    "title": "Structure and Function of Plasma Membranes",
+    "locator": "Page 28",
+    "excerpt": "In a hypotonic environment, water enters a cell, and the cell swells. A red blood cell will burst, or lyse... In a hypertonic solution, water leaves a cell and the cell shrinks."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-osmosis",
+    "title": "What is Osmosis?",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Osmosis is the movement of water across a semipermeable membrane down its concentration gradient. Water moves from where water is most concentrated to where it is less concentrated.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Osmosis is the diffusion of water across a semipermeable membrane from an area of high water concentration to an area of lower water concentration. It occurs when solute molecules cannot cross the membrane, so ",
+        "highlight": false
+       },
+       {
+        "text": "water moves to balance concentration",
+        "highlight": true
+       },
+       {
+        "text": " instead.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "A solution's osmolarity describes its total solute concentration. Lower osmolarity means fewer dissolved solutes and more free water molecules.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Osmolarity measures total solute concentration in a solution. A lower osmolarity means there are fewer solute particles and ",
+        "highlight": false
+       },
+       {
+        "text": "more free water molecules available",
+        "highlight": true
+       },
+       {
+        "text": " to move across the membrane.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hypotonic-and-hypertonic-environments",
+    "title": "Hypotonic vs. Hypertonic Solutions",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "In a hypotonic solution, the fluid outside the cell has a lower solute concentration than inside the cytoplasm. Water flows into the cell along its concentration gradient.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In a hypotonic environment, the extracellular fluid has a lower solute concentration than the cell's cytoplasm. Because there is more water outside, ",
+        "highlight": false
+       },
+       {
+        "text": "water enters the cell",
+        "highlight": true
+       },
+       {
+        "text": " causing it to expand.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In a hypertonic solution, the outside fluid has a higher solute concentration than the cell interior. Water rushes out of the cell toward the higher solute level.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In a hypertonic solution, the extracellular fluid contains a higher solute concentration than the cytoplasm. Consequently, ",
+        "highlight": false
+       },
+       {
+        "text": "water leaves the cell",
+        "highlight": true
+       },
+       {
+        "text": " moving toward the outside solution.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "effects-on-red-blood-cells",
+    "title": "Effects on Red Blood Cells",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When red blood cells are placed in a hypotonic solution, water rushes in until the cell swells and bursts, a process known as lysis.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When a red blood cell is placed in a hypotonic environment, excessive water intake causes it to swell. If the membrane expands past its limit, the cell will burst, leading to ",
+        "highlight": false
+       },
+       {
+        "text": "cell lysis",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In a hypertonic solution, red blood cells lose water rapidly, causing them to shrink and shrivel up, which is called crenation.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Conversely, placing a red blood cell in a hypertonic environment draws water out of the cytoplasm. This water loss causes the cell to shrivel, a process called ",
+        "highlight": false
+       },
+       {
+        "text": "crenation",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-tonicity-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "If a red blood cell is placed in a pure distilled water solution containing zero solutes, what will happen to the cell and why?",
+    "choices": [
+     {
+      "text": "It will shrivel because the surrounding water is hypertonic.",
+      "feedback": "Incorrect. Distilled water contains no solutes, which makes it hypotonic relative to the cell cytoplasm, causing water to enter rather than leave."
+     },
+     {
+      "text": "It will swell and lyse because the surrounding water is hypotonic.",
+      "feedback": "Correct! Distilled water has a lower solute concentration than the cytoplasm, making it hypotonic. Water flows into the cell until it bursts."
+     },
+     {
+      "text": "It will remain unchanged because distilled water is isotonic.",
+      "feedback": "Incorrect. An isotonic solution has an equal solute concentration to the cell interior, whereas pure water has zero solutes."
+     },
+     {
+      "text": "It will shrink because solutes move out of the cell.",
+      "feedback": "Incorrect. Osmosis describes the movement of water across the membrane, not the movement of solutes."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about whether pure distilled water has a higher or lower solute concentration than the fluid inside a cell, and which direction water will flow.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

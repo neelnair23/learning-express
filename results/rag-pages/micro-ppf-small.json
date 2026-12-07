@@ -1,0 +1,221 @@
+{
+ "case": "micro-ppf",
+ "size": "small",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 5,
+ "retrieval": {
+  "pages": [
+   0,
+   3,
+   4,
+   1,
+   2
+  ],
+  "scores": [
+   0.645,
+   0.587,
+   0.566,
+   0.456,
+   0.281
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.66,
+ "prompt_tokens": 3196,
+ "output_tokens": 4571,
+ "quotes": [
+  {
+   "id": "ppf-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "ppf-tradeoff",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "productive-efficiency",
+   "status": "verified",
+   "score": 100.0,
+   "page": 3,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) accurately explains that the negative slope indicates the tradeoff of sacrificing one good to produce more of another, and it is the only correct choice.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-production-possibilities-front-b4cbf5",
+  "title": "Understanding the Production Possibilities Frontier",
+  "subject": "Economics",
+  "concept": "The Production Possibilities Frontier",
+  "sources": [
+   {
+    "id": "ppf-definition",
+    "title": "2.2 The Production Possibilities Frontier and Social Choices",
+    "locator": "Page 34",
+    "excerpt": "Because society has limited resources (e.g., labor, land, capital, raw materials) at any point in time, there is a limit to the quantities of goods and services it can produce."
+   },
+   {
+    "id": "ppf-tradeoff",
+    "title": "2.2 The Production Possibilities Frontier and Social Choices",
+    "locator": "Page 34",
+    "excerpt": "Because the PPF is downward sloping from left to right, the only way society can obtain more education is by giving up some healthcare. That is the tradeoff society faces."
+   },
+   {
+    "id": "productive-efficiency",
+    "title": "2.2 The Production Possibilities Frontier and Social Choices",
+    "locator": "Page 37",
+    "excerpt": "Productive efficiency means that, given the available inputs and technology, it is impossible to produce more of one good without decreasing the quantity that is produced of another good."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "ppf-definition-scene",
+    "title": "What the PPF Shows",
+    "sourceRefs": [
+     "ppf-definition",
+     "ppf-tradeoff"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A production possibilities frontier shows the maximum combinations of two goods an economy can produce given its limited resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The Production Possibilities Frontier (PPF) defines the maximum output combinations of two goods using ",
+        "highlight": false
+       },
+       {
+        "text": "limited resources and technology",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because resources are scarce, producing more of one good requires society to give up some of the other good.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because society's resources are fixed, increasing production of one good requires a ",
+        "highlight": false
+       },
+       {
+        "text": "tradeoff with the other good",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-efficiency-scene",
+    "title": "Efficiency and Feasibility",
+    "sourceRefs": [
+     "productive-efficiency"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Combinations directly on the curve show productive efficiency, where all available resources are fully utilized.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Points located along the frontier represent ",
+        "highlight": false
+       },
+       {
+        "text": "productive efficiency",
+        "highlight": true
+       },
+       {
+        "text": ", where it is impossible to produce more of one good without reducing another.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Points inside the frontier represent wasted resources, while points outside the frontier are unobtainable.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Points inside the curve indicate ",
+        "highlight": false
+       },
+       {
+        "text": "inefficient resource allocation",
+        "highlight": true
+       },
+       {
+        "text": ", whereas points outside the curve are unattainable with existing resources.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-practice-scene",
+    "title": "Practice Question",
+    "sourceRefs": [
+     "ppf-tradeoff"
+    ],
+    "type": "practice",
+    "prompt": "What does the downward slope of the Production Possibilities Frontier demonstrate?",
+    "choices": [
+     {
+      "text": "Society can produce unlimited quantities of both goods simultaneously.",
+      "feedback": "Incorrect. Resource limits make unlimited production impossible."
+     },
+     {
+      "text": "To obtain more of one good, society must give up some of the other good.",
+      "feedback": "Correct! The negative slope illustrates the tradeoff and opportunity cost between two goods."
+     },
+     {
+      "text": "Every combination on the graph is productively inefficient.",
+      "feedback": "Incorrect. Points on the frontier represent productive efficiency."
+     },
+     {
+      "text": "The prices of both goods are fixed by market forces.",
+      "feedback": "Incorrect. The PPF shows output tradeoffs based on physical resources, not market price stability."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about what happens when limited resources are reallocated from producing one good to another.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "case": "calc-mean-value-theorem",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   58,
+   63,
+   60,
+   62,
+   59
+  ],
+  "scores": [
+   0.606,
+   0.6,
+   0.598,
+   0.593,
+   0.573
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.19,
+ "prompt_tokens": 2115,
+ "output_tokens": 3661,
+ "quotes": [
+  {
+   "id": "mvt-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 59,
+   "on_gold": true
+  },
+  {
+   "id": "mvt-geometric-meaning",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  },
+  {
+   "id": "mvt-worked-example",
+   "status": "verified",
+   "score": 100.0,
+   "page": 60,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly states the required hypotheses of the Mean Value Theorem and is the only correct answer among the choices.",
+  "errors": [
+   "3c^2 - 1 = \\frac{f(2) - f(-1)}{2 - (-1)} = 1"
+  ]
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-the-mean-value-theorem-ac67a0",
+  "title": "Understanding the Mean Value Theorem",
+  "subject": "Calculus",
+  "concept": "Conditions and geometric meaning of the Mean Value Theorem",
+  "sources": [
+   {
+    "id": "mvt-definition",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Page 60, Section 4.4",
+    "excerpt": "Let f be continuous over the closed interval [a,b] and differentiable over the open interval (a,b). Then, there exists at least one point c in (a,b) such that f'(c) = (f(b) - f(a)) / (b - a)."
+   },
+   {
+    "id": "mvt-geometric-meaning",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Page 59, Section 4.4",
+    "excerpt": "The Mean Value Theorem states that if f is continuous over the closed interval [a,b] and differentiable over the open interval (a,b) then there exists a point c such that the tangent line to the graph of f at c is parallel to the secant line."
+   },
+   {
+    "id": "mvt-worked-example",
+    "title": "Calculus Volume 1 - OpenStax",
+    "locator": "Page 61, Section 4.4",
+    "excerpt": "We want to find c such that f'(c) = (f(b) - f(a)) / (b - a). That is, we want to find c such that f'(c) = 1."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "hypotheses-and-meaning",
+    "title": "Hypotheses and Geometric Meaning",
+    "sourceRefs": [
+     "mvt-definition",
+     "mvt-geometric-meaning"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To apply the Mean Value Theorem, a function must meet two key requirements across the interval.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The function must be ",
+        "highlight": false
+       },
+       {
+        "text": "continuous on [a,b] and differentiable on (a,b)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When these conditions hold, there is a guaranteed point where the instantaneous slope equals the average slope.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "It guarantees a point where the ",
+        "highlight": false
+       },
+       {
+        "text": "tangent line is parallel to the secant line",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mvt-formula-example",
+    "title": "Applying the MVT Formula",
+    "sourceRefs": [
+     "mvt-definition",
+     "mvt-worked-example"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "We set the derivative at c equal to the average rate of change over the interval from a to b.",
+      "durationMs": 4500,
+      "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a}",
+      "note": "Mean Value Theorem equation"
+     },
+     {
+      "narration": "For a given function and interval, we evaluate the endpoint secant slope to find the required derivative value.",
+      "durationMs": 5000,
+      "latex": "3c^2 - 1 = \\frac{f(2) - f(-1)}{2 - (-1)} = 1",
+      "note": "Substitute derivative and endpoint values"
+     },
+     {
+      "narration": "Solving for c gives the interior point where the tangent slope matches the secant slope.",
+      "durationMs": 5000,
+      "latex": "3c^2 = 2 \\implies c = \\sqrt{\\frac{2}{3}}",
+      "note": "Solve for c in the open interval (-1, 2)"
+     }
+    ]
+   },
+   {
+    "id": "mvt-practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "mvt-definition"
+    ],
+    "type": "practice",
+    "prompt": "Which conditions MUST be satisfied by a function f on an interval [a, b] for the Mean Value Theorem to apply?",
+    "choices": [
+     {
+      "text": "f must be continuous on [a, b] and differentiable on (a, b).",
+      "feedback": "Correct! Continuity is required on the closed interval, and differentiability on the open interval."
+     },
+     {
+      "text": "f must be continuous on (a, b) and differentiable on [a, b].",
+      "feedback": "Incorrect. Continuity must hold at the endpoints [a, b], while differentiability is only needed on the interior (a, b)."
+     },
+     {
+      "text": "f(a) must equal f(b).",
+      "feedback": "Incorrect. Equal endpoints are required for Rolle's Theorem, but not for the general Mean Value Theorem."
+     },
+     {
+      "text": "f must be a polynomial function.",
+      "feedback": "Incorrect. MVT applies to any function satisfying continuity and differentiability, not just polynomials."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about where the function must be continuous versus where it needs to be differentiable.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

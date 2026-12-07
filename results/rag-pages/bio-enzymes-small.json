@@ -1,0 +1,222 @@
+{
+ "case": "bio-enzymes",
+ "size": "small",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 8,
+ "retrieval": {
+  "pages": [
+   1,
+   2,
+   3,
+   6,
+   4
+  ],
+  "scores": [
+   0.67,
+   0.594,
+   0.587,
+   0.524,
+   0.475
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.62,
+ "prompt_tokens": 3196,
+ "output_tokens": 3047,
+ "quotes": [
+  {
+   "id": "source-activation-energy",
+   "status": "unverified",
+   "score": 81.9,
+   "page": 0,
+   "on_gold": false
+  },
+  {
+   "id": "source-delta-g",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "source-induced-fit",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the correct answer as lowering activation energy increases reaction rate without altering thermodynamics, while options (B), (C), and (D) are factually incorrect.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-enzymes-catalyze-reactions-a2757f",
+  "title": "How Enzymes Catalyze Reactions",
+  "subject": "Biology",
+  "concept": "Lowering activation energy and induced fit mechanism",
+  "sources": [
+   {
+    "id": "source-activation-energy",
+    "title": "6.5 Enzymes",
+    "locator": "Page 175",
+    "excerpt": "Almost all enzymes are proteins, comprised of amino acid chains, and they perform the critical task of lowering the activation energies of chemical reactions inside the cell... They only reduce the activation energy required to reach the transition state."
+   },
+   {
+    "id": "source-delta-g",
+    "title": "6.5 Enzymes",
+    "locator": "Page 175",
+    "excerpt": "It is important to remember that enzymes do not change the reaction's ΔG. In other words, they do not change whether a reaction is exergonic (spontaneous) or endergonic. This is because they do not change the reactants' or products' free energy."
+   },
+   {
+    "id": "source-induced-fit",
+    "title": "6.5 Enzymes",
+    "locator": "Page 176",
+    "excerpt": "As the enzyme and substrate come together, their interaction causes a mild shift in the enzyme’s structure that confirms an ideal binding arrangement between the enzyme and the substrate's transition state."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "lowering-activation-energy",
+    "title": "Lowering Activation Energy",
+    "sourceRefs": [
+     "source-activation-energy",
+     "source-delta-g"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Enzymes speed up biochemical reactions by lowering the activation energy required to reach the transition state.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Enzymes act as biological catalysts by ",
+        "highlight": false
+       },
+       {
+        "text": "lowering the activation energy barrier",
+        "highlight": true
+       },
+       {
+        "text": " needed for reactants to reach the transition state.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Crucially, enzymes do not alter the overall free energy change of a reaction.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "They leave reactant and product energies unchanged, meaning ",
+        "highlight": false
+       },
+       {
+        "text": "the net free energy change delta G remains constant",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "active-site-mechanisms",
+    "title": "Mechanisms at the Active Site",
+    "sourceRefs": [
+     "source-induced-fit"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Within the active site, dynamic binding contorts substrate molecules to help break chemical bonds.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Under the induced-fit model, enzyme-substrate binding causes conformational shifts that ",
+        "highlight": false
+       },
+       {
+        "text": "contort substrate bonds toward the transition state",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Enzymes can also bring multiple substrates together in an optimal orientation for reacting.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The specific active site environment can provide optimal micro-conditions or ",
+        "highlight": false
+       },
+       {
+        "text": "orient reactant molecules perfectly",
+        "highlight": true
+       },
+       {
+        "text": " to accelerate the reaction.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-quiz",
+    "title": "Testing Enzyme Fundamentals",
+    "sourceRefs": [
+     "source-activation-energy",
+     "source-delta-g"
+    ],
+    "type": "practice",
+    "prompt": "How does an enzyme increase the rate of a chemical reaction without changing its overall thermodynamics?",
+    "choices": [
+     {
+      "text": "By lowering the activation energy needed to reach the transition state.",
+      "feedback": "Correct! Enzymes lower the energy barrier required for reactants to reach the transition state while keeping delta G unchanged."
+     },
+     {
+      "text": "By increasing the total delta G of the reaction.",
+      "feedback": "Incorrect. Enzymes do not alter the reactants' or products' free energy, so delta G remains unchanged."
+     },
+     {
+      "text": "By converting endergonic reactions into exergonic reactions.",
+      "feedback": "Incorrect. Enzymes cannot change whether a reaction is spontaneous (exergonic) or non-spontaneous (endergonic)."
+     },
+     {
+      "text": "By being permanently consumed as a reactant in the process.",
+      "feedback": "Incorrect. Enzymes emerge from reactions unchanged and are reusable catalysts."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Recall how enzymes affect activation energy versus the free energy of reactants and products.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

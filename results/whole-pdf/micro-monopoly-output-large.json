@@ -1,0 +1,194 @@
+{
+ "case": "micro-monopoly-output",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 72,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 22.3,
+ "prompt_tokens": 38043,
+ "output_tokens": 3610,
+ "quotes": [
+  {
+   "id": "monopoly-mr-mc",
+   "status": "verified",
+   "score": 100.0,
+   "page": 39,
+   "on_gold": true
+  },
+  {
+   "id": "monopoly-price-setting",
+   "status": "verified",
+   "score": 99.4,
+   "page": 40,
+   "on_gold": true
+  },
+  {
+   "id": "healthpill-profit-calc",
+   "status": "verified",
+   "score": 100.0,
+   "page": 41,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) correctly sets the price to $25 based on the demand curve and accurately calculates profit as $700 using (P - ATC) * Q.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "monopoly-output-and-pricing-decisions-93efa7",
+  "title": "Monopoly Output and Pricing Decisions",
+  "subject": "Economics",
+  "concept": "How a monopoly determines profit-maximizing output and price",
+  "sources": [
+   {
+    "id": "monopoly-mr-mc",
+    "title": "Principles of Economics",
+    "locator": "Page 40, Section 9.2",
+    "excerpt": "Thus, a profit-maximizing monopoly should follow the rule of producing up to the quantity where marginal revenue is equal to marginal cost—that is, MR = MC."
+   },
+   {
+    "id": "monopoly-price-setting",
+    "title": "Principles of Economics",
+    "locator": "Page 42, Section 9.2",
+    "excerpt": "The monopolist will charge what the market is willing to pay. A dotted line drawn straight up from the profit-maximizing quantity to the demand curve shows the profit-maximizing price."
+   },
+   {
+    "id": "healthpill-profit-calc",
+    "title": "Principles of Economics",
+    "locator": "Page 42, Section 9.2",
+    "excerpt": "Total revenue is the overall shaded box, where the width of the box is the quantity sold and the height is the price. In Figure 9.6, this is 5 x $800 = $4000."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "monopoly-decision-process",
+    "title": "The Monopoly Decision Rule",
+    "sourceRefs": [
+     "monopoly-mr-mc",
+     "monopoly-price-setting"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A monopoly determines its profit-maximizing output level by finding where marginal revenue equals marginal cost.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "First, the monopolist chooses the quantity where ",
+        "highlight": false
+       },
+       {
+        "text": "marginal revenue equals marginal cost (MR = MC)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "After choosing the optimal quantity, the monopoly uses the market demand curve to determine the highest price consumers will pay.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Next, the firm sets the price by reading directly from the ",
+        "highlight": false
+       },
+       {
+        "text": "perceived market demand curve",
+        "highlight": true
+       },
+       {
+        "text": " for that quantity.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "healthpill-worked-example",
+    "title": "Calculating Monopoly Profit",
+    "sourceRefs": [
+     "healthpill-profit-calc"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "At the profit-maximizing output level of 5 units, marginal revenue equals marginal cost at 400 dollars.",
+      "durationMs": 4500,
+      "latex": "Q^* = 5 \\quad \\text{where } MR = MC = \\$400",
+      "note": "Step 1: Identify quantity where MR = MC"
+     },
+     {
+      "narration": "Using the market demand curve, 5 units of output yield a price of 800 dollars per unit.",
+      "durationMs": 4500,
+      "latex": "P(Q^* = 5) = \\$800",
+      "note": "Step 2: Determine price from demand curve"
+     },
+     {
+      "narration": "Total revenue equals quantity multiplied by price, which gives 4000 dollars.",
+      "durationMs": 4500,
+      "latex": "TR = P \\times Q = \\$800 \\times 5 = \\$4000",
+      "note": "Step 3a: Calculate Total Revenue"
+     },
+     {
+      "narration": "Subtracting total costs of 1650 dollars from total revenue yields a profit of 2350 dollars.",
+      "durationMs": 5000,
+      "latex": "\\text{Profit} = TR - TC = \\$4000 - \\$1650 = \\$2350",
+      "note": "Step 3b: Calculate Total Profit"
+     }
+    ]
+   },
+   {
+    "id": "monopoly-pricing-practice",
+    "title": "Monopoly Decision Practice",
+    "sourceRefs": [
+     "monopoly-mr-mc",
+     "monopoly-price-setting"
+    ],
+    "type": "practice",
+    "prompt": "A monopoly finds that at Q = 100, MR = MC = $15. At Q = 100, the market demand curve indicates consumers will pay $25 per unit, and the average total cost is $18. How should the monopoly set its price and what is its profit?",
+    "choices": [
+     {
+      "text": "Set P = $15 and profit = $300",
+      "feedback": "Incorrect. $15 is marginal revenue and marginal cost, but a monopoly charges the price indicated by the market demand curve, not MR."
+     },
+     {
+      "text": "Set P = $25 and profit = $700",
+      "feedback": "Correct! The firm produces where MR = MC (Q = 100), charges P = $25 from the demand curve, and earns Profit = (P - ATC) * Q = ($25 - $18) * 100 = $700."
+     },
+     {
+      "text": "Set P = $18 and profit = $0",
+      "feedback": "Incorrect. $18 is the average total cost. Charging $18 results in zero profit, but the firm can charge $25 based on consumer demand."
+     },
+     {
+      "text": "Set P = $25 and profit = $2,500",
+      "feedback": "Incorrect. $2,500 is total revenue ($25 * 100), not profit. Profit requires subtracting total cost ($18 * 100 = $1,800)."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Select the quantity where MR equals MC, find the price on the demand curve, and subtract total cost from total revenue to find profit.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

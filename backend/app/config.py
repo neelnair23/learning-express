@@ -32,8 +32,20 @@ def gemini_api_key() -> str | None:
     return os.environ.get("GEMINI_API_KEY") or None
 
 
+# Answer sections in textbooks often span 8-10 pages; see results/summary.md.
+DEFAULT_RETRIEVAL_PAGES = 10
+
+
 def gemini_models() -> tuple[str, ...]:
     """Models to try in order (fallback chain). Override with GEMINI_MODELS=a,b,c."""
     configured = os.environ.get("GEMINI_MODELS", "")
     models = tuple(m.strip() for m in configured.split(",") if m.strip())
     return models or DEFAULT_GEMINI_MODELS
+
+
+def retrieval_pages() -> int:
+    """How many PDF pages retrieval sends the model (RAG). Override with RETRIEVAL_PAGES=n."""
+    try:
+        return max(1, int(os.environ.get("RETRIEVAL_PAGES", "")))
+    except ValueError:
+        return DEFAULT_RETRIEVAL_PAGES

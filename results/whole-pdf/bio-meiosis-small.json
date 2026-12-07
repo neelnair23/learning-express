@@ -1,0 +1,220 @@
+{
+ "case": "bio-meiosis",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 10,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 18.01,
+ "prompt_tokens": 5795,
+ "output_tokens": 5014,
+ "quotes": [
+  {
+   "id": "src-mitosis-div",
+   "status": "verified",
+   "score": 100.0,
+   "page": 8,
+   "on_gold": true
+  },
+  {
+   "id": "src-meiosis-div",
+   "status": "verified",
+   "score": 100.0,
+   "page": 8,
+   "on_gold": true
+  },
+  {
+   "id": "src-reduction",
+   "status": "verified",
+   "score": 100.0,
+   "page": 9,
+   "on_gold": true
+  },
+  {
+   "id": "src-meiosis1-unique",
+   "status": "verified",
+   "score": 100.0,
+   "page": 9,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (B) correctly identifies synapsis and crossing over as processes unique to meiosis I that do not occur in mitosis.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "comparing-meiosis-and-mitosis-34e496",
+  "title": "Comparing Meiosis and Mitosis",
+  "subject": "Biology",
+  "concept": "Key differences between meiosis and mitosis in division rounds, ploidy reduction, and genetic variation",
+  "sources": [
+   {
+    "id": "src-mitosis-div",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "Page 299",
+    "excerpt": "Mitosis is a single nuclear division that results in two nuclei that are usually partitioned into two new cells."
+   },
+   {
+    "id": "src-meiosis-div",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "Page 299",
+    "excerpt": "meiosis consists of two nuclear divisions resulting in four nuclei that are usually partitioned into four new, genetically distinct cells."
+   },
+   {
+    "id": "src-reduction",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "Page 300",
+    "excerpt": "When the chiasmata resolve and the tetrad is broken up with the homologous chromosomes moving to one pole or another, the ploidy level—the number of sets of chromosomes in each future nucleus—has been reduced from two to one. For this reason, meiosis I is referred to as a reductional division."
+   },
+   {
+    "id": "src-meiosis1-unique",
+    "title": "11.1 The Process of Meiosis",
+    "locator": "Page 300",
+    "excerpt": "In meiosis I, the homologous chromosome pairs physically meet and are bound together with the synaptonemal complex. Following this, the chromosomes develop chiasmata and undergo crossover between nonsister chromatids."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "divisions-and-outcomes",
+    "title": "Rounds of Division and Daughter Cells",
+    "sourceRefs": [
+     "src-mitosis-div",
+     "src-meiosis-div"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis consists of a single nuclear division, producing two daughter cells that are genetically identical to the parent cell.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mitosis involves a single division step, producing ",
+        "highlight": false
+       },
+       {
+        "text": "two genetically identical daughter cells",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "By contrast, meiosis includes two consecutive nuclear divisions, resulting in four daughter cells that are genetically distinct.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "In contrast, meiosis includes two consecutive nuclear divisions, yielding ",
+        "highlight": false
+       },
+       {
+        "text": "four genetically distinct haploid cells",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "reduction-and-pairing",
+    "title": "Ploidy Reduction and Chromosome Pairing",
+    "sourceRefs": [
+     "src-reduction",
+     "src-meiosis1-unique"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "During prophase I of meiosis, homologous chromosomes pair up in synapsis and exchange genetic material through crossing over, events that never occur in mitosis.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "During prophase I, homologous chromosomes pair in synapsis and perform ",
+        "highlight": false
+       },
+       {
+        "text": "crossing over between non-sister chromatids",
+        "highlight": true
+       },
+       {
+        "text": ", generating novel genetic combinations.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because meiosis I separates homologous chromosome pairs, the chromosome number per cell is halved from diploid to haploid, making it a reductional division.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Separating homologous chromosome pairs in meiosis I cuts the chromosome number in half, making it a ",
+        "highlight": false
+       },
+       {
+        "text": "reductional division",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meiosis-mitosis-quiz",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "src-reduction",
+     "src-meiosis1-unique"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following processes occurs uniquely during meiosis I and does NOT occur in mitosis?",
+    "choices": [
+     {
+      "text": "Separation of sister chromatids at anaphase",
+      "feedback": "Incorrect. Sister chromatids separate in both mitotic anaphase and meiotic anaphase II."
+     },
+     {
+      "text": "Synapsis and crossing over between homologous chromosomes",
+      "feedback": "Correct! Synapsis and crossing over occur only during prophase I of meiosis."
+     },
+     {
+      "text": "Alignment of single chromosomes at the equatorial plate",
+      "feedback": "Incorrect. Individual chromosomes line up during mitosis and metaphase II of meiosis."
+     },
+     {
+      "text": "Pre-division DNA replication during S phase",
+      "feedback": "Incorrect. Both mitosis and meiosis are preceded by a single round of DNA replication in S phase."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall which event involves pairing up homologous chromosome pairs to form tetrads and exchange genetic segments.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

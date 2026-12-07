@@ -1,0 +1,216 @@
+{
+ "case": "calc-ftc",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   53,
+   58,
+   56,
+   113,
+   2
+  ],
+  "scores": [
+   0.694,
+   0.648,
+   0.634,
+   0.617,
+   0.531
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.83,
+ "prompt_tokens": 2649,
+ "output_tokens": 5274,
+ "quotes": [
+  {
+   "id": "ftc-source-1",
+   "status": "verified",
+   "score": 96.1,
+   "page": 52,
+   "on_gold": true
+  },
+  {
+   "id": "ftc-source-2",
+   "status": "verified",
+   "score": 100.0,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "ftc-source-3",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) correctly states the method for evaluating a definite integral using an antiderivative according to FTC Part 2, and no other option is correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "fundamental-theorem-of-calculus-39a781",
+  "title": "Fundamental Theorem of Calculus",
+  "subject": "Calculus",
+  "concept": "Connecting differentiation and integration through the two parts of the Fundamental Theorem of Calculus",
+  "sources": [
+   {
+    "id": "ftc-source-1",
+    "title": "Calculus Volume 1",
+    "locator": "Page 54, Section 5.3",
+    "excerpt": "The Fundamental Theorem of Calculus has two parts that we examine in this section. Its very name indicates how central this theorem is to the entire development of calculus."
+   },
+   {
+    "id": "ftc-source-2",
+    "title": "Calculus Volume 1",
+    "locator": "Page 57, Section 5.3",
+    "excerpt": "Not only does it establish a relationship between integration and differentiation, but also it guarantees that any integrable function has an antiderivative."
+   },
+   {
+    "id": "ftc-source-3",
+    "title": "Calculus Volume 1",
+    "locator": "Page 59, Section 5.3",
+    "excerpt": "The Fundamental Theorem of Calculus, Part 2 (also known as the evaluation theorem) states that if we can find an antiderivative for the integrand, then we can evaluate the definite integral by evaluating the antiderivative at the endpoints of the interval and subtracting."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "ftc-overview",
+    "title": "Overview of the Fundamental Theorem",
+    "sourceRefs": [
+     "ftc-source-1",
+     "ftc-source-2"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The Fundamental Theorem of Calculus establishes a direct connection between differentiation and integration as inverse operations.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The Fundamental Theorem of Calculus connects ",
+        "highlight": false
+       },
+       {
+        "text": "differentiation and integration",
+        "highlight": true
+       },
+       {
+        "text": " as inverse mathematical operations.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Part 1 shows that an accumulation function defined by an integral acts as an antiderivative for the integrand.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Part 1 guarantees that an integral accumulator creates an ",
+        "highlight": false
+       },
+       {
+        "text": "antiderivative of the integrand",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Part 2 gives us a powerful practical tool to compute definite integrals using endpoint values of antiderivatives.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Part 2 evaluates definite integrals by ",
+        "highlight": false
+       },
+       {
+        "text": "subtracting endpoint values",
+        "highlight": true
+       },
+       {
+        "text": " of an antiderivative.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ftc-equations",
+    "title": "Formulas for Part 1 and Part 2",
+    "sourceRefs": [
+     "ftc-source-2",
+     "ftc-source-3"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Part 1 states that taking the derivative of an accumulation integral returns the original continuous integrand.",
+      "durationMs": 5000,
+      "latex": "\\frac{d}{dx} \\int_{a}^{x} f(t)\\,dt = f(x)",
+      "note": "Part 1: Derivative of an integral"
+     },
+     {
+      "narration": "Part 2 states that the definite integral of f of x from a to b equals F of b minus F of a, where F is an antiderivative.",
+      "durationMs": 5000,
+      "latex": "\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)",
+      "note": "Part 2: Evaluation theorem"
+     }
+    ]
+   },
+   {
+    "id": "ftc-practice",
+    "title": "Check Your Knowledge",
+    "sourceRefs": [
+     "ftc-source-3"
+    ],
+    "type": "practice",
+    "prompt": "According to Part 2 of the Fundamental Theorem of Calculus, how do you evaluate a definite integral of a continuous function f(x) from a to b?",
+    "choices": [
+     {
+      "text": "Multiply the derivative of f(x) by the interval length (b - a).",
+      "feedback": "Incorrect. Part 2 uses antiderivatives rather than derivatives to evaluate definite integrals."
+     },
+     {
+      "text": "Find an antiderivative F(x) and compute F(b) - F(a).",
+      "feedback": "Correct! FTC Part 2 allows you to evaluate the definite integral by subtracting the antiderivative's value at lower endpoint a from upper endpoint b."
+     },
+     {
+      "text": "Take the derivative of f(x) at b and subtract the derivative at a.",
+      "feedback": "Incorrect. The evaluation theorem requires evaluating an antiderivative F(x), not differentiating the integrand f(x)."
+     },
+     {
+      "text": "Divide the definite integral by (b - a) to get the area.",
+      "feedback": "Incorrect. Dividing the definite integral by (b - a) calculates the average value of the function, not the integral itself."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about how antiderivatives and the boundary points of the interval are combined in the evaluation theorem.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

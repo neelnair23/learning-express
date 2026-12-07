@@ -1,0 +1,244 @@
+{
+ "case": "micro-price-ceiling",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 4,
+ "retrieval": {
+  "pages": [
+   1,
+   2,
+   3,
+   0
+  ],
+  "scores": [
+   0.715,
+   0.553,
+   0.498,
+   0.25
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.0,
+ "prompt_tokens": 2678,
+ "output_tokens": 4460,
+ "quotes": [
+  {
+   "id": "source-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "source-shortage",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "source-irony",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  },
+  {
+   "id": "source-quality",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A correctly states that quantity demanded exceeds quantity supplied creating a shortage, which is the direct outcome of a binding price ceiling.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "impact-of-price-ceilings-7dd56a",
+  "title": "Impact of Price Ceilings",
+  "subject": "Economics",
+  "concept": "Effects of a Binding Price Ceiling on Market Equilibrium",
+  "sources": [
+   {
+    "id": "source-definition",
+    "title": "3.4 Price Ceilings and Price Floors",
+    "locator": "Page 2",
+    "excerpt": "A price ceiling is a legal maximum price that one pays for some good or service. A government imposes price ceilings in order to keep the price of some necessary good or service affordable."
+   },
+   {
+    "id": "source-shortage",
+    "title": "3.4 Price Ceilings and Price Floors",
+    "locator": "Page 3",
+    "excerpt": "However, when the market price is not allowed to rise to the equilibrium level, quantity demanded exceeds quantity supplied, and thus a shortage occurs."
+   },
+   {
+    "id": "source-irony",
+    "title": "3.4 Price Ceilings and Price Floors",
+    "locator": "Page 3",
+    "excerpt": "One of the ironies of price ceilings is that while the price ceiling was intended to help renters, there are actually fewer apartments rented out under the price ceiling (15,000 rental units) than would be the case at the market rent of $600 (17,000 rental units)."
+   },
+   {
+    "id": "source-quality",
+    "title": "3.4 Price Ceilings and Price Floors",
+    "locator": "Page 3",
+    "excerpt": "Thus, if renters obtain “cheaper” housing than the market requires, they tend to also end up with lower quality housing."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-definition",
+    "title": "What Happens Under a Price Ceiling",
+    "sourceRefs": [
+     "source-definition",
+     "source-shortage"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A price ceiling sets a legal maximum price to keep goods affordable, but placing it below market equilibrium prevents price from balancing the market.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A price ceiling is a legal maximum price designed to keep essential goods affordable, but when set below equilibrium, ",
+        "highlight": false
+       },
+       {
+        "text": "it prevents price from adjusting upward",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because buyers want more at lower prices while suppliers produce less, quantity demanded exceeds quantity supplied.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "At this lower legal price, buyers want to purchase more while sellers supply less, so ",
+        "highlight": false
+       },
+       {
+        "text": "quantity demanded exceeds quantity supplied",
+        "highlight": true
+       },
+       {
+        "text": ", causing a market shortage.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-shortage-math",
+    "title": "Calculating Market Shortage",
+    "sourceRefs": [
+     "source-shortage",
+     "source-irony"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Consider a rent control example where the government caps monthly apartment rent at 500 dollars.",
+      "durationMs": 4500,
+      "latex": "P_{\\text{ceiling}} = \\$500",
+      "note": "Legally capped rent"
+     },
+     {
+      "narration": "At 500 dollars, renters demand 19,000 apartments, while landlords only supply 15,000 units.",
+      "durationMs": 5000,
+      "latex": "Q_d = 19{,}000, \\quad Q_s = 15{,}000",
+      "note": "Demand and supply at capped price"
+     },
+     {
+      "narration": "Subtracting quantity supplied from quantity demanded gives an unfulfilled demand shortage of 4,000 units.",
+      "durationMs": 5000,
+      "latex": "\\text{Shortage} = Q_d - Q_s = 19{,}000 - 15{,}000 = 4{,}000",
+      "note": "Market shortage"
+     }
+    ]
+   },
+   {
+    "id": "scene-quality-and-supply",
+    "title": "Secondary Effects of Price Ceilings",
+    "sourceRefs": [
+     "source-irony",
+     "source-quality"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Price ceilings can produce unintended outcomes, such as fewer total transactions and deteriorating maintenance.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Ironically, fewer housing units are actually rented under rent control than at market price, and lower landlord revenues lead to ",
+        "highlight": false
+       },
+       {
+        "text": "deteriorating housing quality",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "source-shortage"
+    ],
+    "type": "practice",
+    "prompt": "What direct market outcome occurs when the government sets a price ceiling below the equilibrium price?",
+    "choices": [
+     {
+      "text": "Quantity demanded exceeds quantity supplied, creating a shortage.",
+      "feedback": "Correct! A price capped below equilibrium encourages higher demand but discourages supply, causing a shortage."
+     },
+     {
+      "text": "Quantity supplied exceeds quantity demanded, creating a surplus.",
+      "feedback": "Incorrect. A surplus occurs when a price floor keeps the price above equilibrium."
+     },
+     {
+      "text": "The supply curve shifts to the right to meet consumer demand.",
+      "feedback": "Incorrect. A price change causes movement along the curve, not a shift of the supply curve."
+     },
+     {
+      "text": "The market price automatically rises to eliminate excess demand.",
+      "feedback": "Incorrect. The price ceiling is a legal maximum that prevents the price from rising to equilibrium."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about how consumers and producers react when the price is held legally lower than the market equilibrium price.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

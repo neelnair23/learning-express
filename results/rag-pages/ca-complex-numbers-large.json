@@ -1,0 +1,196 @@
+{
+ "case": "ca-complex-numbers",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   59,
+   58,
+   60,
+   57,
+   62
+  ],
+  "scores": [
+   0.712,
+   0.625,
+   0.622,
+   0.616,
+   0.591
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.09,
+ "prompt_tokens": 3203,
+ "output_tokens": 3766,
+ "quotes": [
+  {
+   "id": "complex-number-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  },
+  {
+   "id": "multiplying-complex-numbers",
+   "status": "unverified",
+   "score": 77.1,
+   "page": 59,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is mathematically correct since expanding (3 - 4i)(2 + 3i) yields 18 + i, and no other option is correct.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-and-multiplying-complex-numbers-86dc3c",
+  "title": "Understanding and Multiplying Complex Numbers",
+  "subject": "Algebra",
+  "concept": "Defining complex numbers in standard form and multiplying them using the FOIL method.",
+  "sources": [
+   {
+    "id": "complex-number-definition",
+    "title": "2.4 Complex Numbers",
+    "locator": "Page 123",
+    "excerpt": "A complex number is a number of the form a + bi where a is the real part of the complex number. b is the imaginary part of the complex number."
+   },
+   {
+    "id": "multiplying-complex-numbers",
+    "title": "2.4 Complex Numbers",
+    "locator": "Page 126",
+    "excerpt": "We can use either the distributive property or more specifically the FOIL method because we are dealing with binomials. The difference with complex numbers is that when we get a squared term, i^2, it equals -1."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "explanation-scene",
+    "title": "What is a Complex Number?",
+    "sourceRefs": [
+     "complex-number-definition",
+     "multiplying-complex-numbers"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A complex number consists of a real component and an imaginary component written in standard form as a plus bi.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "A complex number is written in the form a + bi, where a is the real part and b is the ",
+        "highlight": false
+       },
+       {
+        "text": "imaginary part",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To multiply two complex numbers, treat them like binomials using the FOIL method and replace i squared with negative one.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Multiply complex numbers using the FOIL method and substitute ",
+        "highlight": false
+       },
+       {
+        "text": "i^2 = -1",
+        "highlight": true
+       },
+       {
+        "text": " to simplify the product.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "equations-scene",
+    "title": "Worked Example: Multiplying Complex Numbers",
+    "sourceRefs": [
+     "multiplying-complex-numbers"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us multiply four plus three i by two minus five i using the FOIL method.",
+      "durationMs": 4500,
+      "latex": "(4 + 3i)(2 - 5i) = 4(2) - 4(5i) + 3i(2) - 3i(5i)",
+      "note": "Apply the FOIL method"
+     },
+     {
+      "narration": "Multiply each pair of terms to expand the expression.",
+      "durationMs": 4000,
+      "latex": "= 8 - 20i + 6i - 15i^2",
+      "note": "Expand products"
+     },
+     {
+      "narration": "Substitute negative one for i squared and combine the imaginary terms.",
+      "durationMs": 5000,
+      "latex": "= 8 - 14i - 15(-1)",
+      "note": "Substitute i^2 = -1"
+     },
+     {
+      "narration": "Finally, add the real parts together to state the answer in standard form.",
+      "durationMs": 4500,
+      "latex": "= 23 - 14i",
+      "note": "Combine real terms (8 + 15 = 23)"
+     }
+    ]
+   },
+   {
+    "id": "practice-scene",
+    "title": "Practice: Multiply Complex Numbers",
+    "sourceRefs": [
+     "multiplying-complex-numbers"
+    ],
+    "type": "practice",
+    "prompt": "Multiply the complex numbers: (3 - 4i)(2 + 3i). What is the result in standard form a + bi?",
+    "choices": [
+     {
+      "text": "18 + i",
+      "feedback": "Correct! Expanding gives 6 + 9i - 8i - 12i^2. Replacing i^2 with -1 gives 6 + i + 12 = 18 + i."
+     },
+     {
+      "text": "6 - 12i",
+      "feedback": "Incorrect. Remember to multiply the inner and outer terms using FOIL and replace i^2 with -1."
+     },
+     {
+      "text": "-6 + i",
+      "feedback": "Incorrect. Notice that -12i^2 becomes -12(-1) = +12, which adds to +6 to equal +18."
+     },
+     {
+      "text": "18 - i",
+      "feedback": "Incorrect. Check your imaginary terms: +9i minus 8i equals +1i, not -1i."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Expand using the FOIL method, then replace i squared with negative one and combine real and imaginary parts.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

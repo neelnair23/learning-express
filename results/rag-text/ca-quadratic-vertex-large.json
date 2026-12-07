@@ -1,0 +1,204 @@
+{
+ "case": "ca-quadratic-vertex",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   54,
+   68,
+   59,
+   55,
+   58
+  ],
+  "scores": [
+   0.713,
+   0.66,
+   0.657,
+   0.647,
+   0.64
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 14.28,
+ "prompt_tokens": 2074,
+ "output_tokens": 4320,
+ "quotes": [
+  {
+   "id": "openstax-vertex-form",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-finding-vertex",
+   "status": "unverified",
+   "score": 80.0,
+   "page": 54,
+   "on_gold": false
+  },
+  {
+   "id": "openstax-max-min",
+   "status": "verified",
+   "score": 100.0,
+   "page": 58,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) correctly identifies the vertex at (2, -5) and determines that it is a minimum value because the coefficient a = 2 is greater than 0.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-interpreting-the-vertex-of-a-quadrat-0f559f",
+  "title": "Finding and Interpreting the Vertex of a Quadratic Function",
+  "subject": "Algebra",
+  "concept": "Calculating the vertex coordinates of a quadratic function and identifying it as a maximum or minimum value.",
+  "sources": [
+   {
+    "id": "openstax-vertex-form",
+    "title": "College Algebra",
+    "locator": "Page 55, Section 5.1",
+    "excerpt": "Because the vertex appears in the standard form of the quadratic function, this form is also known as the vertex form of a quadratic function. As with the general form, if the parabola opens upward and the vertex is a minimum. If the parabola opens downward, and the vertex is a maximum."
+   },
+   {
+    "id": "openstax-finding-vertex",
+    "title": "College Algebra",
+    "locator": "Page 56, Section 5.1",
+    "excerpt": "The standard form of a quadratic function is f(x) = a(x-h)^2 + k. The vertex is located at (h,k). In practice, though, it is usually easier to remember that k is the output value of the function when the input is h = -b/(2a)."
+   },
+   {
+    "id": "openstax-max-min",
+    "title": "College Algebra",
+    "locator": "Page 59, Section 5.1",
+    "excerpt": "One reason we may want to identify the vertex of the parabola is that this point will inform us where the maximum or minimum value of the output occurs, and where it occurs."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "vertex-explanation-scene",
+    "title": "What is the Vertex?",
+    "sourceRefs": [
+     "openstax-vertex-form",
+     "openstax-max-min"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "The vertex is the turning point of a parabola, representing either the highest or lowest point on the graph.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "The vertex is the turning point of a parabola, representing the ",
+        "highlight": false
+       },
+       {
+        "text": "maximum or minimum value",
+        "highlight": true
+       },
+       {
+        "text": " of the function.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When the parabola opens upward, the vertex is the lowest point. When it opens downward, the vertex is the highest point.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The direction the parabola opens tells you if the vertex is a ",
+        "highlight": false
+       },
+       {
+        "text": "highest or lowest point",
+        "highlight": true
+       },
+       {
+        "text": " on the graph.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vertex-equations-scene",
+    "title": "Finding Vertex Coordinates",
+    "sourceRefs": [
+     "openstax-finding-vertex"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "From general form, calculate the horizontal position h using negative b over two a.",
+      "durationMs": 4500,
+      "latex": "h = -\\frac{b}{2a}",
+      "note": "x-coordinate of the vertex"
+     },
+     {
+      "narration": "Substitute h back into the function to find the vertical value k.",
+      "durationMs": 4500,
+      "latex": "k = f(h) = f\\left(-\\frac{b}{2a}\\right)",
+      "note": "y-coordinate of the vertex"
+     },
+     {
+      "narration": "Write the function in standard form using the vertex coordinates (h, k).",
+      "durationMs": 5000,
+      "latex": "f(x) = a(x - h)^2 + k",
+      "note": "Standard or vertex form"
+     }
+    ]
+   },
+   {
+    "id": "vertex-practice-scene",
+    "title": "Practice Finding the Vertex",
+    "sourceRefs": [
+     "openstax-finding-vertex",
+     "openstax-max-min"
+    ],
+    "type": "practice",
+    "prompt": "For the quadratic function f(x) = 2x^2 - 8x + 3, what is the vertex and does it represent a maximum or minimum value?",
+    "choices": [
+     {
+      "text": "Vertex at (2, -5), which is a minimum value.",
+      "feedback": "Correct! h = -(-8)/(2*2) = 2, and f(2) = 2(4) - 16 + 3 = -5. Since a = 2 > 0, the parabola opens upward, making it a minimum."
+     },
+     {
+      "text": "Vertex at (2, -5), which is a maximum value.",
+      "feedback": "Incorrect. The coordinates are right, but since a = 2 is positive, the parabola opens upward, so the vertex is a minimum, not a maximum."
+     },
+     {
+      "text": "Vertex at (-2, 27), which is a minimum value.",
+      "feedback": "Incorrect. Check your sign for h: h = -b/(2a) = -(-8)/(2*2) = +2."
+     },
+     {
+      "text": "Vertex at (4, 3), which is a maximum value.",
+      "feedback": "Incorrect. Calculate h = -b/(2a) using a = 2 and b = -8 to find h = 2, then evaluate f(2)."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Calculate h using negative b over two a, substitute it to find k, and check the sign of a to determine if it is a maximum or minimum.",
+      "durationMs": 6000
+     }
+    ]
+   }
+  ]
+ }
+}

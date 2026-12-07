@@ -1,0 +1,231 @@
+{
+ "case": "ca-inverse-functions",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   61,
+   59,
+   55,
+   64,
+   58,
+   66,
+   63,
+   56,
+   57,
+   54
+  ],
+  "scores": [
+   0.618,
+   0.593,
+   0.579,
+   0.561,
+   0.543,
+   0.523,
+   0.522,
+   0.512,
+   0.511,
+   0.509
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 19.62,
+ "prompt_tokens": 5805,
+ "output_tokens": 3792,
+ "quotes": [
+  {
+   "id": "definition-inverse",
+   "status": "verified",
+   "score": 100.0,
+   "page": 54,
+   "on_gold": true
+  },
+  {
+   "id": "algebraic-steps",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  },
+  {
+   "id": "finding-inverse-example",
+   "status": "unverified",
+   "score": 54.2,
+   "page": 0,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) accurately states that both function compositions must simplify to x to guarantee that g(x) is the inverse of f(x).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-verifying-inverse-functions-bbb6d7",
+  "title": "Finding and Verifying Inverse Functions",
+  "subject": "Algebra",
+  "concept": "How to algebraically find the inverse of a function and verify it using function composition",
+  "sources": [
+   {
+    "id": "definition-inverse",
+    "title": "3.7 Inverse Functions",
+    "locator": "Page 289",
+    "excerpt": "Given a function f(x), we can verify whether some other function g(x) is the inverse of f(x) by checking if both g(f(x)) = x and f(g(x)) = x are true."
+   },
+   {
+    "id": "algebraic-steps",
+    "title": "3.7 Inverse Functions",
+    "locator": "Page 290",
+    "excerpt": "Determine whether f(g(x)) = x or g(f(x)) = x. If both statements are true, then g = f^-1 and f = g^-1."
+   },
+   {
+    "id": "finding-inverse-example",
+    "title": "3.7 Inverse Functions",
+    "locator": "Page 296",
+    "excerpt": "Set up an equation y = 2/(x-3) + 4. Subtract 4 from both sides: y-4 = 2/(x-3). Multiply both sides by x-3 and divide by y-4: x-3 = 2/(y-4). Add 3 to both sides: x = 2/(y-4) + 3."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "inverse-concept",
+    "title": "Understanding Inverse Functions",
+    "sourceRefs": [],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "An inverse function reverses the operations of the original function, effectively interchanging input and output values.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "An inverse function ",
+        "highlight": false
+       },
+       {
+        "text": "swaps input and output values",
+        "highlight": true
+       },
+       {
+        "text": " of the original function.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To find an inverse algebraically, replace the function output with y, solve for x in terms of y, and then swap the variable names.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "To find an inverse, solve for x and then ",
+        "highlight": false
+       },
+       {
+        "text": "switch x and y",
+        "highlight": true
+       },
+       {
+        "text": " to express the new rule.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To verify your result, compose the function with its inverse in both directions to ensure every operation is undone.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "You verify an inverse by checking that both compositions ",
+        "highlight": false
+       },
+       {
+        "text": "simplify to x",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "finding-inverse-step-by-step",
+    "title": "Finding and Checking an Inverse",
+    "sourceRefs": [],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us find the inverse of f of x equals 4 x plus 1. Start by replacing f of x with y.",
+      "durationMs": 4000,
+      "latex": "y = 4x + 1",
+      "note": "Set y equal to f(x)"
+     },
+     {
+      "narration": "Next, isolate x by subtracting 1 from both sides and dividing by 4.",
+      "durationMs": 4500,
+      "latex": "x = \\frac{y - 1}{4}",
+      "note": "Solve for x in terms of y"
+     },
+     {
+      "narration": "Swap x and y to write the inverse function g of x.",
+      "durationMs": 4500,
+      "latex": "g(x) = \\frac{x - 1}{4}",
+      "note": "Switch x and y to obtain g(x) = f^{-1}(x)"
+     },
+     {
+      "narration": "Finally, verify the answer by evaluating f of g of x to confirm it simplifies to x.",
+      "durationMs": 5000,
+      "latex": "f(g(x)) = 4\\left(\\frac{x - 1}{4}\\right) + 1 = x",
+      "note": "Composition verifies f(g(x)) = x"
+     }
+    ]
+   },
+   {
+    "id": "practice-inverse-check",
+    "title": "Verifying Inverse Functions",
+    "sourceRefs": [],
+    "type": "practice",
+    "prompt": "Which condition guarantees that g(x) is the inverse function of f(x) for all x in their domain?",
+    "choices": [
+     {
+      "text": "f(g(x)) = 1 and g(f(x)) = 1",
+      "feedback": "Incorrect. The composition of inverse functions must return the original input x, not 1."
+     },
+     {
+      "text": "f(g(x)) = x and g(f(x)) = x",
+      "feedback": "Correct! Two functions are inverses if and only if both compositions simplify to x."
+     },
+     {
+      "text": "f(x) * g(x) = 1",
+      "feedback": "Incorrect. That defines a multiplicative reciprocal, not an inverse function."
+     },
+     {
+      "text": "f(x) + g(x) = 0",
+      "feedback": "Incorrect. That defines an additive inverse, not an inverse function."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about what value must be returned when a function's action is completely undone by its inverse.",
+      "durationMs": 4500
+     }
+    ]
+   }
+  ]
+ }
+}

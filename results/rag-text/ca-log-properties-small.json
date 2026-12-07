@@ -1,0 +1,241 @@
+{
+ "case": "ca-log-properties",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 12,
+ "retrieval": {
+  "pages": [
+   4,
+   3,
+   5,
+   6,
+   2
+  ],
+  "scores": [
+   0.768,
+   0.749,
+   0.725,
+   0.721,
+   0.667
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 17.52,
+ "prompt_tokens": 2306,
+ "output_tokens": 3860,
+ "quotes": [
+  {
+   "id": "openstax-product-rule",
+   "status": "verified",
+   "score": 96.2,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-quotient-rule",
+   "status": "verified",
+   "score": 100.0,
+   "page": 3,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-power-rule",
+   "status": "verified",
+   "score": 93.7,
+   "page": 3,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (A) correctly applies the quotient and power rules to expand log_b(x^3 / y) as 3 log_b(x) - log_b(y).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "logarithm-rules-product-quotient-and-power-d0704d",
+  "title": "Logarithm Rules: Product, Quotient, and Power",
+  "subject": "Algebra",
+  "concept": "Expanding and simplifying logarithmic expressions using product, quotient, and power rules",
+  "sources": [
+   {
+    "id": "openstax-product-rule",
+    "title": "Logarithmic Properties",
+    "locator": "Page 592, Section 6.5",
+    "excerpt": "The product rule for logarithms says that the logarithm of a product is equal to a sum of logarithms. Because logs are exponents, and we multiply like bases, we can add the exponents."
+   },
+   {
+    "id": "openstax-quotient-rule",
+    "title": "Logarithmic Properties",
+    "locator": "Page 593, Section 6.5",
+    "excerpt": "The quotient rule for logarithms says that the logarithm of a quotient is equal to a difference of logarithms."
+   },
+   {
+    "id": "openstax-power-rule",
+    "title": "Logarithmic Properties",
+    "locator": "Page 594, Section 6.5",
+    "excerpt": "The power rule for logarithms says that the log of a power is equal to the exponent times the log of the base."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-intro",
+    "title": "Understanding Logarithmic Properties",
+    "sourceRefs": [
+     "openstax-product-rule",
+     "openstax-quotient-rule",
+     "openstax-power-rule"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Logarithms represent exponents, so multiplying terms inside a logarithm corresponds to adding separate logarithms.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Logarithms track exponents. The ",
+        "highlight": false
+       },
+       {
+        "text": "product rule",
+        "highlight": true
+       },
+       {
+        "text": " converts a product inside the argument into a sum of separate logarithms.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Dividing terms inside a logarithm corresponds to subtracting their logarithms.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Similarly, the ",
+        "highlight": false
+       },
+       {
+        "text": "quotient rule",
+        "highlight": true
+       },
+       {
+        "text": " splits a fraction inside the logarithm into a difference of logarithms.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Taking the logarithm of a power turns the exponent into a regular multiplier out front.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Finally, the ",
+        "highlight": false
+       },
+       {
+        "text": "power rule",
+        "highlight": true
+       },
+       {
+        "text": " brings an exponent inside the argument out front as a multiplying coefficient.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-product-quotient",
+    "title": "Applying Product and Quotient Rules",
+    "sourceRefs": [
+     "openstax-product-rule",
+     "openstax-quotient-rule"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, use the quotient rule to separate the numerator and denominator into a difference of logarithms.",
+      "durationMs": 5000,
+      "latex": "\\log_b\\left(\\frac{M \\cdot N}{K}\\right) = \\log_b(M \\cdot N) - \\log_b(K)",
+      "note": "Quotient Rule"
+     },
+     {
+      "narration": "Next, use the product rule on the first term to split the product into a sum of logarithms.",
+      "durationMs": 5000,
+      "latex": "= \\log_b(M) + \\log_b(N) - \\log_b(K)",
+      "note": "Product Rule"
+     }
+    ]
+   },
+   {
+    "id": "scene-power-rule",
+    "title": "Applying the Power Rule",
+    "sourceRefs": [
+     "openstax-power-rule"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "The power rule states that an exponent inside the logarithm becomes a leading coefficient.",
+      "durationMs": 5000,
+      "latex": "\\log_b(x^k) = k \\cdot \\log_b(x)",
+      "note": "Power Rule"
+     },
+     {
+      "narration": "We can also rewrite radical expressions as fractional exponents before applying the power rule.",
+      "durationMs": 5000,
+      "latex": "\\log_b(\\sqrt{x}) = \\log_b(x^{1/2}) = \\frac{1}{2} \\log_b(x)",
+      "note": "Radicals as Exponents"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Practice Question",
+    "sourceRefs": [
+     "openstax-product-rule",
+     "openstax-quotient-rule",
+     "openstax-power-rule"
+    ],
+    "type": "practice",
+    "prompt": "Which expression is equivalent to fully expanding log_b(x^3 / y)?",
+    "choices": [
+     {
+      "text": "3 log_b(x) - log_b(y)",
+      "feedback": "Correct! The quotient rule changes division into subtraction, and the power rule brings exponent 3 out front."
+     },
+     {
+      "text": "log_b(3x) - log_b(y)",
+      "feedback": "Incorrect. The exponent 3 becomes a multiplier in front of the logarithm, not inside the argument."
+     },
+     {
+      "text": "3 log_b(x) / log_b(y)",
+      "feedback": "Incorrect. Division inside the argument translates to a difference of logarithms, not division of logarithms."
+     },
+     {
+      "text": "3 log_b(x) + log_b(y)",
+      "feedback": "Incorrect. The quotient rule requires subtraction between terms, not addition."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "First split the quotient into a subtraction of logarithms, then bring the exponent out front.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "case": "ca-complex-numbers",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   59,
+   58,
+   60,
+   57,
+   62
+  ],
+  "scores": [
+   0.712,
+   0.625,
+   0.622,
+   0.616,
+   0.591
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 23.12,
+ "prompt_tokens": 1964,
+ "output_tokens": 4982,
+ "quotes": [
+  {
+   "id": "openstax-def",
+   "status": "verified",
+   "score": 96.4,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "openstax-foil",
+   "status": "unverified",
+   "score": 77.1,
+   "page": 59,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because (1 + 2i)(3 + i) = 3 + i + 6i + 2i^2 = 3 + 7i - 2 = 1 + 7i.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "complex-numbers-and-multiplication-2229f0",
+  "title": "Complex Numbers and Multiplication",
+  "subject": "Algebra",
+  "concept": "Standard form of complex numbers and multiplication using FOIL",
+  "sources": [
+   {
+    "id": "openstax-def",
+    "title": "College Algebra (OpenStax)",
+    "locator": "Page 58, Section 2.4",
+    "excerpt": "A complex number is a number of the form a+bi where a is the real part of the complex number and b is the imaginary part of the complex number."
+   },
+   {
+    "id": "openstax-foil",
+    "title": "College Algebra (OpenStax)",
+    "locator": "Page 61, Section 2.4",
+    "excerpt": "We can use either the distributive property or more specifically the FOIL method because we are dealing with binomials. The difference with complex numbers is that when we get a squared term, it equals -1."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "complex-number-basics",
+    "title": "What is a Complex Number?",
+    "sourceRefs": [
+     "openstax-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A complex number is written in standard form as a plus bi.",
+      "durationMs": 4000,
+      "segments": [
+       {
+        "text": "A complex number has the standard form ",
+        "highlight": false
+       },
+       {
+        "text": "a + bi",
+        "highlight": true
+       },
+       {
+        "text": " combining two components.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The value a is the real part, while b represents the imaginary coefficient.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "The value a is real, while b is the ",
+        "highlight": false
+       },
+       {
+        "text": "imaginary part",
+        "highlight": true
+       },
+       {
+        "text": " multiplied by i.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "The imaginary unit i has the unique property that its square equals negative one.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "The imaginary unit i satisfies ",
+        "highlight": false
+       },
+       {
+        "text": "i^2 = -1",
+        "highlight": true
+       },
+       {
+        "text": " in calculations.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "multiplication-formula",
+    "title": "Multiplying Complex Numbers",
+    "sourceRefs": [
+     "openstax-foil"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "To multiply two complex numbers, expand them like binomials using FOIL.",
+      "durationMs": 5000,
+      "latex": "(a + bi)(c + di) = ac + adi + bci + bdi^2",
+      "note": "Expand using FOIL"
+     },
+     {
+      "narration": "Replace i squared with negative one.",
+      "durationMs": 4500,
+      "latex": "= ac + adi + bci + bd(-1)",
+      "note": "Substitute i^2 = -1"
+     },
+     {
+      "narration": "Group the real terms together and the imaginary terms together.",
+      "durationMs": 5000,
+      "latex": "= (ac - bd) + (ad + bc)i",
+      "note": "Combine real and imaginary parts"
+     }
+    ]
+   },
+   {
+    "id": "multiplication-example",
+    "title": "Worked Example",
+    "sourceRefs": [
+     "openstax-foil"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us multiply 2 plus 3i by 4 minus 5i using FOIL.",
+      "durationMs": 5000,
+      "latex": "(2 + 3i)(4 - 5i) = 8 - 10i + 12i - 15i^2",
+      "note": "Multiply First, Outer, Inner, Last terms"
+     },
+     {
+      "narration": "Combine middle imaginary terms and replace i squared with negative one.",
+      "durationMs": 5500,
+      "latex": "= 8 + 2i - 15(-1)",
+      "note": "-10i + 12i = 2i, and i^2 = -1"
+     },
+     {
+      "narration": "Add the real numbers to express the answer in standard form.",
+      "durationMs": 5000,
+      "latex": "= 23 + 2i",
+      "note": "8 + 15 = 23"
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Practice Problem",
+    "sourceRefs": [
+     "openstax-foil"
+    ],
+    "type": "practice",
+    "prompt": "Multiply the complex numbers: (1 + 2i)(3 + i)",
+    "choices": [
+     {
+      "text": "1 + 7i",
+      "feedback": "Correct! Expanding yields 3 + i + 6i + 2i^2, which simplifies to 3 + 7i - 2 = 1 + 7i."
+     },
+     {
+      "text": "5 + 7i",
+      "feedback": "Incorrect. Remember that i^2 = -1, so 2i^2 becomes -2, not +2."
+     },
+     {
+      "text": "3 + 2i",
+      "feedback": "Incorrect. You must multiply using FOIL rather than multiplying real parts and imaginary parts separately."
+     },
+     {
+      "text": "3 + 7i",
+      "feedback": "Incorrect. Don't forget to evaluate the last term, 2i^2, which equals -2."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Expand the product using FOIL and replace i squared with negative one to combine real terms.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

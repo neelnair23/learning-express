@@ -1,0 +1,217 @@
+{
+ "case": "bio-meiosis",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 10,
+ "retrieval": {
+  "pages": [
+   8,
+   9,
+   2,
+   7,
+   6,
+   0,
+   5,
+   1,
+   4,
+   3
+  ],
+  "scores": [
+   0.723,
+   0.716,
+   0.69,
+   0.651,
+   0.588,
+   0.582,
+   0.58,
+   0.562,
+   0.497,
+   0.489
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 20.83,
+ "prompt_tokens": 5795,
+ "output_tokens": 4141,
+ "quotes": [
+  {
+   "id": "source-division-count",
+   "status": "unverified",
+   "score": 77.0,
+   "page": 7,
+   "on_gold": false
+  },
+  {
+   "id": "source-meiosis-events",
+   "status": "verified",
+   "score": 91.8,
+   "page": 8,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the unique correct answer because synapsis and crossing over occur exclusively during prophase I of meiosis.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "comparing-meiosis-and-mitosis-2b58f9",
+  "title": "Comparing Meiosis and Mitosis",
+  "subject": "Biology",
+  "concept": "Differences in division count, genetic diversity, and ploidy between meiosis and mitosis",
+  "sources": [
+   {
+    "id": "source-division-count",
+    "title": "Meiosis and Sexual Reproduction",
+    "locator": "Page 299",
+    "excerpt": "Mitosis is a single nuclear division that results in two nuclei that are usually partitioned into two new cells. In contrast, meiosis consists of two nuclear divisions resulting in four nuclei that are usually partitioned into four new, genetically distinct cells."
+   },
+   {
+    "id": "source-meiosis-events",
+    "title": "Meiosis and Sexual Reproduction",
+    "locator": "Page 300",
+    "excerpt": "In meiosis I, the homologous chromosome pairs physically meet and are bound together with the synaptonemal complex. Following this, the chromosomes develop chiasmata and undergo crossover between nonsister chromatids. All of these events occur only in meiosis I."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-outcomes",
+    "title": "Division Count and Cell Outcomes",
+    "sourceRefs": [
+     "source-division-count"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mitosis consists of a single nuclear division that yields two genetically identical daughter cells with the same ploidy level as the parent cell.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Mitosis involves a single division that produces ",
+        "highlight": false
+       },
+       {
+        "text": "two genetically identical daughter cells",
+        "highlight": true
+       },
+       {
+        "text": " maintaining the original ploidy.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "In contrast, meiosis involves two successive nuclear divisions resulting in four genetically distinct haploid gametes.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Meiosis features two nuclear divisions yielding ",
+        "highlight": false
+       },
+       {
+        "text": "four genetically unique haploid cells",
+        "highlight": true
+       },
+       {
+        "text": " with half the original chromosome count.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-unique-events",
+    "title": "Unique Events in Meiosis I",
+    "sourceRefs": [
+     "source-meiosis-events"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "During prophase I of meiosis, homologous chromosomes pair in synapsis and undergo crossover, which does not occur in mitosis.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "In prophase I, homologous chromosomes pair up and undergo ",
+        "highlight": false
+       },
+       {
+        "text": "crossing over between nonsister chromatids",
+        "highlight": true
+       },
+       {
+        "text": ", introducing genetic recombination.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Because homologous pairs separate in meiosis I, the first division reduces the cell ploidy from diploid to haploid.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "Because homologous pairs separate, meiosis I functions as a ",
+        "highlight": false
+       },
+       {
+        "text": "reductional division",
+        "highlight": true
+       },
+       {
+        "text": " unlike any stage of mitosis.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Knowledge",
+    "sourceRefs": [
+     "source-meiosis-events"
+    ],
+    "type": "practice",
+    "prompt": "Which of the following processes occurs during meiosis but does NOT occur during mitosis?",
+    "choices": [
+     {
+      "text": "Separation of sister chromatids during anaphase",
+      "feedback": "Incorrect. Sister chromatids separate in both mitotic anaphase and meiotic anaphase II."
+     },
+     {
+      "text": "Synapsis and crossing over between homologous chromosomes",
+      "feedback": "Correct! Homologous chromosome pairing and crossover occur exclusively in prophase I of meiosis."
+     },
+     {
+      "text": "Alignment of chromosomes along the metaphase plate",
+      "feedback": "Incorrect. Chromosomes line up at the cell equator during metaphase in both mitosis and meiosis."
+     },
+     {
+      "text": "Replication of genomic DNA during interphase S phase",
+      "feedback": "Incorrect. DNA duplication during interphase precedes both mitotic and meiotic divisions."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Recall which special structural pairing and genetic exchange events take place exclusively during the first division of meiosis.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

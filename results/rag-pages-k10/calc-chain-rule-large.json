@@ -1,0 +1,236 @@
+{
+ "case": "calc-chain-rule",
+ "size": "large",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   57,
+   60,
+   56,
+   61,
+   62,
+   59,
+   63,
+   31,
+   94,
+   29
+  ],
+  "scores": [
+   0.671,
+   0.632,
+   0.618,
+   0.55,
+   0.545,
+   0.529,
+   0.522,
+   0.481,
+   0.475,
+   0.465
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 25.05,
+ "prompt_tokens": 5801,
+ "output_tokens": 5148,
+ "quotes": [
+  {
+   "id": "chain-rule-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  },
+  {
+   "id": "chain-rule-strategy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  },
+  {
+   "id": "chain-rule-example",
+   "status": "unverified",
+   "score": 80.0,
+   "page": 46,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is correct because the derivative of sin(7x + 2) is cos(7x + 2) multiplied by the derivative of the inner function 7, yielding 7 cos(7x + 2).",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "applying-the-chain-rule-78740e",
+  "title": "Applying the Chain Rule",
+  "subject": "Calculus",
+  "concept": "Differentiating Composite Functions with the Chain Rule",
+  "sources": [
+   {
+    "id": "chain-rule-definition",
+    "title": "3.6 The Chain Rule",
+    "locator": "Page 251",
+    "excerpt": "the derivative of the composite function h(x) = (f o g)(x) = f(g(x)) is given by h'(x) = f'(g(x)) g'(x)."
+   },
+   {
+    "id": "chain-rule-strategy",
+    "title": "3.6 The Chain Rule",
+    "locator": "Page 251",
+    "excerpt": "To differentiate h(x) = f(g(x)), begin by identifying f(x) and g(x). Find f'(x) and evaluate it at g(x) to obtain f'(g(x)). Find g'(x). Write h'(x) = f'(g(x)) g'(x)."
+   },
+   {
+    "id": "chain-rule-example",
+    "title": "3.6 The Chain Rule",
+    "locator": "Page 253",
+    "excerpt": "Find the derivative of h(x) = cos(5x^2). Let g(x) = 5x^2. Then g'(x) = 10x... h'(x) = -sin(5x^2) 10x = -10x sin(5x^2)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-chain-rule",
+    "title": "Understanding the Chain Rule",
+    "sourceRefs": [
+     "chain-rule-definition",
+     "chain-rule-strategy"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "When differentiating a composite function, we take the derivative of the outer function evaluated at the inner function, and multiply by the derivative of the inner function.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The chain rule states that the derivative of h(x) = f(g(x)) is ",
+        "highlight": false
+       },
+       {
+        "text": "the outer derivative evaluated at the inner function times the inner derivative",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To apply this rule, first separate your function into an outer part and an inner part.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "Start by ",
+        "highlight": false
+       },
+       {
+        "text": "identifying the outer function f(x) and inner function g(x)",
+        "highlight": true
+       },
+       {
+        "text": " from the expression.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Next, compute both derivatives and multiply them together while keeping the inner function inside the outer derivative.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Differentiate the outer function, keep g(x) inside, and ",
+        "highlight": false
+       },
+       {
+        "text": "multiply by g'(x)",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chain-rule-worked-example",
+    "title": "Worked Example: Differentiating cos(5x^2)",
+    "sourceRefs": [
+     "chain-rule-example"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Let us differentiate h(x) = cos(5x^2) by first identifying the inner and outer functions.",
+      "durationMs": 4500,
+      "latex": "h(x) = \\cos(5x^2)",
+      "note": "Outer function: f(u) = cos(u); Inner function: g(x) = 5x^2"
+     },
+     {
+      "narration": "The derivative of cosine is negative sine, evaluated at the unchanged inner function 5x squared.",
+      "durationMs": 4500,
+      "latex": "f'(g(x)) = -\\sin(5x^2)",
+      "note": "Differentiate outer function with respect to g(x)"
+     },
+     {
+      "narration": "Next, we find the derivative of the inner function 5x squared, which gives 10x.",
+      "durationMs": 4000,
+      "latex": "g'(x) = \\frac{d}{dx}(5x^2) = 10x",
+      "note": "Differentiate inner function"
+     },
+     {
+      "narration": "Finally, multiply the outer derivative by the inner derivative to get negative 10x sin(5x^2).",
+      "durationMs": 5000,
+      "latex": "h'(x) = -\\sin(5x^2) \\cdot 10x = -10x \\sin(5x^2)",
+      "note": "Combine outer derivative and inner derivative"
+     }
+    ]
+   },
+   {
+    "id": "chain-rule-practice",
+    "title": "Practice: Applying the Chain Rule",
+    "sourceRefs": [
+     "chain-rule-definition"
+    ],
+    "type": "practice",
+    "prompt": "What is the derivative of h(x) = sin(7x + 2)?",
+    "choices": [
+     {
+      "text": "7 cos(7x + 2)",
+      "feedback": "Correct! The outer derivative is cos(7x + 2) and the derivative of the inner function (7x + 2) is 7."
+     },
+     {
+      "text": "cos(7x + 2)",
+      "feedback": "Incorrect. Do not forget to multiply by the derivative of the inner function, which is 7."
+     },
+     {
+      "text": "7 sin(7x + 2)",
+      "feedback": "Incorrect. The derivative of sin(u) is cos(u), not sin(u)."
+     },
+     {
+      "text": "-7 cos(7x + 2)",
+      "feedback": "Incorrect. The derivative of sin(u) is positive cos(u), not negative cos(u)."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Identify the outer function sin(u) and the inner function 7x + 2, then multiply their derivatives.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

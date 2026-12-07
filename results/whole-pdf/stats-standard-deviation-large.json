@@ -1,0 +1,212 @@
+{
+ "case": "stats-standard-deviation",
+ "size": "large",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 24.73,
+ "prompt_tokens": 63000,
+ "output_tokens": 3884,
+ "quotes": [
+  {
+   "id": "sd-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 55,
+   "on_gold": true
+  },
+  {
+   "id": "variance-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 56,
+   "on_gold": true
+  },
+  {
+   "id": "sample-sd-formula",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option A correctly explains that dividing by n - 1 yields an unbiased and better estimate of the population variance, while the other choices are factually incorrect.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "understanding-standard-deviation-2d0e5d",
+  "title": "Understanding Standard Deviation",
+  "subject": "Statistics",
+  "concept": "How standard deviation is calculated and what it measures",
+  "sources": [
+   {
+    "id": "sd-definition",
+    "title": "Introductory Statistics",
+    "locator": "Page 107",
+    "excerpt": "The standard deviation is a number that measures how far data values are from their mean."
+   },
+   {
+    "id": "variance-definition",
+    "title": "Introductory Statistics",
+    "locator": "Page 108",
+    "excerpt": "To calculate the standard deviation, we need to calculate the variance first. The variance is the average of the squares of the deviations"
+   },
+   {
+    "id": "sample-sd-formula",
+    "title": "Introductory Statistics",
+    "locator": "Page 109",
+    "excerpt": "For the sample standard deviation, the denominator is n - 1, that is the sample size MINUS 1."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "scene-explanation",
+    "title": "What Standard Deviation Measures",
+    "sourceRefs": [
+     "sd-definition"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Standard deviation quantifies the overall spread or variability of a data set relative to its mean.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Standard deviation measures ",
+        "highlight": false
+       },
+       {
+        "text": "how far data values spread from the mean",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When data points are clustered closely around the mean, the standard deviation is small.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A low standard deviation indicates that data points are ",
+        "highlight": false
+       },
+       {
+        "text": "concentrated near the average",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Conversely, if values are widely scattered, the standard deviation is large.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A larger standard deviation reflects ",
+        "highlight": false
+       },
+       {
+        "text": "greater variability in the data",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scene-calculation",
+    "title": "Calculating Sample Standard Deviation",
+    "sourceRefs": [
+     "variance-definition",
+     "sample-sd-formula"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First, find the sample mean by adding all data values and dividing by the total count n.",
+      "durationMs": 5000,
+      "latex": "\\bar{x} = \\frac{\\sum x}{n}",
+      "note": "Calculate the sample mean"
+     },
+     {
+      "narration": "Next, subtract the mean from each individual value x to get each deviation.",
+      "durationMs": 5000,
+      "latex": "\\text{Deviation} = x - \\bar{x}",
+      "note": "Find the deviation for each data point"
+     },
+     {
+      "narration": "Square each deviation, sum them up, and divide by n minus 1 to find the sample variance.",
+      "durationMs": 5000,
+      "latex": "s^2 = \\frac{\\sum (x - \\bar{x})^2}{n - 1}",
+      "note": "Calculate sample variance"
+     },
+     {
+      "narration": "Finally, take the square root of the variance to return to the original units of measurement.",
+      "durationMs": 5000,
+      "latex": "s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}",
+      "note": "Take the square root to get sample standard deviation"
+     }
+    ]
+   },
+   {
+    "id": "scene-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "sd-definition",
+     "sample-sd-formula"
+    ],
+    "type": "practice",
+    "prompt": "Why do we divide by n - 1 instead of n when calculating sample variance and sample standard deviation?",
+    "choices": [
+     {
+      "text": "Dividing by n - 1 provides a better estimate of the population variance.",
+      "feedback": "Correct! Using n - 1 in the denominator adjusts for sample bias and provides a better estimate of the population variance."
+     },
+     {
+      "text": "It ensures the final standard deviation is always a negative number.",
+      "feedback": "Incorrect. Standard deviation is always positive or zero because it is computed from squared deviations and a positive square root."
+     },
+     {
+      "text": "It converts the data units into squared units.",
+      "feedback": "Incorrect. Variance uses squared units, but taking the square root restores the original units."
+     },
+     {
+      "text": "It makes the sample mean equal to zero.",
+      "feedback": "Incorrect. The sum of deviations around the mean is zero, but dividing by n - 1 does not change the mean."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Think about how sample statistics are adjusted to best estimate population parameters.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

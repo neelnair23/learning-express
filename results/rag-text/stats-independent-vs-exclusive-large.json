@@ -1,0 +1,222 @@
+{
+ "case": "stats-independent-vs-exclusive",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "introductory-statistics-2e",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   95,
+   62,
+   64,
+   107,
+   60
+  ],
+  "scores": [
+   0.58,
+   0.55,
+   0.524,
+   0.512,
+   0.506
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 23.36,
+ "prompt_tokens": 4745,
+ "output_tokens": 4993,
+ "quotes": [
+  {
+   "id": "mutually-exclusive-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 62,
+   "on_gold": true
+  },
+  {
+   "id": "independent-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 64,
+   "on_gold": false
+  },
+  {
+   "id": "mutually-exclusive-addition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 64,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is correct because if two events with positive probabilities are mutually exclusive, the occurrence of one reduces the probability of the other to zero, making them dependent.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "independent-vs-mutually-exclusive-events-5086ef",
+  "title": "Independent vs Mutually Exclusive Events",
+  "subject": "Probability",
+  "concept": "Difference between independent events and mutually exclusive events",
+  "sources": [
+   {
+    "id": "mutually-exclusive-def",
+    "title": "Introductory Statistics",
+    "locator": "Section 3.2, Page 63",
+    "excerpt": "The events R and B are mutually exclusive because P(R AND B) = 0."
+   },
+   {
+    "id": "independent-def",
+    "title": "Introductory Statistics",
+    "locator": "Section 3.3, Page 65",
+    "excerpt": "If A and B are independent, then P(A|B) = P(A). Then P(A AND B) = P(A|B)P(B) becomes P(A AND B) = P(A)P(B)."
+   },
+   {
+    "id": "mutually-exclusive-addition",
+    "title": "Introductory Statistics",
+    "locator": "Section 3.3, Page 65",
+    "excerpt": "If A and B are mutually exclusive, then P(A AND B) = 0."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "concept-overview",
+    "title": "Understanding Event Relationships",
+    "sourceRefs": [
+     "mutually-exclusive-def",
+     "independent-def"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Mutually exclusive events are outcomes that cannot happen at the exact same time. If one occurs, the other is impossible.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mutually exclusive events ",
+        "highlight": false
+       },
+       {
+        "text": "cannot happen together",
+        "highlight": true
+       },
+       {
+        "text": ", meaning they share zero outcomes.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Independent events mean that knowing one event occurred gives you no new information about the other event.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Independent events occur when one event ",
+        "highlight": false
+       },
+       {
+        "text": "does not change the chance",
+        "highlight": true
+       },
+       {
+        "text": " of the second event occurring.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Mutual exclusivity is about disjoint outcomes, while independence is about conditional probability.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Mutual exclusivity means zero overlap, whereas independence means ",
+        "highlight": false
+       },
+       {
+        "text": "informational independence",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mathematical-rules",
+    "title": "Mathematical Conditions",
+    "sourceRefs": [
+     "independent-def",
+     "mutually-exclusive-addition"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "For mutually exclusive events, the probability of both occurring simultaneously is always equal to zero.",
+      "durationMs": 5000,
+      "latex": "P(A \\text{ AND } B) = 0",
+      "note": "Condition for mutually exclusive events"
+     },
+     {
+      "narration": "For independent events, the probability of A given B is simply equal to the probability of A.",
+      "durationMs": 5000,
+      "latex": "P(A|B) = P(A) \\implies P(A \\text{ AND } B) = P(A)P(B)",
+      "note": "Condition for independent events"
+     },
+     {
+      "narration": "If two events with non-zero probabilities are mutually exclusive, they can never be independent.",
+      "durationMs": 6000,
+      "latex": "P(A \\text{ AND } B) = 0 \\neq P(A)P(B)",
+      "note": "Non-zero mutually exclusive events are dependent"
+     }
+    ]
+   },
+   {
+    "id": "concept-check",
+    "title": "Practice Question",
+    "sourceRefs": [
+     "mutually-exclusive-def",
+     "independent-def"
+    ],
+    "type": "practice",
+    "prompt": "If two events A and B both have positive probabilities, P(A) > 0 and P(B) > 0, and are mutually exclusive, are they independent?",
+    "choices": [
+     {
+      "text": "Yes, because mutually exclusive events do not affect each other.",
+      "feedback": "Incorrect. If event B occurs, event A cannot occur, which drops the probability of A to zero."
+     },
+     {
+      "text": "No, because knowing one event occurred guarantees the other cannot occur, making them dependent.",
+      "feedback": "Correct! Since P(A AND B) = 0 while P(A)P(B) > 0, they fail the multiplication rule for independence."
+     },
+     {
+      "text": "Yes, because P(A AND B) = 0 satisfies the rule for independence.",
+      "feedback": "Incorrect. Independence requires P(A AND B) = P(A)P(B), which cannot be zero when both probabilities are positive."
+     },
+     {
+      "text": "It depends on whether P(A) plus P(B) equals 1.",
+      "feedback": "Incorrect. The sum of the probabilities does not determine independence."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about what happens to the probability of A if you are told that event B has definitely occurred.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

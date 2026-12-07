@@ -1,0 +1,219 @@
+{
+ "case": "calc-chain-rule",
+ "size": "large",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "calculus-volume-1",
+ "pages": 120,
+ "retrieval": {
+  "pages": [
+   57,
+   60,
+   56,
+   61,
+   62
+  ],
+  "scores": [
+   0.671,
+   0.632,
+   0.618,
+   0.55,
+   0.545
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 26.25,
+ "prompt_tokens": 2304,
+ "output_tokens": 5178,
+ "quotes": [
+  {
+   "id": "chain-rule-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  },
+  {
+   "id": "problem-solving-strategy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 57,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B correctly applies the chain rule by multiplying the derivative of the outer function, 4(3x^2 + 1)^3, by the derivative of the inner function, 6x, yielding 24x(3x^2 + 1)^3.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-chain-rule-for-composite-functions-634fab",
+  "title": "The Chain Rule for Composite Functions",
+  "subject": "Calculus",
+  "concept": "Differentiating composite functions using the chain rule",
+  "sources": [
+   {
+    "id": "chain-rule-definition",
+    "title": "3.6 The Chain Rule",
+    "locator": "Page 251",
+    "excerpt": "Rule: The Chain Rule Let f and g be functions. For all x in the domain of g for which g is differentiable at x and f is differentiable at g(x), the derivative of the composite function h(x)=f(g(x)) is given by h'(x)=f'(g(x))g'(x)."
+   },
+   {
+    "id": "problem-solving-strategy",
+    "title": "3.6 The Chain Rule",
+    "locator": "Page 251",
+    "excerpt": "Problem-Solving Strategy Applying the Chain Rule 1. To differentiate f(g(x)), begin by identifying f(x) and g(x). 2. Find f'(x) and evaluate it at g(x) to obtain f'(g(x)). 3. Find g'(x). 4. Write h'(x)=f'(g(x))g'(x)."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-chain-rule",
+    "title": "Understanding Composite Differentiation",
+    "sourceRefs": [
+     "chain-rule-definition",
+     "problem-solving-strategy"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To differentiate a composite function, we break it down into an outer function and an inner function.",
+      "durationMs": 4500,
+      "segments": [
+       {
+        "text": "A composite function combines an outer function and an ",
+        "highlight": false
+       },
+       {
+        "text": "inner function",
+        "highlight": true
+       },
+       {
+        "text": " together.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "We differentiate by working from the outside in, taking one derivative at a time.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "When differentiating, always work from the ",
+        "highlight": false
+       },
+       {
+        "text": "outside function in",
+        "highlight": true
+       },
+       {
+        "text": " without changing the inner function yet.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Finally, multiply the derivative of the outer function evaluated at the inner function by the derivative of the inner function.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "The full derivative is the outer derivative evaluated at the inner function ",
+        "highlight": false
+       },
+       {
+        "text": "times the inner derivative",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chain-rule-example",
+    "title": "Step-by-Step Differentiation Example",
+    "sourceRefs": [
+     "problem-solving-strategy"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Suppose we want to find the derivative of the composite function h of x equals sin of x squared.",
+      "durationMs": 4000,
+      "latex": "h(x) = \\sin(x^2)",
+      "note": "Given composite function"
+     },
+     {
+      "narration": "First, identify the outer function f of u as sin of u, and the inner function g of x as x squared.",
+      "durationMs": 5000,
+      "latex": "f(u) = \\sin(u), \\quad g(x) = x^2",
+      "note": "Identify outer and inner functions"
+     },
+     {
+      "narration": "Differentiate the outer function to get cosine of u, and evaluate it at the original inner function g of x.",
+      "durationMs": 5500,
+      "latex": "f'(g(x)) = \\cos(x^2)",
+      "note": "Outer derivative evaluated at inner function"
+     },
+     {
+      "narration": "Next, calculate the derivative of the inner function g of x, which is two x.",
+      "durationMs": 4500,
+      "latex": "g'(x) = 2x",
+      "note": "Derivative of inner function"
+     },
+     {
+      "narration": "Multiply the outer derivative by the inner derivative to get the final derivative, two x times cosine of x squared.",
+      "durationMs": 5000,
+      "latex": "h'(x) = \\cos(x^2) \\cdot 2x = 2x\\cos(x^2)",
+      "note": "Multiply outer and inner derivatives"
+     }
+    ]
+   },
+   {
+    "id": "chain-rule-practice",
+    "title": "Practice: Differentiating Composite Functions",
+    "sourceRefs": [
+     "problem-solving-strategy"
+    ],
+    "type": "practice",
+    "prompt": "What is the derivative of the composite function h(x) = (3x^2 + 1)^4?",
+    "choices": [
+     {
+      "text": "4(3x^2 + 1)^3",
+      "feedback": "Incorrect. You differentiated the outer power function, but forgot to multiply by the derivative of the inner function."
+     },
+     {
+      "text": "24x(3x^2 + 1)^3",
+      "feedback": "Correct! The outer derivative evaluated at the inner function is 4(3x^2 + 1)^3, and multiplying by the inner derivative 6x gives 24x(3x^2 + 1)^3."
+     },
+     {
+      "text": "6x(3x^2 + 1)^4",
+      "feedback": "Incorrect. You found the derivative of the inner function, but failed to apply the power rule to the outer function."
+     },
+     {
+      "text": "24x^3",
+      "feedback": "Incorrect. Remember to keep the inner function intact inside the outer derivative instead of differentiating it directly inside."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Identify the outer power function and the inner quadratic function, then apply the chain rule formula.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

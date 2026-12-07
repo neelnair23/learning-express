@@ -1,0 +1,206 @@
+{
+ "case": "bio-enzymes",
+ "size": "small",
+ "config": "whole-pdf",
+ "model": "gemini-3.6-flash",
+ "book": "biology-2e",
+ "pages": 8,
+ "retrieval": {},
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.09,
+ "prompt_tokens": 4756,
+ "output_tokens": 3765,
+ "quotes": [
+  {
+   "id": "source-activation-energy",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "source-delta-g",
+   "status": "verified",
+   "score": 100.0,
+   "page": 1,
+   "on_gold": true
+  },
+  {
+   "id": "source-induced-fit",
+   "status": "verified",
+   "score": 100.0,
+   "page": 2,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   true,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (A) is the correct answer because enzymes speed up reactions by lowering activation energy, and all distractors are factually incorrect.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "how-enzymes-speed-up-chemical-reactions-8dae7b",
+  "title": "How Enzymes Speed Up Chemical Reactions",
+  "subject": "Biology",
+  "concept": "Enzymes speed up chemical reactions by lowering activation energy without altering Delta G",
+  "sources": [
+   {
+    "id": "source-activation-energy",
+    "title": "6.5 Enzymes - OpenStax Biology",
+    "locator": "Page 175",
+    "excerpt": "Almost all enzymes are proteins, comprised of amino acid chains, and they perform the critical task of lowering the activation energies of chemical reactions inside the cell."
+   },
+   {
+    "id": "source-delta-g",
+    "title": "6.5 Enzymes - OpenStax Biology",
+    "locator": "Page 175",
+    "excerpt": "It is important to remember that enzymes do not change the reaction's ΔG. In other words, they do not change whether a reaction is exergonic (spontaneous) or endergonic."
+   },
+   {
+    "id": "source-induced-fit",
+    "title": "6.5 Enzymes - OpenStax Biology",
+    "locator": "Page 176",
+    "excerpt": "The enzyme-substrate complex can lower the activation energy by contorting substrate molecules in such a way as to facilitate bond-breaking, helping to reach the transition state."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "enzyme-catalysis-intro",
+    "title": "Enzymes as Biological Catalysts",
+    "sourceRefs": [
+     "source-activation-energy",
+     "source-delta-g"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Chemical reactions require an initial boost of energy to get started. Enzymes speed up these reactions by lowering that initial energy threshold.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Chemical reactions inside cells require an energy input to start. Enzymes act as biological catalysts by ",
+        "highlight": false
+       },
+       {
+        "text": "lowering the activation energy",
+        "highlight": true
+       },
+       {
+        "text": " needed to reach the transition state.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Importantly, enzymes do not alter the overall free energy change of the reaction, known as Delta G.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "While enzymes increase the rate of reaction, they ",
+        "highlight": false
+       },
+       {
+        "text": "do not change the reaction's Delta G",
+        "highlight": true
+       },
+       {
+        "text": " or change whether a reaction is exergonic or endergonic.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mechanism-of-lowering-ea",
+    "title": "Mechanism of Lowering Activation Energy",
+    "sourceRefs": [
+     "source-induced-fit"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Substrates bind specifically to the enzyme active site to form a temporary enzyme-substrate complex.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Reactant molecules bind specifically at the enzyme's active site, creating an ",
+        "highlight": false
+       },
+       {
+        "text": "enzyme-substrate complex",
+        "highlight": true
+       },
+       {
+        "text": " where catalysis occurs.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Within this complex, the enzyme contorts substrate bonds and positions molecules ideally to reach the transition state more easily.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "The enzyme lowers activation energy by ",
+        "highlight": false
+       },
+       {
+        "text": "contorting substrate chemical bonds",
+        "highlight": true
+       },
+       {
+        "text": " and facilitating bond breaking and forming.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Concept Check: Enzyme Function",
+    "sourceRefs": [
+     "source-activation-energy",
+     "source-delta-g"
+    ],
+    "type": "practice",
+    "prompt": "How does an enzyme speed up a chemical reaction?",
+    "choices": [
+     {
+      "text": "By reducing the activation energy required to reach the transition state.",
+      "feedback": "Correct! Enzymes lower the activation energy barrier, allowing reactions to occur much faster."
+     },
+     {
+      "text": "By changing the reaction's Delta G to make it more negative.",
+      "feedback": "Incorrect. Enzymes do not change Delta G or the free energy of reactants and products."
+     },
+     {
+      "text": "By supplying thermal energy directly to the reactant molecules.",
+      "feedback": "Incorrect. Enzymes act as physical catalysts through structural binding, not by supplying heat energy."
+     },
+     {
+      "text": "By being permanently consumed to provide chemical energy.",
+      "feedback": "Incorrect. Enzymes remain unchanged after catalyzing a reaction and are reusable."
+     }
+    ],
+    "correctIndex": 0,
+    "steps": [
+     {
+      "narration": "Consider which energy barrier the enzyme modifies without altering the initial or final energy levels.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

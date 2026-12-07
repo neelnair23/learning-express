@@ -1,0 +1,222 @@
+{
+ "case": "micro-price-ceiling",
+ "size": "large",
+ "config": "rag-pages",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 82,
+ "retrieval": {
+  "pages": [
+   44,
+   73,
+   45,
+   49,
+   46
+  ],
+  "scores": [
+   0.715,
+   0.553,
+   0.553,
+   0.543,
+   0.498
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 15.78,
+ "prompt_tokens": 3198,
+ "output_tokens": 2861,
+ "quotes": [
+  {
+   "id": "price-ceiling-def",
+   "status": "verified",
+   "score": 100.0,
+   "page": 44,
+   "on_gold": true
+  },
+  {
+   "id": "shortage-effect",
+   "status": "verified",
+   "score": 100.0,
+   "page": 45,
+   "on_gold": true
+  },
+  {
+   "id": "deadweight-loss",
+   "status": "verified",
+   "score": 100.0,
+   "page": 49,
+   "on_gold": false
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Choice (B) is correct because setting a binding price ceiling below equilibrium results in quantity demanded exceeding quantity supplied, creating a market shortage.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "effects-of-price-ceilings-b10aa9",
+  "title": "Effects of Price Ceilings",
+  "subject": "Economics",
+  "concept": "Price Ceilings and Market Shortages",
+  "sources": [
+   {
+    "id": "price-ceiling-def",
+    "title": "Price Ceilings and Price Floors",
+    "locator": "Page 71",
+    "excerpt": "A price ceiling is a legal maximum price that one pays for some good or service. A government imposes price ceilings in order to keep the price of some necessary good or service affordable."
+   },
+   {
+    "id": "shortage-effect",
+    "title": "Price Ceilings and Price Floors",
+    "locator": "Page 72",
+    "excerpt": "However, when the market price is not allowed to rise to the equilibrium level, quantity demanded exceeds quantity supplied, and thus a shortage occurs."
+   },
+   {
+    "id": "deadweight-loss",
+    "title": "Price Ceilings and Price Floors",
+    "locator": "Page 76",
+    "excerpt": "The loss in social surplus that occurs when the economy produces at an inefficient quantity is called deadweight loss. In a very real sense, it is like money thrown away that benefits no one."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "understanding-price-ceilings",
+    "title": "What is a Price Ceiling?",
+    "sourceRefs": [
+     "price-ceiling-def",
+     "shortage-effect"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "A price ceiling is a legally mandated maximum price set by the government to keep goods or services affordable.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "A price ceiling is a ",
+        "highlight": false
+       },
+       {
+        "text": "legal maximum price",
+        "highlight": true
+       },
+       {
+        "text": " established to prevent prices from rising too high.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "When a price ceiling is set below the equilibrium price, quantity demanded increases while quantity supplied decreases.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because buyers want more at lower prices while sellers produce less, a binding ceiling causes a ",
+        "highlight": false
+       },
+       {
+        "text": "market shortage",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "welfare-impacts",
+    "title": "Surplus Transfer and Deadweight Loss",
+    "sourceRefs": [
+     "deadweight-loss"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Restricting the price blocks mutually beneficial trades, reducing total social surplus.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "The loss in social surplus from inefficient trade volume is called ",
+        "highlight": false
+       },
+       {
+        "text": "deadweight loss",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Although price ceilings transfer some producer surplus to buyers, overall trade decreases.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Price ceilings shift surplus to some consumers but ultimately ",
+        "highlight": false
+       },
+       {
+        "text": "reduce total quantity traded",
+        "highlight": true
+       },
+       {
+        "text": " in the market.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "price-ceiling-practice",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "shortage-effect",
+     "deadweight-loss"
+    ],
+    "type": "practice",
+    "prompt": "What is the primary economic outcome when a government sets a binding price ceiling below the market equilibrium price?",
+    "choices": [
+     {
+      "text": "A surplus occurs because suppliers produce more than consumers demand.",
+      "feedback": "Incorrect. Surpluses occur when prices are held above equilibrium, as with price floors."
+     },
+     {
+      "text": "A shortage occurs because quantity demanded exceeds quantity supplied.",
+      "feedback": "Correct! At a artificially low capped price, buyers demand more units than sellers are willing to supply."
+     },
+     {
+      "text": "Total social surplus increases due to expanded access for consumers.",
+      "feedback": "Incorrect. Restricting price creates deadweight loss, which decreases total social surplus."
+     },
+     {
+      "text": "The quantity of goods actually sold increases in the market.",
+      "feedback": "Incorrect. Because sellers supply fewer units at lower prices, the quantity traded actually decreases."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider how buyers and sellers react when the price is capped below market equilibrium.",
+      "durationMs": 4000
+     }
+    ]
+   }
+  ]
+ }
+}

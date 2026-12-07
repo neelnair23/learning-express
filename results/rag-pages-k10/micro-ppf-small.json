@@ -1,0 +1,222 @@
+{
+ "case": "micro-ppf",
+ "size": "small",
+ "config": "rag-pages-k10",
+ "model": "gemini-3.6-flash",
+ "book": "principles-microeconomics-3e",
+ "pages": 5,
+ "retrieval": {
+  "pages": [
+   0,
+   3,
+   4,
+   1,
+   2
+  ],
+  "scores": [
+   0.645,
+   0.587,
+   0.566,
+   0.456,
+   0.281
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.67,
+ "prompt_tokens": 3196,
+ "output_tokens": 3852,
+ "quotes": [
+  {
+   "id": "ppf-definition",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "ppf-tradeoff",
+   "status": "verified",
+   "score": 100.0,
+   "page": 0,
+   "on_gold": true
+  },
+  {
+   "id": "ppf-efficiency",
+   "status": "verified",
+   "score": 100.0,
+   "page": 3,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   true,
+   false,
+   true
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option B is correctly marked as the single right answer because points on the frontier represent productive efficiency where resources are fully employed.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "the-production-possibilities-frontier-650c9d",
+  "title": "The Production Possibilities Frontier",
+  "subject": "Economics",
+  "concept": "Production Possibilities Frontier",
+  "sources": [
+   {
+    "id": "ppf-definition",
+    "title": "2.2 The Production Possibilities Frontier and Social Choices",
+    "locator": "Page 34",
+    "excerpt": "Because society has limited resources (e.g., labor, land, capital, raw materials) at any point in time, there is a limit to the quantities of goods and services it can produce."
+   },
+   {
+    "id": "ppf-tradeoff",
+    "title": "2.2 The Production Possibilities Frontier and Social Choices",
+    "locator": "Page 34",
+    "excerpt": "Because the PPF is downward sloping from left to right, the only way society can obtain more education is by giving up some healthcare. That is the tradeoff society faces."
+   },
+   {
+    "id": "ppf-efficiency",
+    "title": "2.2 The Production Possibilities Frontier and Social Choices",
+    "locator": "Page 36",
+    "excerpt": "Productive efficiency means that, given the available inputs and technology, it is impossible to produce more of one good without decreasing the quantity that is produced of another good."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "intro-ppf",
+    "title": "What is the PPF?",
+    "sourceRefs": [
+     "ppf-definition",
+     "ppf-tradeoff"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Society has limited resources like labor, land, and capital, which restricts how much it can produce.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because society faces limited resources, there is a maximum limit to the combination of goods and services it can produce. This limit is shown by the ",
+        "highlight": false
+       },
+       {
+        "text": "production possibilities frontier",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Moving along the curve requires giving up some of one good to get more of another.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Because the frontier slopes downward, producing more of one good requires giving up some of another. This curve illustrates social ",
+        "highlight": false
+       },
+       {
+        "text": "tradeoffs and opportunity cost",
+        "highlight": true
+       },
+       {
+        "text": ".",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-efficiency-concept",
+    "title": "Productive Efficiency",
+    "sourceRefs": [
+     "ppf-efficiency"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "Points directly on the curve represent maximum output without wasting any resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Operating on the frontier curve means society achieves ",
+        "highlight": false
+       },
+       {
+        "text": "productive efficiency",
+        "highlight": true
+       },
+       {
+        "text": ", making it impossible to produce more of one good without producing less of another.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "Points inside the curve are wasteful, while points outside cannot be produced with current resources.",
+      "durationMs": 5000,
+      "segments": [
+       {
+        "text": "Points inside the frontier are inefficient, whereas points beyond the curve are ",
+        "highlight": false
+       },
+       {
+        "text": "unattainable choices",
+        "highlight": true
+       },
+       {
+        "text": " given available resources.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ppf-practice",
+    "title": "Practice Question",
+    "sourceRefs": [
+     "ppf-efficiency",
+     "ppf-tradeoff"
+    ],
+    "type": "practice",
+    "prompt": "What does a point located directly on the production possibilities frontier represent?",
+    "choices": [
+     {
+      "text": "An unattainable combination of goods given current resources.",
+      "feedback": "Incorrect. Points outside the curve are unattainable, but points on the curve are achievable."
+     },
+     {
+      "text": "A productively efficient combination of goods where resources are fully utilized.",
+      "feedback": "Correct! All choices along the frontier demonstrate productive efficiency with zero wasted resources."
+     },
+     {
+      "text": "An inefficient choice where society is wasting available resources.",
+      "feedback": "Incorrect. Inefficient choices lie inside the curve, not on it."
+     },
+     {
+      "text": "A situation where society can produce more of both goods without trade-offs.",
+      "feedback": "Incorrect. Moving along the frontier always requires trading off one good for another."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Consider what it means when an economy is utilizing all available resources without any waste.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}

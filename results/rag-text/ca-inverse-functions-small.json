@@ -1,0 +1,231 @@
+{
+ "case": "ca-inverse-functions",
+ "size": "small",
+ "config": "rag-text",
+ "model": "gemini-3.6-flash",
+ "book": "college-algebra-2e",
+ "pages": 16,
+ "retrieval": {
+  "pages": [
+   9,
+   7,
+   3,
+   12,
+   6
+  ],
+  "scores": [
+   0.618,
+   0.593,
+   0.579,
+   0.561,
+   0.543
+  ]
+ },
+ "prompt": "baseline",
+ "validation_errors": [],
+ "valid": true,
+ "attempts": 1,
+ "first_try_valid": true,
+ "latency_s": 21.03,
+ "prompt_tokens": 2189,
+ "output_tokens": 4309,
+ "quotes": [
+  {
+   "id": "openstax-inverse-solving",
+   "status": "unverified",
+   "score": 82.1,
+   "page": 8,
+   "on_gold": false
+  },
+  {
+   "id": "openstax-inverse-verifying",
+   "status": "verified",
+   "score": 93.2,
+   "page": 2,
+   "on_gold": true
+  }
+ ],
+ "judge": {
+  "facts_covered": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "practice_correct": true,
+  "practice_reason": "Option (B) is the correct answer because two functions are inverses if and only if both composition equations f(g(x)) = x and g(f(x)) = x hold true.",
+  "errors": []
+ },
+ "lesson": {
+  "schemaVersion": 1,
+  "id": "finding-and-verifying-inverse-functions-3593f1",
+  "title": "Finding and Verifying Inverse Functions",
+  "subject": "Algebra",
+  "concept": "How to find the inverse of a function algebraically and verify it using composition",
+  "sources": [
+   {
+    "id": "openstax-inverse-solving",
+    "title": "OpenStax Precalculus - Section 3.7",
+    "locator": "Page 10",
+    "excerpt": "EXAMPLE 8 Solving to Find an Inverse Function Find the inverse of the function. Solution: replace f(x) with y, swap x and y, and solve for y."
+   },
+   {
+    "id": "openstax-inverse-verifying",
+    "title": "OpenStax Precalculus - Section 3.7",
+    "locator": "Page 4",
+    "excerpt": "HOW TO Given two functions f and g, test whether the functions are inverses of each other. 1. Determine whether f(g(x))=x and g(f(x))=x. 2. If both statements are true, then f and g are inverses."
+   }
+  ],
+  "scenes": [
+   {
+    "id": "concept-overview",
+    "title": "Steps to Find and Verify Inverses",
+    "sourceRefs": [
+     "openstax-inverse-solving",
+     "openstax-inverse-verifying"
+    ],
+    "type": "explanation",
+    "steps": [
+     {
+      "narration": "To find an inverse algebraically, start by setting y equal to f of x, swap x and y, and solve for y.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "To find an inverse, replace f(x) with y, swap x and y, and ",
+        "highlight": false
+       },
+       {
+        "text": "solve for y",
+        "highlight": true
+       },
+       {
+        "text": " to find the inverse equation.",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "narration": "To verify your result, compose the function and its inverse in both directions to see if both return x.",
+      "durationMs": 5500,
+      "segments": [
+       {
+        "text": "To verify your answer, confirm that both ",
+        "highlight": false
+       },
+       {
+        "text": "f(f inverse(x)) = x and f inverse(f(x)) = x",
+        "highlight": true
+       },
+       {
+        "text": " simplify to x.",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "finding-inverse-example",
+    "title": "Finding the Inverse Function",
+    "sourceRefs": [
+     "openstax-inverse-solving"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "Start by replacing f of x with y in the original linear function equation.",
+      "durationMs": 4500,
+      "latex": "y = 3x - 6",
+      "note": "Replace f(x) with y"
+     },
+     {
+      "narration": "Swap the variable positions of x and y to set up the inverse equation.",
+      "durationMs": 4500,
+      "latex": "x = 3y - 6",
+      "note": "Swap x and y"
+     },
+     {
+      "narration": "Add 6 to both sides and divide by 3 to isolate y.",
+      "durationMs": 5000,
+      "latex": "y = \\frac{x + 6}{3}",
+      "note": "Solve for y"
+     },
+     {
+      "narration": "Replace y with inverse function notation to write your final answer.",
+      "durationMs": 4500,
+      "latex": "f^{-1}(x) = \\frac{x + 6}{3}",
+      "note": "Write in inverse notation"
+     }
+    ]
+   },
+   {
+    "id": "verifying-inverse-example",
+    "title": "Verifying with Composition",
+    "sourceRefs": [
+     "openstax-inverse-verifying"
+    ],
+    "type": "equations",
+    "steps": [
+     {
+      "narration": "First substitute the inverse function into the original function f of x.",
+      "durationMs": 5000,
+      "latex": "f(f^{-1}(x)) = 3\\left(\\frac{x + 6}{3}\\right) - 6",
+      "note": "Substitute f^{-1}(x) into f(x)"
+     },
+     {
+      "narration": "Multiply out and simplify the expression to confirm it simplifies to x.",
+      "durationMs": 4500,
+      "latex": "(x + 6) - 6 = x",
+      "note": "Simplifies to x"
+     },
+     {
+      "narration": "Next substitute the original function f of x into the inverse function.",
+      "durationMs": 5000,
+      "latex": "f^{-1}(f(x)) = \\frac{(3x - 6) + 6}{3}",
+      "note": "Substitute f(x) into f^{-1}(x)"
+     },
+     {
+      "narration": "Simplify the numerator and divide to show that this direction also equals x.",
+      "durationMs": 4500,
+      "latex": "\\frac{3x}{3} = x",
+      "note": "Also simplifies to x"
+     }
+    ]
+   },
+   {
+    "id": "practice-question",
+    "title": "Check Your Understanding",
+    "sourceRefs": [
+     "openstax-inverse-verifying"
+    ],
+    "type": "practice",
+    "prompt": "Which pair of composition equations proves that f(x) and g(x) are inverse functions?",
+    "choices": [
+     {
+      "text": "f(g(x)) = 0 and g(f(x)) = 0",
+      "feedback": "Incorrect. Inverse functions undo each other to yield the original input x, not 0."
+     },
+     {
+      "text": "f(g(x)) = x and g(f(x)) = x",
+      "feedback": "Correct! Both compositions must simplify to x for the functions to be inverses of each other."
+     },
+     {
+      "text": "f(x) * g(x) = 1",
+      "feedback": "Incorrect. This describes reciprocal functions, not inverse functions."
+     },
+     {
+      "text": "f(g(x)) = 1 and g(f(x)) = 1",
+      "feedback": "Incorrect. The output of both compositions must be x, not 1."
+     }
+    ],
+    "correctIndex": 1,
+    "steps": [
+     {
+      "narration": "Think about what an inverse function does when applied after the original function.",
+      "durationMs": 5000
+     }
+    ]
+   }
+  ]
+ }
+}
