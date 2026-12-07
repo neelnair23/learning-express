@@ -1,0 +1,84 @@
+"""Turn written math in a narration line into words Kokoro can say.
+
+Kokoro reads text literally: "f(x) = ax^2" would come out as "f x a x caret two". Gemini
+writes most narration in words already (about 1% of steps in the evaluation set had
+symbols), so this is a small set of rewrites for the symbols that do show up, applied just
+before speech. The on-screen narration and captions are unchanged.
+
+The rules are deliberately conservative: a hyphen inside a word ("high-energy") or a slash
+between words ("and/or") is left alone, and anything not recognised is passed through.
+
+AI attribution: written with Claude Code (Anthropic).
+"""
+
+from __future__ import annotations
+
+import re
+
+_SYMBOLS = {
+    "≤": " is at most ", "≥": " is at least ", "≠": " does not equal ", "≈": " is about ",
+    "×": " times ", "·": " times ", "÷": " divided by ", "±": " plus or minus ",
+    "√": " square root of ", "∞": " infinity ", "→": " goes to ", "∫": " the integral of ",
+    "∑": " the sum of ", "π": " pi ", "θ": " theta ", "α": " alpha ", "β": " beta ",
+    "γ": " gamma ", "δ": " delta ", "Δ": " delta ", "λ": " lambda ", "μ": " mu ",
+    "σ": " sigma ", "Σ": " sigma ", "ω": " omega ", "ε": " epsilon ",
+    "²": "^2", "³": "^3", "−": "-", "—": ", ", "–": "-",
+}
+
+_LATEX = [
+    (re.compile(r"\\frac\{([^{}]*)\}\{([^{}]*)\}"), r"(\1) over (\2)"),
+    (re.compile(r"\\sqrt\{([^{}]*)\}"), r"square root of \1"),
+    (re.compile(r"\\(?:cdot|times)\b"), " times "),
+    (re.compile(r"\\(pi|theta|alpha|beta|gamma|delta|lambda|mu|sigma|omega|epsilon)\b"), r" \1 "),
+    (re.compile(r"\\(?:left|right)\b"), ""),
+    (re.compile(r"\\(sin|cos|tan|ln|log)\b"), r"\1"),
+    (re.compile(r"\^\{([^{}]*)\}"), r"^\1"),
+    (re.compile(r"[{}$\\]"), " "),
+]
+
+_FUNCTIONS = {"sin": "sine", "cos": "cosine", "tan": "tangent", "ln": "natural log", "log": "log"}
+_POWERS = {"2": "squared", "3": "cubed"}
+_ARG = r"[A-Za-z0-9.]+"  # a short argument: a variable or a number
+
+
+def _power(m: re.Match) -> str:
+    exp = m.group(2).strip("()")
+    return f"{m.group(1)} {_POWERS.get(exp) or f'to the power {exp}'}"
+
+
+def _slash(m: re.Match) -> str:
+    left, right = m.group(1), m.group(2)
+    # Two ordinary words ("and/or", "km/h" is fine either way): leave them be.
+    if left.isalpha() and right.isalpha() and len(left) > 1 and len(right) > 1:
+        return m.group(0)
+    return f"{left} over {right}"
+
+
+def spoken(text: str) -> str:
+    """`text` with math symbols written out as words."""
+    for sym, words in _SYMBOLS.items():
+        text = text.replace(sym, words)
+    for pattern, repl in _LATEX:
+        text = pattern.sub(repl, text)
+
+    # Derivatives: dy/dx -> "d y d x"
+    text = re.sub(r"\bd([A-Za-z])\s*/\s*d([A-Za-z])\b", r"d \1 d \2", text)
+    # Powers: x^2 -> "x squared", (x+1)^n -> "... to the power n". A coefficient written
+    # against its variable is split first, so "ax^2" isn't read as the word "axe".
+    text = re.sub(r"\b([a-z])([a-z])(?=\s*\^)", r"\1 \2", text)
+    text = re.sub(r"([A-Za-z0-9)])\s*\^\s*(\([^()]+\)|-?[A-Za-z0-9.]+)", _power, text)
+    # Named functions: sin(u) -> "sine of u", ln x -> "natural log of x"
+    text = re.sub(r"\b(sin|cos|tan|ln|log)\s*\(", lambda m: f"{_FUNCTIONS[m.group(1)]} of (", text)
+    # Function notation for one-letter names with a short argument: f(x) -> "f of x"
+    text = re.sub(rf"\b([fghpqrFGH])\(({_ARG})\)", r"\1 of \2", text)
+    # Operators
+    text = re.sub(r"\s*=\s*", " equals ", text)
+    text = re.sub(r"(?<=[\w)])\s*\+(?=\s*[\w(])", " plus ", text)  # NAD+ at a word end stays
+    text = re.sub(r"(\w+)\+", r"\1 plus", text)
+    text = re.sub(r"\s+-\s+", " minus ", text)
+    text = re.sub(r"(^|[\s(\[=,])-(?=[\w(])", r"\1negative ", text)
+    text = re.sub(r"(?<=[\w)])\s*\*\s*(?=[\w(])", " times ", text)
+    text = re.sub(r"([\w)]+)\s*/\s*([\w(]+)", _slash, text)
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)  # 1,000 -> 1000
+
+    return re.sub(r"\s{2,}", " ", text).strip()

@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Protocol
 
 from .lesson_schema import Lesson
+from .speech_text import spoken
 
 log = logging.getLogger("visual_tutor.narration")
 
@@ -85,20 +86,22 @@ class KokoroSynthesizer:
 
 
 class AudioCache:
-    """WAV clips on disk, one per distinct (voice, text)."""
+    """WAV clips on disk, one per distinct (voice, spoken text). Math in a line is written
+    out as words first (speech_text.spoken), and the clip is keyed by that spoken form, so
+    changing those rules makes fresh clips instead of serving stale ones."""
 
     def __init__(self, synth: Synthesizer, root: Path = DEFAULT_AUDIO_DIR, voice: str = VOICE) -> None:
         self.synth, self.root, self.voice = synth, root, voice
 
     def path_for(self, text: str) -> Path:
-        digest = hashlib.sha256(f"{self.voice}\n{text}".encode("utf-8")).hexdigest()[:24]
+        digest = hashlib.sha256(f"{self.voice}\n{spoken(text)}".encode("utf-8")).hexdigest()[:24]
         return self.root / f"{digest}.wav"
 
     def get(self, text: str) -> Path:
         """The clip for `text`, synthesising it first if needed."""
         path = self.path_for(text)
         if not path.exists():
-            data = self.synth.synthesize(text)
+            data = self.synth.synthesize(spoken(text))
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
             tmp.write_bytes(data)
