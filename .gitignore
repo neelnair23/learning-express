@@ -16,3 +16,6 @@ backend/data/lessons/*.json
 # Evaluation data (large, re-downloadable)
 data/raw/
 data/excerpts/
+
+# Narration clips (Kokoro), regenerated on demand
+backend/data/audio/

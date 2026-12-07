@@ -10,3 +10,6 @@ sentence-transformers>=6
 # Analysis notebook (notebooks/analysis.ipynb; open with Jupyter or VS Code)
 pandas>=3
 matplotlib>=3.9
+# Narration (text-to-speech, local CPU): Kokoro-82M
+kokoro>=0.9
+soundfile>=0.12

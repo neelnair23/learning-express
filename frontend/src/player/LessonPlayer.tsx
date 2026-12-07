@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon, RestartIcon } from "../components/icons";
+import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon, RestartIcon, SpeakerIcon, SpeakerOffIcon } from "../components/icons";
 import type { Lesson } from "../lesson/types";
 import { isAnsweredCorrectly } from "../scenes/PracticeScene";
 import { SceneView } from "../scenes/SceneView";
@@ -9,7 +9,8 @@ import { graphValue, isLastStep, onPractice, type Position } from "./flow";
 import { SceneStepper } from "./SceneStepper";
 import { SourcePanel } from "./SourcePanel";
 import { Transcript } from "./Transcript";
-import { useLessonFlow } from "./useLessonFlow";
+import { useAutoPlay, useLessonFlow } from "./useLessonFlow";
+import { useNarration } from "./useNarration";
 
 const LONG_CAPTION = 280;
 
@@ -22,6 +23,8 @@ interface Props {
 export function LessonPlayer({ lesson, urlPosition }: Props) {
   const { state, scene, dispatch } = useLessonFlow(lesson, urlPosition);
   const { finished, autoPlay, intro } = state;
+  const voice = useNarration(lesson.id, state.scene, state.step, !intro && !finished);
+  useAutoPlay(state, scene, dispatch, voice);
   const sceneCount = lesson.scenes.length;
   const stepCount = scene.steps.length;
   const atStart = intro;
@@ -156,6 +159,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
               <p className="how-it-works">
                 <strong>Continue</strong> moves one step at a time, and <strong>Back</strong> retraces it.{" "}
                 <strong>Auto-play</strong> rides the line for you and stops when it's your turn.
+                {voice.available && <> <strong>Voice</strong> reads each step aloud.</>}
               </p>
             )}
             {!finished && !intro && (
@@ -208,6 +212,18 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                 >
                   {autoPlay ? <PauseIcon /> : <PlayIcon />}
                   <span className="toggle-label">Auto-play</span>
+                </button>
+              )}
+              {!finished && voice.available && (
+                <button
+                  type="button"
+                  className="toggle"
+                  aria-pressed={voice.voiceOn}
+                  onClick={voice.toggleVoice}
+                  title={voice.voiceOn ? "Voice on: each step is read aloud" : "Voice off"}
+                >
+                  {voice.voiceOn ? <SpeakerIcon /> : <SpeakerOffIcon />}
+                  <span className="toggle-label">Voice</span>
                 </button>
               )}
             </div>

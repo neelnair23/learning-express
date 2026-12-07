@@ -10,7 +10,7 @@ import threading
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import config
@@ -20,6 +20,7 @@ from .grounding import label_sources
 from .lesson_schema import Lesson
 from .lesson_store import LessonInvalid, LessonNotFound, LessonStore
 from .materials import prepare
+from .narration import AudioCache, KokoroSynthesizer, NarrationUnavailable, narrate_lesson_in_background
 from .retrieval import Retriever
 
 config.load_env_file()
@@ -33,8 +34,16 @@ if not log.handlers:
     log.setLevel(logging.INFO)
     log.propagate = False
 
-def _warm_up_embedder() -> None:
-    """Load the embedding model in the background so the first lesson isn't slowed by it."""
+# Narration clips (Kokoro). None when narration is turned off.
+audio_cache: AudioCache | None = AudioCache(KokoroSynthesizer()) if config.narration_enabled() else None
+
+
+def get_audio_cache() -> AudioCache | None:
+    return audio_cache
+
+
+def _warm_up_models() -> None:
+    """Load the embedding model and Kokoro in the background so the first lesson isn't slowed."""
     if os.environ.get("VT_NO_WARMUP"):
         return
 
@@ -46,13 +55,19 @@ def _warm_up_embedder() -> None:
             log.info("Embedding model ready")
         except Exception:  # noqa: BLE001 - retrieval falls back to the original files
             log.exception("Couldn't load the embedding model; lessons will use the original files")
+        if audio_cache is not None and isinstance(audio_cache.synth, KokoroSynthesizer):
+            try:
+                audio_cache.synth.warm_up()
+                log.info("Narration model ready")
+            except NarrationUnavailable as exc:
+                log.warning("Narration is off: %s", exc)
 
     threading.Thread(target=load, daemon=True).start()
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    _warm_up_embedder()
+    _warm_up_models()
     yield
 
 
@@ -93,6 +108,30 @@ def get_lesson(lesson_id: str):
             status_code=422,
             content={"detail": "Lesson failed validation", "errors": exc.errors},
         )
+
+
+@app.get(
+    "/api/lessons/{lesson_id}/audio/{scene}/{step}",
+    response_class=FileResponse,
+    responses={404: {"description": "No such lesson or step"}, 503: {"description": "Narration unavailable"}},
+)
+def step_audio(lesson_id: str, scene: int, step: int, cache: AudioCache | None = Depends(get_audio_cache)):
+    """The spoken narration for one step (WAV). Usually pre-made right after the lesson was
+    created; otherwise synthesised now (~2 s)."""
+    try:
+        lesson = store.load(lesson_id)
+    except (LessonNotFound, LessonInvalid):
+        raise HTTPException(status_code=404, detail="Lesson not found") from None
+    if not (0 <= scene < len(lesson.scenes) and 0 <= step < len(lesson.scenes[scene].steps)):
+        raise HTTPException(status_code=404, detail="No such step")
+    if cache is None:
+        raise HTTPException(status_code=503, detail="Narration is turned off")
+    try:
+        path = cache.get(lesson.scenes[scene].steps[step].narration)
+    except NarrationUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
+    # The clip is fixed for this text and voice, so browsers may keep it.
+    return FileResponse(path, media_type="audio/wav", headers={"Cache-Control": "public, max-age=86400"})
 
 
 # --- generation ------------------------------------------------------------------
@@ -146,6 +185,7 @@ def generate(
     req: GenerateRequest,
     generator: LessonModel = Depends(get_generator),
     retriever: Retriever = Depends(get_retriever),
+    cache: AudioCache | None = Depends(get_audio_cache),
 ):
     if not req.notes.strip() and not req.files:
         raise HTTPException(status_code=400, detail="Add some notes or at least one file to learn from.")
@@ -210,4 +250,6 @@ def generate(
                 "errors": [f"{type(exc).__name__}: {exc}"[:300]],
             },
         )
+    if cache is not None:
+        narrate_lesson_in_background(cache, lesson)  # audio ready by the time the student presses play
     return GenerateResponse(id=lesson.id, title=lesson.title, model=model_name)

@@ -59,3 +59,8 @@ DEFAULT_LESSON_PROMPT = "fewshot"
 def lesson_prompt() -> str:
     """Prompt version the app uses. Override with LESSON_PROMPT=baseline|strict|fewshot."""
     return os.environ.get("LESSON_PROMPT", "").strip() or DEFAULT_LESSON_PROMPT
+
+
+def narration_enabled() -> bool:
+    """Spoken narration (Kokoro, local). Turn off with NARRATION=off."""
+    return os.environ.get("NARRATION", "").strip().lower() not in ("off", "0", "false", "no")
