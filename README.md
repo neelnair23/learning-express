@@ -2,7 +2,7 @@
 
 ## What it Does
 
-Learning Express is a study tool . A student uploads that helps you fully digest one idea at a time. A student uploads any quantity of their own
+Learning Express is a study tool that helps you fully digest one idea at a time. A student uploads their own
 materials (lecture slides, textbook PDFs, screenshots or pasted notes) and asks a
 question about a specific concept. The app builds a short
 visual lesson from those materials: explanations, step-by-step worked equations, an
