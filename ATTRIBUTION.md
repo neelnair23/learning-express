@@ -1,13 +1,7 @@
 # Attribution
 
 ## AI assistance
-
-> **Author: edit this section into your own words before submitting.** It is a draft
-> written by the AI assistant from the project history; correct anything that doesn't
-> match what you did.
-
-This project was built with substantial help from an AI coding assistant,
-**Claude (Anthropic), used through Claude Code**.
+This project was built with help from Claude Code**.
 
 - **What the AI did:** wrote most of the code (the retrieval, grounding and narration
   pipeline, the Gemini integration, the evaluation harness and LLM judge, the React
@@ -38,7 +32,7 @@ against the data and changed when they didn't hold up:
 
 ## Models
 
-All models are pretrained and used as-is; none were trained or fine-tuned for this
+All models are pretrained and used as-is; none were trained or fine-tuned for the
 project. Details and roles: [`models/models.yaml`](models/models.yaml).
 
 | Model | Source | License |
@@ -51,8 +45,7 @@ project. Details and roles: [`models/models.yaml`](models/models.yaml).
 
 ## Data
 
-The evaluation uses five free textbooks from **OpenStax** (Rice University), licensed
-under **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). The PDFs are
+The evaluation uses five free textbooks from **OpenStax** (Rice University) - a major textbook provider. The PDFs are
 downloaded by `data/download_openstax.py` and are not stored in this repository.
 
 - *College Algebra 2e*, https://openstax.org/details/books/college-algebra-2e
@@ -63,7 +56,7 @@ downloaded by `data/download_openstax.py` and are not stored in this repository.
 
 The 25 questions, key facts and gold pages in `data/testset.json` were written for this
 project with AI assistance. Short excerpts quoted in lessons and results come from these
-books under the same license.
+books.
 
 ## Libraries
 
