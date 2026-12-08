@@ -1,3 +1,4 @@
+import { MathText } from "../components/MathText";
 import type { ExplanationScene as Scene } from "../lesson/types";
 
 /**
@@ -14,7 +15,15 @@ export function ExplanationScene({ scene, stepIndex }: { scene: Scene; stepIndex
           <li key={i} className={i === stepIndex ? "reveal current" : "reveal passed"}>
             <p>
               {step.segments.map((seg, j) =>
-                seg.highlight ? <mark key={j}>{seg.text}</mark> : <span key={j}>{seg.text}</span>,
+                seg.highlight ? (
+                  <mark key={j}>
+                    <MathText text={seg.text} />
+                  </mark>
+                ) : (
+                  <span key={j}>
+                    <MathText text={seg.text} />
+                  </span>
+                ),
               )}
             </p>
           </li>

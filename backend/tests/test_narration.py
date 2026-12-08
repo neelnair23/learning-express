@@ -13,6 +13,7 @@ import app.narration as narration
 from app.lesson_schema import Lesson
 from app.lesson_store import DEFAULT_LESSON_DIR, LessonStore
 from app.narration import AudioCache, NarrationUnavailable
+from app.speech_text import spoken
 
 SAMPLE = json.loads((DEFAULT_LESSON_DIR / "quadratic-parameter.json").read_text(encoding="utf-8"))
 client = TestClient(main.app)
@@ -47,7 +48,7 @@ def test_each_line_is_synthesised_once(cache):
 
 def test_narrate_lesson_makes_every_step_in_order(cache):
     lesson = Lesson.model_validate(SAMPLE)
-    lines = [step.narration for scene in lesson.scenes for step in scene.steps]
+    lines = [spoken(step.narration) for scene in lesson.scenes for step in scene.steps]
     made = narration.narrate_lesson(cache, lesson)
     assert made == len(set(lines))
     assert cache.synth.said == list(dict.fromkeys(lines))  # lesson order, duplicates once
@@ -56,7 +57,7 @@ def test_narrate_lesson_makes_every_step_in_order(cache):
 def test_audio_endpoint_serves_a_step(cache):
     res = client.get("/api/lessons/quadratic-parameter/audio/0/0")
     assert res.status_code == 200 and res.headers["content-type"] == "audio/wav"
-    assert res.content == b"RIFF" + SAMPLE["scenes"][0]["steps"][0]["narration"].encode()
+    assert res.content == b"RIFF" + spoken(SAMPLE["scenes"][0]["steps"][0]["narration"]).encode()
 
 
 def test_audio_endpoint_rejects_unknown_steps(cache):

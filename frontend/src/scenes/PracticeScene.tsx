@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { MathText } from "../components/MathText";
 import type { PracticeScene as Scene } from "../lesson/types";
 import type { PracticeState } from "../player/flow";
 
@@ -12,6 +13,13 @@ interface Props {
 /** Answered correctly: the practice is done and the lesson's advance control takes over as primary. */
 export const isAnsweredCorrectly = (scene: Scene, state: PracticeState | undefined) =>
   !!state?.checked && state.selected === scene.correctIndex;
+
+/** The feedback without the model's own opening verdict ("Correct!", "Incorrect."), since the
+ *  player already leads with "Correct." or "Not quite." and saying it twice reads oddly. */
+export const withoutVerdict = (feedback: string) => {
+  const rest = feedback.replace(/^\s*(?:correct|incorrect|not quite|wrong|right|exactly|yes|no)\s*[.!:,—-]\s*/i, "");
+  return rest ? rest[0]!.toUpperCase() + rest.slice(1) : feedback;
+};
 
 export function PracticeScene({ scene, state, onChange }: Props) {
   const { selected, checked } = state;
@@ -37,7 +45,9 @@ export function PracticeScene({ scene, state, onChange }: Props) {
       }}
     >
       <fieldset>
-        <legend>{scene.prompt}</legend>
+        <legend>
+          <MathText text={scene.prompt} />
+        </legend>
         {scene.choices.map((choice, i) => (
           <label key={i} className={`choice${checked && selected === i ? (correct ? " right" : " wrong") : ""}`}>
             <input
@@ -47,7 +57,9 @@ export function PracticeScene({ scene, state, onChange }: Props) {
               checked={selected === i}
               onChange={() => onChange({ selected: i, checked: false })}
             />
-            <span>{choice.text}</span>
+            <span>
+              <MathText text={choice.text} />
+            </span>
           </label>
         ))}
       </fieldset>
@@ -60,7 +72,7 @@ export function PracticeScene({ scene, state, onChange }: Props) {
         {checked && selected !== null && (
           <p ref={feedbackRef} tabIndex={-1} className={correct ? "feedback right" : "feedback wrong"}>
             <strong>{correct ? "Correct. " : "Not quite. "}</strong>
-            {scene.choices[selected]!.feedback}
+            <MathText text={withoutVerdict(scene.choices[selected]!.feedback)} />
             {!correct && <span className="muted"> Pick another answer and check again.</span>}
           </p>
         )}

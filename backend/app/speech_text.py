@@ -69,8 +69,18 @@ def spoken(text: str) -> str:
     text = re.sub(r"([A-Za-z0-9)])\s*\^\s*(\([^()]+\)|-?[A-Za-z0-9.]+)", _power, text)
     # Named functions: sin(u) -> "sine of u", ln x -> "natural log of x"
     text = re.sub(r"\b(sin|cos|tan|ln|log)\s*\(", lambda m: f"{_FUNCTIONS[m.group(1)]} of (", text)
-    # Function notation for one-letter names with a short argument: f(x) -> "f of x"
-    text = re.sub(rf"\b([fghpqrFGH])\(({_ARG})\)", r"\1 of \2", text)
+    # Primes: y'' -> "y double prime" (Kokoro garbles the quote marks). A letter's own
+    # apostrophe in a word ("Newton's") isn't touched: a prime is never followed by a letter.
+    text = re.sub(r"\b([A-Za-z])(?:'''|‴)(?![A-Za-z])", r"\1 triple prime", text)
+    text = re.sub(r"\b([A-Za-z])(?:''|″|”)(?![A-Za-z])", r"\1 double prime", text)
+    text = re.sub(r"\b([A-Za-z])(?:'|′)(?![A-Za-z])", r"\1 prime", text)
+    # Subscripts: u_3(t) -> "u sub 3 of t", x_1 -> "x sub 1"
+    # (LaTeX braces were already turned into spaces above, so "x_{2}" arrives as "x_ 2 ".)
+    text = re.sub(rf"\b([A-Za-z])_\s*([A-Za-z0-9]+)\s*\(({_ARG})\)", r"\1 sub \2 of \3", text)
+    text = re.sub(r"\b([A-Za-z])_\s*([A-Za-z0-9]+)", r"\1 sub \2", text)
+    # Function notation, one-letter name and a short argument: f(x) -> "f of x", Y(s) -> "Y of s"
+    text = re.sub(rf"\b([A-Za-z])(?: prime| double prime)?\(({_ARG})\)",
+                  lambda m: f"{m.group(0)[:-len(m.group(2)) - 2]} of {m.group(2)}", text)
     # Operators
     text = re.sub(r"\s*=\s*", " equals ", text)
     text = re.sub(r"(?<=[\w)])\s*\+(?=\s*[\w(])", " plus ", text)  # NAD+ at a word end stays
@@ -81,4 +91,21 @@ def spoken(text: str) -> str:
     text = re.sub(r"([\w)]+)\s*/\s*([\w(]+)", _slash, text)
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)  # 1,000 -> 1000
 
-    return re.sub(r"\s{2,}", " ", text).strip()
+    text = re.sub(r"\s{2,}", " ", text).strip()
+    return _variable_a(text)
+
+
+# Words that can follow the variable "a" but never the article "a" ("if a is negative",
+# "a equals 2", "from a to b"). The article is always followed by a noun or adjective.
+_AFTER_VARIABLE = (
+    "equals|squared|cubed|plus|minus|times|over|is|sub|prime|double|and|or|to|in|has|gets|"
+    "changes|increases|decreases|becomes|was|will|can|must|should|would|determines|controls|"
+    "affects|makes|stays|goes|than|by|of"
+)
+_VARIABLE_A = re.compile(rf"\ba\b(?=\s*(?:$|[.,;:!?)]|(?:{_AFTER_VARIABLE})\b|[A-Za-z](?=$|\s|[.,;:!?)])))")
+
+
+def _variable_a(text: str) -> str:
+    """Say a variable named "a" as the letter ("ay"); Kokoro would read it as the article "uh".
+    Uses Kokoro's inline pronunciation markup, so this is the last step before speech."""
+    return _VARIABLE_A.sub("[a](/ˈA/)", text)

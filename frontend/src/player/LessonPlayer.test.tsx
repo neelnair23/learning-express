@@ -196,7 +196,7 @@ describe("graph and practice state", () => {
     await user.click(screen.getByLabelText("Narrower and opens downward"));
     expect(screen.getByRole("status")).toHaveTextContent("");
     await user.click(screen.getByRole("button", { name: "Check answer" }));
-    expect(screen.getByRole("status")).toHaveTextContent(/Correct.*a < 0 flips it/);
+    expect(screen.getByRole("status")).toHaveTextContent(/Correct.*makes the parabola narrower.*flips it/);
 
     await user.click(scene(1));
     await user.click(scene(4));

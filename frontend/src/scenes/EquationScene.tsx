@@ -1,3 +1,4 @@
+import { MathText } from "../components/MathText";
 import { Tex } from "../components/Tex";
 import type { EquationScene as Scene } from "../lesson/types";
 
@@ -9,7 +10,7 @@ export function EquationScene({ scene, stepIndex }: { scene: Scene; stepIndex: n
         i <= stepIndex ? (
           <li key={i} className={i === stepIndex ? "reveal current" : "reveal passed"}>
             <Tex latex={step.latex} display />
-            {step.note && <p className="note">{step.note}</p>}
+            {step.note && <p className="note"><MathText text={step.note} /></p>}
           </li>
         ) : (
           <li key={i} className="ahead" aria-hidden="true" />
