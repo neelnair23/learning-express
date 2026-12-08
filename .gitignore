@@ -22,3 +22,6 @@ src/backend/data/audio/
 
 # Design-tool workspace (local only)
 .impeccable/
+
+# Notes for the AI coding assistant (local only)
+CLAUDE.md
