@@ -19,3 +19,6 @@ data/excerpts/
 
 # Narration clips (Kokoro), regenerated on demand
 src/backend/data/audio/
+
+# Design-tool workspace (local only)
+.impeccable/

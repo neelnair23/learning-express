@@ -58,7 +58,7 @@ src/frontend/ (React + TypeScript + Vite)
   src/math/functions.ts  Registry of graphable function families + sampling helpers
   src/components/        Tex (KaTeX display) and MathText (inline math inside lesson text)
 models/                  models.yaml (every model used) + download_models.py
-docs/                    DESIGN.md (visual system), PRODUCT.md (product context)
+docs/                    DESIGN.md (visual system)
 ```
 
 Lesson model: `Lesson → scenes[] → steps[]`. Every scene has `steps`, each
@@ -129,7 +129,7 @@ Module boundaries. Keep each one independent:
   lesson as a transit line). Tokens live on `:root` in `src/frontend/src/styles.css`.
   Light and dark are both first-class and follow `prefers-color-scheme`. Fonts
   are self-hosted via `@fontsource` (Barlow, Barlow Condensed); never load them
-  from a CDN. Product context for design work is in `docs/PRODUCT.md`.
+  from a CDN.
 
 When changing the schema, update all of these together:
 `src/backend/app/lesson_schema.py`, `src/frontend/src/lesson/types.ts`, the sample

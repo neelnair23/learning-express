@@ -19,7 +19,7 @@ from .schema import for_gemini, generation_schema
 
 MAX_ATTEMPTS = 2
 
-log = logging.getLogger("visual_tutor.generation")
+log = logging.getLogger("learning_express.generation")
 
 
 class LessonGenerationFailed(Exception):

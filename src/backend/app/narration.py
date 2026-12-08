@@ -30,7 +30,7 @@ from typing import Protocol
 from .lesson_schema import Lesson
 from .speech_text import spoken
 
-log = logging.getLogger("visual_tutor.narration")
+log = logging.getLogger("learning_express.narration")
 
 DEFAULT_AUDIO_DIR = Path(__file__).resolve().parent.parent / "data" / "audio"
 VOICE = "af_heart"  # American English, Kokoro's highest-rated voice

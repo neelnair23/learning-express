@@ -27,7 +27,7 @@ from .retrieval import Retriever
 config.load_env_file()
 
 # Generation steps go to the uvicorn terminal, in uvicorn's style. The API key is never logged.
-log = logging.getLogger("visual_tutor")
+log = logging.getLogger("learning_express")
 if not log.handlers:
     _handler = logging.StreamHandler()
     _handler.setFormatter(logging.Formatter("%(levelname)-9s %(message)s"))

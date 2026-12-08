@@ -176,7 +176,7 @@ data/           test set (testset.json) and scripts that download and slice Open
 models/         models.yaml (every model and its role) and download_models.py
 notebooks/      analysis.ipynb (charts, confidence intervals, error analysis)
 results/        evaluation outputs, figures and cached model responses
-docs/           visual design system and product notes
+docs/           visual design system (DESIGN.md)
 videos/         video links
 ```
 

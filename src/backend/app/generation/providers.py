@@ -19,7 +19,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-log = logging.getLogger("visual_tutor.generation")
+log = logging.getLogger("learning_express.generation")
 
 
 @dataclass(frozen=True)

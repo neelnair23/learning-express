@@ -32,7 +32,7 @@ from .lesson_schema import Retrieval, RetrievedDocument
 from .retrieval import Retriever
 from .retrieval.pages import select_pages
 
-log = logging.getLogger("visual_tutor.materials")
+log = logging.getLogger("learning_express.materials")
 
 
 @dataclass
