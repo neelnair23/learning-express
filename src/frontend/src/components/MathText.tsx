@@ -15,6 +15,9 @@ const MATHY = /(^|[^A-Za-z])[A-Za-z0-9)\]}][_^]|\\[A-Za-z]+/;
 const JOINER = /^(?:[+\-−=<>×·/]|≤|≥|\\cdot|\\times|\\pm)$/;
 const RELATION = /^(?:[=<>≤≥≠])$/;
 const SIMPLE = /^(?:-?\d+(?:\.\d+)?|[A-Za-z])$/; // a number or a single variable
+// A plain term that can continue an expression once one has started: 6x, 4, 2.5, 6(3), x, f(x).
+const TERM = /^-?(?:\d+(?:\.\d+)?[A-Za-z]?|[A-Za-z])(?:\([^()\s]*\))?$/;
+const NUMBER = /^-?\d+(?:\.\d+)?$/;
 const LEAD =/^[("“'[]+/;
 
 function splitPunctuation(word: string): [string, string, string] {
@@ -88,10 +91,39 @@ export function splitMath(text: string): Piece[] {
         continue;
       }
       const [nLead, nCore, nTrail] = splitPunctuation(next);
-      if (nLead || !MATHY.test(nCore)) break;
+      if (!JOINER.test(op) || nLead || !(MATHY.test(nCore) || TERM.test(nCore))) break;
       parts.push(op, nCore);
       end += 4;
       endTrail = nTrail;
+      // A coefficient written apart from its term: "- 3 u_7(t)".
+      const after = tokens[end + 2];
+      if (endTrail === "" && NUMBER.test(nCore) && after !== undefined && MATHY.test(after) && !JOINER.test(after)) {
+        const [aLead, aCore, aTrail] = splitPunctuation(after);
+        if (!aLead) {
+          parts.push(aCore);
+          end += 2;
+          endTrail = aTrail;
+        }
+      }
+    }
+    // Extend backwards over plain terms the expression continues: "f(x) = -x^2", "3 u_2(t)".
+    if (!lead) {
+      let start = i;
+      const plain = (k: number) => {
+        const tok = tokens[k];
+        if (tok === undefined) return false;
+        const [l, c, t] = splitPunctuation(tok);
+        return !l && !t && TERM.test(c);
+      };
+      if (start >= 2 && NUMBER.test(tokens[start - 2] ?? "")) start -= 2; // coefficient
+      while (start >= 4 && JOINER.test(tokens[start - 2]!) && plain(start - 4)) start -= 4;
+      const prefix = tokens.slice(start, i).join("");
+      const last = pieces[pieces.length - 1];
+      if (start < i && last?.kind === "text" && last.value.endsWith(prefix)) {
+        last.value = last.value.slice(0, -prefix.length);
+        if (!last.value) pieces.pop();
+        parts.unshift(...tokens.slice(start, i).filter((_, k) => k % 2 === 0));
+      }
     }
     pushText(lead);
     pieces.push({ kind: "math", value: parts.join(" ") });

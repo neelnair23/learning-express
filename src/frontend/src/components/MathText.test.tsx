@@ -40,6 +40,24 @@ describe("splitMath", () => {
     ]);
   });
 
+  it("keeps a whole polynomial together, including its plain terms", () => {
+    expect(splitMath("Find the vertex of f(x) = -x^2 + 6x - 4. Is it a maximum?")).toEqual([
+      { kind: "text", value: "Find the vertex of " },
+      { kind: "math", value: "f(x) = -x^2 + 6x - 4" },
+      { kind: "text", value: ". Is it a maximum?" },
+    ]);
+    expect(math("Evaluating f(3) gives -(3)^2 + 6(3) - 4 = 5 here")).toEqual(["-(3)^2 + 6(3) - 4 = 5"]);
+  });
+
+  it("keeps coefficients written apart from their terms", () => {
+    expect(math("g(t) = 3 u_2(t) - 3 u_7(t)")).toEqual(["g(t) = 3 u_2(t) - 3 u_7(t)"]);
+  });
+
+  it("doesn't pull ordinary words into an expression", () => {
+    expect(math("The graph of y = x^2 is a parabola")).toEqual(["y = x^2"]);
+    expect(math("so x^2 and a value")).toEqual(["x^2"]);
+  });
+
   it("leaves ordinary prose and snake_case words alone", () => {
     for (const text of ["Adding two step functions keeps it on after time three.", "the my_var setting", "high-energy", "I am = to it"]) {
       expect(splitMath(text)).toEqual([{ kind: "text", value: text }]);

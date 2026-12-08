@@ -135,6 +135,22 @@ points at 5 pages, an interval that only just excludes zero), but the app keeps 
 pages because these textbooks' text layer has no equations (they are drawn as images),
 and the equation scenes need them.
 
+**What it handles, and what it doesn't.** Learning Express is built to teach one concept
+at a time from text-based materials. The evaluation covers five subjects (algebra,
+calculus, statistics, biology, economics), and every lesson was valid with a correct
+practice question. The main gaps:
+
+- **Scanned or handwritten notes** have no text to search, so the whole file goes to
+  Gemini and its quotes are marked unchecked rather than verified.
+- **Diagrams and images** can be read by Gemini, but not searched or quote-checked.
+- **Prose-heavy subjects depend more on retrieval.** When search found less than half of
+  the answer section, biology and economics lessons covered 58% of key facts, versus 75%
+  when it found more (notebook §5a); math lessons were less sensitive.
+- **Interactive graphs** exist only for y = ax²; other topics get explanations, worked
+  equations and practice without a graph.
+- **Out of scope:** code, essay feedback, language learning and whole problem sets.
+  Uploads are capped at 18 MB.
+
 ## How it Works
 
 ```
@@ -185,6 +201,8 @@ videos/         video links
 - **Follow-up questions during a lesson**, answered from the same sources. This needs
   the app to keep uploads (it currently discards them after generating) and its own
   grounding evaluation.
+- **Broader inputs:** OCR for scanned and handwritten notes so they can be searched and
+  quote-checked, and more graph types beyond y = ax².
 - A larger, multi-annotator test set and a second judge model to reduce judge bias.
 
 ## Privacy
