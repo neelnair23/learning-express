@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { MathText } from "../components/MathText";
 import { Tex } from "../components/Tex";
 import type { EquationScene as Scene } from "../lesson/types";

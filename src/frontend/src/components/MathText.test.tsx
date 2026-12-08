@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MathText, splitMath } from "./MathText";

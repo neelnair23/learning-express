@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import sample from "../../../backend/data/lessons/quadratic-parameter.json";
 import type { Lesson } from "../lesson/types";
 import {

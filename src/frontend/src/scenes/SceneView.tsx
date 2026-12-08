@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import type { Scene } from "../lesson/types";
 import type { PracticeState } from "../player/flow";
 import { EquationScene } from "./EquationScene";

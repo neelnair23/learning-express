@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { useEffect, useRef } from "react";
 import type { Lesson } from "../lesson/types";
 import type { PracticeState } from "./flow";

@@ -1,6 +1,6 @@
 """Run one experiment configuration over the test set and save per-lesson results.
 
-    cd backend
+    cd src/backend
     .venv\\Scripts\\python -m evaluation.run --config whole-pdf
     .venv\\Scripts\\python -m evaluation.run --config whole-pdf --sizes small --limit 3
 

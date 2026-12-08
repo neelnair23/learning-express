@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { useEffect, useMemo, useReducer } from "react";
 import type { Lesson } from "../lesson/types";
 import { initialState, makeReducer, serialize, storageKey, type FlowAction, type FlowState, type Position } from "./flow";

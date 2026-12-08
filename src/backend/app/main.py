@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """FastAPI entry point: serve validated lessons from local files, and generate new ones."""
 
 from __future__ import annotations

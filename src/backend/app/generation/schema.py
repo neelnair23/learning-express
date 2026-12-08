@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """The lesson schema as a model sees it.
 
 The stored schema (app.lesson_schema.Lesson) stays the authority: every generated

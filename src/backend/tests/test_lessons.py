@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 import copy
 import json
 

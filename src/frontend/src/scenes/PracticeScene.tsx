@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { useEffect, useRef } from "react";
 import { MathText } from "../components/MathText";
 import type { PracticeScene as Scene } from "../lesson/types";

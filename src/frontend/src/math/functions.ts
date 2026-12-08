@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 // Registry of graphable function families. Lessons pick one by name and
 // supply parameter values; they never supply code. Keep the names in sync
 // with GRAPH_FUNCTIONS in backend/app/lesson_schema.py.

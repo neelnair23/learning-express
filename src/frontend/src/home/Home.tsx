@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import type { CSSProperties } from "react";
 import { ChevronRight } from "../components/icons";
 

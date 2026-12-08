@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 // TypeScript mirror of backend/app/lesson_schema.py (the source of truth).
 // Lessons are data only; each scene `type` maps to a fixed React component.
 

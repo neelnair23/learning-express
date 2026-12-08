@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { useEffect, useId, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent } from "react";
 import { ACCEPTED_TYPES, GenerateError, MAX_UPLOAD_BYTES, generateLesson, mimeTypeOf } from "../lesson/api";
 import { APP_NAME } from "../home/Home";

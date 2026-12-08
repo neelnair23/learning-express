@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """Instructions for the lesson-writing model."""
 
 from __future__ import annotations

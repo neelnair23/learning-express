@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """Lesson document schema.
 
 A lesson is pure data: the model (later) and humans (now) author JSON that

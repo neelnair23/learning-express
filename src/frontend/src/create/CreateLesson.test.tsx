@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CreateLesson } from "./CreateLesson";

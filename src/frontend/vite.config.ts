@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 /// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";

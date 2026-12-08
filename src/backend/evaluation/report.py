@@ -1,6 +1,6 @@
 """Summarise results/<config>/*.json into one table per (config, size).
 
-    cd backend
+    cd src/backend
     .venv\\Scripts\\python -m evaluation.report            # all configs
     .venv\\Scripts\\python -m evaluation.report whole-pdf  # some configs
 

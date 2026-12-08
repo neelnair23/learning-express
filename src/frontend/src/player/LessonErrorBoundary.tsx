@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { StatusScreen } from "../StatusScreen";
 import { storageKey } from "./flow";

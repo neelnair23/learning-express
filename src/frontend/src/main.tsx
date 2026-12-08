@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 // Self-hosted faces (bundled by Vite; nothing is fetched from a font CDN).

@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 // Lesson flow: where the student is, what they've done, and how they move.
 // Pure functions so the rules (step/scene boundaries, auto-play stop points,
 // resume) can be tested without rendering.

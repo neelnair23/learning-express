@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { useCallback, useEffect, useState } from "react";
 import { fetchLesson, LessonLoadError, type LoadFailure } from "./lesson/api";
 import { CreateLesson } from "./create/CreateLesson";

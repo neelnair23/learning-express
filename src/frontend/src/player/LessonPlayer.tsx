@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon, RestartIcon, SpeakerIcon, SpeakerOffIcon } from "../components/icons";
 import { APP_NAME, CREATE_URL } from "../home/Home";

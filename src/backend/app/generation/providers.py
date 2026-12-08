@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """Model access. A provider turns (instructions, attachments, schema) into raw JSON text.
 
 Only GeminiProvider exists today; the LessonModel protocol keeps the rest of the

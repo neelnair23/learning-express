@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { useEffect, useId, useRef, useState } from "react";
 import { Tex } from "../components/Tex";
 import type { GraphScene as Scene } from "../lesson/types";

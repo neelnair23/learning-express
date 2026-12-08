@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import type { Lesson } from "./types";
 
 export type LoadFailure = "not-found" | "invalid" | "unsupported" | "offline" | "timeout" | "server";

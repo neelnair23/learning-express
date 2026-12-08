@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """Local-file lesson storage: one validated JSON document per lesson."""
 
 from __future__ import annotations

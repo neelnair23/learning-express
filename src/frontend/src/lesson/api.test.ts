@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { fetchLesson, LessonLoadError } from "./api";
 
 const json = (status: number, body: unknown) =>

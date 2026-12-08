@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import type { ReactNode } from "react";
 import { APP_NAME } from "./home/Home";
 

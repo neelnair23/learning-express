@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { useEffect, useMemo, useRef } from "react";

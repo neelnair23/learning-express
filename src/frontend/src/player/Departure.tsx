@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import type { Lesson, Scene } from "../lesson/types";
 
 const KIND: Record<Scene["type"], string> = {

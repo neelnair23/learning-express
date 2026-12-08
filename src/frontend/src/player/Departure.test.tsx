@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import sample from "../../../backend/data/lessons/quadratic-parameter.json";

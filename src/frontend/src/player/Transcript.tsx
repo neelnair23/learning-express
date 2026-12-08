@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import type { Step } from "../lesson/types";
 
 interface Props {

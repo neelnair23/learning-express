@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """Generate -> validate -> (retry with feedback) -> save."""
 
 from __future__ import annotations

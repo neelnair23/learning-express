@@ -4,7 +4,7 @@ No lesson model is called, so every retriever variant can be compared cheaply.
 Only the LARGE uploads are meaningful here: a small upload *is* the answering
 section, so any retrieved page would be "correct".
 
-    cd backend
+    cd src/backend
     .venv\\Scripts\\python -m evaluation.retrieval_eval
 
 Metrics over the 25 large uploads (gold = pages of the section that answers):

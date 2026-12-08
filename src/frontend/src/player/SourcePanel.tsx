@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import type { Source } from "../lesson/types";
 
 /** What the citation check found, in the student's terms. Nothing shows for lessons made before the check existed. */

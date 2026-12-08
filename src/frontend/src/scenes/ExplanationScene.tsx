@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { MathText } from "../components/MathText";
 import type { ExplanationScene as Scene } from "../lesson/types";
 

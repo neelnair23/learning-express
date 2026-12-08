@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 import { describe, expect, it } from "vitest";
 import { withoutVerdict } from "./PracticeScene";
 

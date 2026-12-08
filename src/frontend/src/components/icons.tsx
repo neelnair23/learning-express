@@ -1,3 +1,4 @@
+// AI attribution: written with Claude Code (Anthropic).
 // Small drawn icon set: one 24px grid, 2px round stroke, currentColor.
 // Decorative by default: the button text carries the accessible name.
 import type { ReactNode } from "react";

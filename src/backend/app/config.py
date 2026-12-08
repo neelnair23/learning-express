@@ -1,3 +1,4 @@
+# AI attribution: written with Claude Code (Anthropic).
 """Settings from the environment, with src/backend/.env as a local fallback.
 
 src/backend/.env is git-ignored; it holds GEMINI_API_KEY on a developer's machine.
