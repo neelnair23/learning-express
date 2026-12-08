@@ -175,7 +175,7 @@ def get_generator() -> LessonModel:
     if not key:
         raise HTTPException(
             status_code=503,
-            detail="Lesson generation isn't set up yet: add GEMINI_API_KEY to backend/.env and restart the backend.",
+            detail="Lesson generation isn't set up yet: add GEMINI_API_KEY to src/backend/.env and restart the backend.",
         )
     return GeminiProvider(key, config.gemini_models())
 

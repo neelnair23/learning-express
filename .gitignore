@@ -10,12 +10,12 @@ dist/
 *.env.local
 
 # Generated lessons are local user data; only the hand-written sample is tracked
-backend/data/lessons/*.json
-!backend/data/lessons/quadratic-parameter.json
+src/backend/data/lessons/*.json
+!src/backend/data/lessons/quadratic-parameter.json
 
 # Evaluation data (large, re-downloadable)
 data/raw/
 data/excerpts/
 
 # Narration clips (Kokoro), regenerated on demand
-backend/data/audio/
+src/backend/data/audio/

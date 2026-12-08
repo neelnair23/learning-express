@@ -1,0 +1,45 @@
+# Every model Learning Express uses. Nothing here is trained or fine-tuned by this project;
+# local models download from the Hugging Face Hub into its cache (~/.cache/huggingface) on
+# first use, or ahead of time with:  python models/download_models.py
+# AI attribution: written with Claude Code (Anthropic).
+
+app:
+  - name: all-MiniLM-L6-v2
+    id: sentence-transformers/all-MiniLM-L6-v2
+    role: Retrieval. Embeds every PDF page and the question; the 10 most similar pages go to Gemini.
+    where: src/backend/app/retrieval/retriever.py (EMBEDDERS["minilm"])
+    runs: locally, CPU
+    size: ~90 MB
+    license: Apache-2.0
+
+  - name: Kokoro-82M
+    id: hexgrad/Kokoro-82M
+    role: Narration. Text-to-speech for each lesson step (voice af_heart, 24 kHz).
+    where: src/backend/app/narration.py (KokoroSynthesizer)
+    runs: locally, CPU (~2x real time)
+    size: ~330 MB
+    license: Apache-2.0
+
+  - name: Gemini Flash
+    id: gemini-3.6-flash (falls back to gemini-3.8-flash, then gemini-3.5-flash-lite)
+    role: Writes the lesson JSON from the retrieved pages, constrained by a JSON schema.
+    where: src/backend/app/generation/providers.py (GeminiProvider), chain in src/backend/app/config.py
+    runs: Google API (free tier is enough for the app; needs GEMINI_API_KEY)
+    license: Google Gemini API terms
+
+evaluation_only:
+  - name: bge-small-en-v1.5
+    id: BAAI/bge-small-en-v1.5
+    role: Second embedding model compared in the retrieval benchmark (results/retrieval.md).
+    size: ~130 MB
+    license: MIT
+
+  - name: ms-marco-MiniLM-L-6-v2
+    id: cross-encoder/ms-marco-MiniLM-L-6-v2
+    role: Reranker tried in the retrieval benchmark; it lowered accuracy, so the app doesn't use it.
+    size: ~90 MB
+    license: Apache-2.0
+
+  - name: Gemini Flash (as judge)
+    id: gemini-3.6-flash
+    role: LLM judge scoring key-fact coverage and practice correctness (src/backend/evaluation/judge.py).

@@ -6,7 +6,7 @@
       -> cut those pages out of the original PDFs (keeps equations drawn as graphics)
       -> the model sees only the retrieved pages; images and text files pass through
 
-Design choices, measured in backend/evaluation (results/retrieval.md, results/summary.md):
+Design choices, measured in src/backend/evaluation (results/retrieval.md, results/summary.md):
 - one chunk per page with MiniLM, no reranker: the most accurate retriever we tested
   and about 6x faster than BGE-small; the cross-encoder reranker made results worse
 - send PDF *pages*, not extracted text: OpenStax-style textbooks draw equations as

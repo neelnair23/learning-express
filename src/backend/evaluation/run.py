@@ -33,7 +33,7 @@ from .configs import CONFIGS
 from .judge import JUDGE_SCHEMA, judge_instructions, parse_verdict
 from .recorder import RecordingModel
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]  # src/backend/evaluation/run.py -> repo root
 DATA = REPO / "data"
 RESULTS = REPO / "results"
 CACHE = RESULTS / "cache"
@@ -127,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     config.load_env_file()
     key = config.gemini_api_key()
     if not key:
-        print("GEMINI_API_KEY is not set (backend/.env)", file=sys.stderr)
+        print("GEMINI_API_KEY is not set (src/backend/.env)", file=sys.stderr)
         return 2
     # One pinned model per role (no fallback chain) so every lesson in a comparison
     # comes from the same model.

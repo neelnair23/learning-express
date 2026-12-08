@@ -22,7 +22,7 @@ ShortText = Annotated[str, Field(min_length=1, max_length=200)]
 LongText = Annotated[str, Field(min_length=1, max_length=2000)]
 
 # Graph function families the frontend knows how to evaluate.
-# Must stay in sync with frontend/src/math/functions.ts.
+# Must stay in sync with src/frontend/src/math/functions.ts.
 GRAPH_FUNCTIONS: dict[str, tuple[str, ...]] = {
     "quadratic": ("a",),  # y = a * x^2
 }

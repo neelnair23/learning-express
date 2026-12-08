@@ -43,7 +43,7 @@ Quality
 """
 
 
-# Prompt versions compared in the evaluation (backend/evaluation). "baseline" is the
+# Prompt versions compared in the evaluation (src/backend/evaluation). "baseline" is the
 # original prompt and must stay byte-identical so cached evaluation calls still match.
 #
 # "strict" targets the main citation failure seen in the baseline run: excerpts that

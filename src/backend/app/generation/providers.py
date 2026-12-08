@@ -109,7 +109,7 @@ class GeminiProvider:
                     log.warning("%s answered HTTP %s: %s", model, code, _error_message(err))
                     if code in (401, 403):
                         raise GenerationUnavailable(
-                            "Gemini rejected the API key. Check GEMINI_API_KEY in backend/.env."
+                            "Gemini rejected the API key. Check GEMINI_API_KEY in src/backend/.env."
                         ) from None
                     problems.append(f"{model}: HTTP {code}")
                     if code in _RETRYABLE and attempt == 0 and code != 429:

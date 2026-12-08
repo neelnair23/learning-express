@@ -1,0 +1,6 @@
+# Learning Express: everything the backend, tests, evaluation and notebook need.
+#   python -m venv src/backend/.venv
+#   src/backend/.venv/Scripts/python -m pip install -r requirements.txt   (Windows)
+#   src/backend/.venv/bin/python -m pip install -r requirements.txt       (macOS/Linux)
+# The frontend's packages are in src/frontend/package.json (npm install).
+-r src/backend/requirements-dev.txt

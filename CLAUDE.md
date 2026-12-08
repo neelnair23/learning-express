@@ -7,46 +7,58 @@ starts with algebra.
 
 ## Status
 
-**Milestone 1 (done):** a lesson player for the hand-authored sample lesson
-(`backend/data/lessons/quadratic-parameter.json`, how `a` changes `y = ax²`).
+This is the author's final project for an applied ML course (see README.md). The
+full pipeline is built and evaluated:
 
-**Milestone 2 (done):** lesson generation. The Create page (the bare URL)
-takes a question, uploaded PDFs, images or text files, pasted screenshots and
-pasted notes. The backend sends them to **Google Gemini's free tier**, which
-reads the files directly. The answer is validated against `Lesson` (with one
-retry that feeds back the validation errors), saved, and opened in the player.
+1. **Retrieval (RAG):** PDF pages are embedded locally with MiniLM and the 10
+   most relevant are cut out of the original PDF (`app/materials.py`).
+2. **Generation:** Gemini (free tier) writes lesson JSON from those pages with the
+   few-shot citation prompt, constrained by a JSON schema; one retry on
+   validation errors.
+3. **Grounding:** every quoted excerpt is fuzzy-matched against the full upload
+   and labelled verified / unverified / unchecked (`app/grounding.py`).
+4. **Narration:** Kokoro-82M speaks each step in the background after save; clips
+   are cached on disk and served per step (`app/narration.py`).
 
-There's no speech yet (Kokoro, milestone 4).
+The evaluation (`src/backend/evaluation/`, `results/`, `notebooks/analysis.ipynb`)
+compares whole-PDF vs RAG and three prompt versions on 25 OpenStax questions.
 
 ## Architecture
 
 ```
-backend/ (Python 3.11+, FastAPI)
+src/backend/ (Python 3.11+, FastAPI)
   app/lesson_schema.py   Pydantic lesson schema: SOURCE OF TRUTH for lesson JSON
   app/lesson_store.py    Local-file storage: data/lessons/<id>.json, validated on load, atomic save()
-  app/main.py            HTTP API: GET /api/health, /api/lessons, /api/lessons/{id};
-                         POST /api/lessons/generate (question, notes, base64 files in JSON)
-  app/config.py          Env settings; reads backend/.env (git-ignored) for GEMINI_API_KEY
+  app/main.py            HTTP API: GET /api/health, /api/lessons, /api/lessons/{id},
+                         /api/lessons/{id}/audio/{scene}/{step}; POST /api/lessons/generate
+  app/config.py          Env settings; reads src/backend/.env (git-ignored) for GEMINI_API_KEY
+  app/materials.py       RAG step: page text, retrieval, cut the chosen pages from the PDF
+  app/retrieval/         Embedders (MiniLM, BGE), BM25, hybrid (RRF), optional reranker
+  app/grounding.py       Citation check (rapidfuzz partial_ratio >= 90) + labels
+  app/narration.py       Kokoro TTS, disk cache keyed by spoken text, background worker
+  app/speech_text.py     Math -> words before speech (f(x) -> "f of x", y'' -> "y double prime")
   app/generation/        Model access, kept independent of the rest:
     providers.py           LessonModel protocol + GeminiProvider (HTTPS, model fallback chain,
                            one retry on 500/503; 429 → next model; 401/403 → "bad key")
-    schema.py              Lesson schema as the model sees it (min 3 scenes) + Gemini adaptation
-                           (const → enum, oneOf → anyOf, no discriminator)
-    prompt.py              Instructions (generic across subjects; graph only for quadratic)
-    service.py             generate → validate → retry with errors → assign id → save
+    schema.py              Lesson schema as the model sees it (server-only fields removed)
+    prompt.py              Prompt versions: baseline, strict, fewshot (the app uses fewshot)
+    service.py             generate → validate → retry with errors → assign id → finalize → save
+  evaluation/            Experiment runner, LLM judge, retrieval benchmark, report
   data/lessons/          Lesson documents (JSON, camelCase keys); generated ones are git-ignored
-  tests/                 pytest: schema, API, generation pipeline (fake model, no network)
-frontend/ (React + TypeScript + Vite)
+  tests/                 pytest (fake model and fake voice, no network)
+src/frontend/ (React + TypeScript + Vite)
+  src/home/Home.tsx      Home screen (the bare URL); APP_NAME, CREATE_URL
   src/lesson/types.ts    TS mirror of the schema (keep it in sync by hand)
   src/lesson/api.ts      fetchLesson + generateLesson (Vite proxies /api to :8000)
-  src/create/            CreateLesson page: question, file picker/drop zone, clipboard paste,
-                         notes, progress + Stop, errors
+  src/create/            CreateLesson page (?new): question, files, notes, pipeline progress
   src/player/            LessonPlayer layout; flow.ts (pure navigation/auto-play/resume rules) +
-                         useLessonFlow (timer, localStorage, URL sync); SceneStepper, Transcript,
-                         SourcePanel, EndState
+                         useLessonFlow / useAutoPlay; useNarration (voice); SceneStepper,
+                         Transcript, SourcePanel, Departure, EndState
   src/scenes/            One fixed component per scene type, plus SceneView (type → component)
   src/math/functions.ts  Registry of graphable function families + sampling helpers
-  src/components/Tex.tsx KaTeX renderer
+  src/components/        Tex (KaTeX display) and MathText (inline math inside lesson text)
+models/                  models.yaml (every model used) + download_models.py
+docs/                    DESIGN.md (visual system), PRODUCT.md (product context)
 ```
 
 Lesson model: `Lesson → scenes[] → steps[]`. Every scene has `steps`, each
@@ -105,7 +117,7 @@ Module boundaries. Keep each one independent:
 - KaTeX runs with `trust: false`. Keep it that way, since lesson LaTeX is untrusted input.
 - Free only, no paid AI APIs. Lesson generation uses **Gemini's free tier**: the
   student's uploads and question go to Google, and the Create page says so. Keep
-  the API key server-side only, in `backend/.env`, sent in the `x-goog-api-key`
+  the API key server-side only, in `src/backend/.env`, sent in the `x-goog-api-key`
   header (never in a URL, the frontend, logs or git). Kokoro (local) for TTS, local files for storage.
 - Model output is untrusted: validate it, never trust its `id` (the server assigns
   ids), and keep the graph registry the only source of graph behaviour.
@@ -113,33 +125,32 @@ Module boundaries. Keep each one independent:
   for feedback, honour `prefers-reduced-motion`. Keyboard shortcuts must not
   fire while focus is in a form control.
 - Keep it small. Don't add a dependency when a few lines will do.
-- **Visual system: `DESIGN.md` is the authority** (world: "Midnight Line", the
-  lesson as a transit line). Tokens live on `:root` in `frontend/src/styles.css`.
+- **Visual system: `docs/DESIGN.md` is the authority** (world: "Midnight Line", the
+  lesson as a transit line). Tokens live on `:root` in `src/frontend/src/styles.css`.
   Light and dark are both first-class and follow `prefers-color-scheme`. Fonts
   are self-hosted via `@fontsource` (Barlow, Barlow Condensed); never load them
-  from a CDN. Product context for design work is in `PRODUCT.md`, and the
-  surface's direction contract is in `.impeccable/surfaces/frontend-src.md`.
+  from a CDN. Product context for design work is in `docs/PRODUCT.md`.
 
 When changing the schema, update all of these together:
-`backend/app/lesson_schema.py`, `frontend/src/lesson/types.ts`, the sample
-lesson(s), and `GRAPH_FUNCTIONS` ↔ `frontend/src/math/functions.ts` if graph functions change.
+`src/backend/app/lesson_schema.py`, `src/frontend/src/lesson/types.ts`, the sample
+lesson(s), and `GRAPH_FUNCTIONS` ↔ `src/frontend/src/math/functions.ts` if graph functions change.
 
 ## Commands
 
-Backend (run from `backend/`; on Windows use `.venv\Scripts\python`, on macOS/Linux `.venv/bin/python`):
+Backend (run from `src/backend/`; on Windows use `.venv\Scripts\python`, on macOS/Linux `.venv/bin/python`):
 ```
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pip install -r requirements-dev.txt   # same as the top-level requirements.txt
 .venv\Scripts\python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 .venv\Scripts\python -m pytest -q
 ```
 
 Lesson generation needs a free Gemini API key (https://aistudio.google.com/apikey) in
-`backend/.env` as `GEMINI_API_KEY=...`. Restart the backend after adding it; without a key,
+`src/backend/.env` as `GEMINI_API_KEY=...`. Restart the backend after adding it; without a key,
 `POST /api/lessons/generate` returns 503 with setup advice. An optional `GEMINI_MODELS`
 (comma-separated) overrides the fallback chain in `app/config.py`. Tests never call Gemini.
 
-Frontend (run from `frontend/`):
+Frontend (run from `src/frontend/`):
 ```
 npm install
 npm run dev         # http://localhost:5173 (needs the backend running)
@@ -172,17 +183,17 @@ site data to reset it.
   advice, the validator's field errors, and Try again where retrying can help.
   `LessonErrorBoundary` catches render crashes and offers "Start this lesson
   over", which clears that lesson's saved state.
-- **Stress fixture:** `backend/tests/fixtures/stress-lesson.json` is a synthetic
+- **Stress fixture:** `src/backend/tests/fixtures/stress-lesson.json` is a synthetic
   worst-case lesson: 8 scenes, near-limit text, a very wide equation, 6
   choices, an uncited scene, unicode and emoji. pytest validates it, and
-  `frontend/src/player/stress.test.tsx` renders it. To eyeball it, copy it to
-  `backend/data/lessons/stress-test.json`, open `?lesson=stress-test`, then
+  `src/frontend/src/player/stress.test.tsx` renders it. To eyeball it, copy it to
+  `src/backend/data/lessons/stress-test.json`, open `?lesson=stress-test`, then
   delete the copy.
 
 ## Gotchas
 
 - Vite listens on `localhost` (may be IPv6 `::1`), so `curl 127.0.0.1:5173` fails. Use `localhost`.
-- The frontend tests import lesson JSON straight from `backend/data/` and `backend/tests/fixtures/`.
+- The frontend tests import lesson JSON straight from `src/backend/data/` and `src/backend/tests/fixtures/`.
 - Don't write source files with a non-atomic shell redirect (`cat > file`)
   while the Vite dev server is running. Vite can pick up the half-written file
   and keep serving that broken module until the file changes again.
@@ -199,3 +210,9 @@ site data to reset it.
 - Gemini ignores JSON Schema `const`, so `schema.for_gemini` rewrites it to a one-value
   `enum`. Without that it invents graph functions like `"a * x^2"`.
 - Uploads travel as base64 JSON, not multipart, to avoid adding `python-multipart`.
+- On Windows, a process that used Kokoro prints `PermissionError ... espeak-ng.dll` at exit
+  (phonemizer can't delete its temp copy of the DLL). Harmless; the audio is fine.
+- Kokoro reads text literally, so math goes through `app/speech_text.spoken()` first. The audio
+  cache is keyed by the spoken form, so changing those rules regenerates clips automatically.
+- The Gemini prompt still says "You are Visual Tutor" (the app's old name) on purpose: it is the
+  exact text the evaluation measured, and the cached runs in `results/cache/` are keyed by it.

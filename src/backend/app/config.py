@@ -1,6 +1,6 @@
-"""Settings from the environment, with backend/.env as a local fallback.
+"""Settings from the environment, with src/backend/.env as a local fallback.
 
-backend/.env is git-ignored; it holds GEMINI_API_KEY on a developer's machine.
+src/backend/.env is git-ignored; it holds GEMINI_API_KEY on a developer's machine.
 Real environment variables always win over the file.
 """
 
