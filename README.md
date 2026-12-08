@@ -1,15 +1,13 @@
 # Learning Express
 
-Turn your notes into a short lesson you can watch, hear and practice.
-
 ## What it Does
 
-Learning Express is a study tool for one idea at a time. A student uploads their own
+Learning Express is a study tool . A student uploads that helps you fully digest one idea at a time. A student uploads any quantity of their own
 materials (lecture slides, textbook PDFs, screenshots or pasted notes) and asks a
-question such as "How does *a* change the graph of y = ax²?". The app builds a short
+question about a specific concept. The app builds a short
 visual lesson from those materials: explanations, step-by-step worked equations, an
 interactive graph where it fits, and a practice question with feedback for every
-answer. Each step is read aloud.
+answer. Each step is read aloud to help student comprehension.
 
 Behind it is a four-stage ML pipeline:
 
