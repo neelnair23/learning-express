@@ -34,7 +34,7 @@ def main() -> int:
             continue
         print(f"downloading {slug} ...", flush=True)
         part = target.with_suffix(".part")
-        req = urllib.request.Request(BASE + filename, headers={"User-Agent": "visual-tutor-eval"})
+        req = urllib.request.Request(BASE + filename, headers={"User-Agent": "learning-express-eval"})
         with urllib.request.urlopen(req, timeout=300) as resp, open(part, "wb") as out:
             while chunk := resp.read(1 << 20):
                 out.write(chunk)

@@ -87,6 +87,26 @@ a.button-link {
   color: inherit; text-decoration: none; font: 600 1.05rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
 }
 a.button-link:hover { background: var(--tint); }
+a.button-link { gap: 0.45rem; }
+a.button-link.primary { background: var(--scarlet); border-color: var(--scarlet); color: #fff; }
+a.button-link.primary:hover { background: var(--scarlet-hover); border-color: var(--scarlet-hover); }
+a.wordmark { color: inherit; text-decoration: none; }
+a.wordmark:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+
+/* ---------- home: the front door ---------- */
+/* The masthead route is the pipeline, fully travelled; it's a diagram, not navigation. */
+.home .station { cursor: default; }
+.home .station:hover .stop { transform: none; }
+.home-plate { justify-content: center; gap: 1.25rem; padding: 40px; }
+.home-plate h1 { font: 700 2.9rem/1.02 "Barlow Condensed", sans-serif; letter-spacing: -0.01em; max-width: 22ch; text-wrap: balance; }
+.home-plate .lead { font-size: 1.25rem; color: var(--ink-2); max-width: 54ch; text-wrap: pretty; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 0.5rem; }
+.home-panel .stops { margin-top: 4px; }
+@media (max-width: 900px) {
+  .panel.home-panel { display: flex; order: 9; }   /* keep "How it works" together, after the pitch */
+  .home-plate { padding: 24px; }
+  .home-plate h1 { font-size: 2.2rem; }
+}
 
 /* ---------- masthead: enamel band with the route ---------- */
 .masthead {
@@ -249,6 +269,8 @@ button {
 }
 button:disabled { cursor: not-allowed; opacity: 0.4; }
 button.primary { background: var(--scarlet); border-color: var(--scarlet); color: #fff; }
+/* Disabled primary: plainly inactive rather than a washed-out red. */
+button.primary:disabled { background: transparent; border-color: currentColor; color: var(--ink-2); }
 button.primary:hover:not(:disabled) { background: var(--scarlet-hover); border-color: var(--scarlet-hover); }
 button.secondary:hover:not(:disabled), button.toggle:hover:not(:disabled) { background: var(--tint); }
 button.toggle { border-color: var(--rule); }
@@ -291,8 +313,8 @@ button.link:hover { text-decoration-thickness: 2px; }
 .source-check-unverified::before { background: var(--amber); }
 .source-check-unverified strong { color: var(--amber-ink); }
 .source-check-unchecked::before { border: 1.5px solid var(--ink-2); }
-.no-sources { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
-.no-sources::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); flex: none; }
+.no-sources { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-2); }
+.no-sources::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid currentColor; flex: none; }
 
 /* ---------- scenes on the plate ---------- */
 .reveal { animation: arrive 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
@@ -340,6 +362,9 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
 .equations .katex-display[tabindex]:focus-visible { outline-offset: 0; }
 .equations .katex-display > .katex { text-align: left; }
 .equations .note { font-size: 1rem; color: var(--ink-2); }
+/* Math inside prose (MathText): never break an expression across lines. */
+.inline-math { white-space: nowrap; }
+.inline-math .katex { font-size: 1.08em; } /* KaTeX's default 1.21em looms over Barlow */
 .equations li.current .note { color: var(--ink); }
 
 /* Graph: your curve in scarlet, the reference in cobalt. */
@@ -392,6 +417,9 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
 /* Departure board and end of the line share the plate's lead + route vocabulary. */
 .departure .lead, .end-state .lead { margin: 0.75rem 0 1.5rem; max-width: 52ch; font-size: 1.2rem; color: var(--ink-2); text-wrap: pretty; }
 .departure .stops { flex: 1; }
+/* How the lesson was made: a quiet ruled list between the lead and the route. */
+.provenance { list-style: none; margin: -0.5rem 0 1.5rem; padding: 0.6rem 0 0.6rem 0.9rem; border-left: 3px solid var(--line-cobalt); max-width: 60ch; display: grid; gap: 0.35rem; color: var(--ink-2); }
+.provenance strong { color: var(--ink); }
 .stops li.upcoming { padding-bottom: 1.3rem; }
 .stop-title { font: 600 1.3rem/1.2 "Barlow Condensed", sans-serif; color: var(--ink); }
 .stop-meta { font-size: 0.95rem; color: var(--ink-2); }
@@ -474,6 +502,15 @@ mark { background: var(--highlight); color: var(--mark-fg); box-shadow: inset 0 
 .create-actions .primary { min-width: 12rem; }
 .create-status p { margin: 1rem 0 0; }
 .elapsed { font-variant-numeric: tabular-nums; font-weight: 600; }
+/* The pipeline while a lesson is made: done (green), now (amber ring), next (hollow). */
+.pipeline { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.4rem; }
+.pipeline li { display: flex; align-items: center; gap: 0.6rem; color: var(--ink-2); }
+.pipeline li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--rule); flex: none; box-sizing: content-box; }
+.pipeline li.done::before { background: var(--green); border-color: var(--green); }
+.pipeline li.active { color: var(--ink); font-weight: 600; }
+.pipeline li.active::before { border-color: var(--amber-ink); background: var(--amber); animation: pipeline-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pipeline-pulse { to { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .pipeline li.active::before { animation: none; } }
 .create-problem { margin-top: 1rem; padding: 0.85rem 1rem; border: 1.5px solid var(--amber-ink); border-radius: 3px; }
 .create-problem p { margin: 0; }
 .create-problem details { margin-top: 0.5rem; }

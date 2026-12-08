@@ -35,7 +35,7 @@ export function SourcePanel({ sources, heading }: { sources: Source[]; heading: 
         {heading}
       </h2>
       {sources.length === 0 ? (
-        <p className="no-sources">This scene doesn't cite your notes.</p>
+        <p className="no-sources">No excerpt from your notes is linked to this scene.</p>
       ) : (
         [...groups].map(([title, items]) => (
           <div key={title} className="source-doc">

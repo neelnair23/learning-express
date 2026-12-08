@@ -28,6 +28,7 @@ from typing import Any
 import pymupdf
 
 from .generation.providers import Attachment
+from .lesson_schema import Retrieval, RetrievedDocument
 from .retrieval import Retriever
 from .retrieval.pages import select_pages
 
@@ -40,6 +41,16 @@ class Prepared:
     pages: list[str]  # text of all uploaded materials, for the citation check
     has_images: bool = False  # image text can't be checked
     info: dict[str, Any] = field(default_factory=dict)
+
+    def retrieval_record(self) -> Retrieval | None:
+        """What retrieval picked, for the lesson (shown to the student); None if it didn't run."""
+        picked = self.info.get("retrieval")
+        if not isinstance(picked, dict):
+            return None
+        return Retrieval(
+            total_pages=self.info.get("pdf_pages", 0),
+            documents=[RetrievedDocument(name=name, pages=pages) for name, pages in picked.items()],
+        )
 
 
 def _pdf_text(data: bytes) -> list[str] | None:

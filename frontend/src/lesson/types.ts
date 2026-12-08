@@ -78,4 +78,11 @@ export interface Lesson {
   concept: string;
   sources: Source[];
   scenes: Scene[];
+  /** Set by the server: the PDF pages retrieval picked for the model. Absent if it didn't run. */
+  retrieval?: Retrieval | null;
+}
+
+export interface Retrieval {
+  totalPages: number;
+  documents: { name: string; pages: number[] }[];
 }

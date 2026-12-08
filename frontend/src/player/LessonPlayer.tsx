@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon, RestartIcon, SpeakerIcon, SpeakerOffIcon } from "../components/icons";
+import { APP_NAME, CREATE_URL } from "../home/Home";
 import type { Lesson } from "../lesson/types";
 import { isAnsweredCorrectly } from "../scenes/PracticeScene";
 import { SceneView } from "../scenes/SceneView";
@@ -102,7 +103,9 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
     <div className="player">
       <header className="masthead">
         <div className="masthead-row">
-          <p className="wordmark">Visual Tutor</p>
+          <a className="wordmark" href="/">
+            {APP_NAME}
+          </a>
           <h1 className="lesson-title">
             <span className="line-bullet" aria-hidden="true">
               {lesson.subject.charAt(0)}
@@ -114,7 +117,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
               <RestartIcon />
               Restart lesson
             </button>
-            <a className="masthead-link" href="/">
+            <a className="masthead-link" href={CREATE_URL}>
               New lesson
             </a>
           </div>
@@ -167,7 +170,7 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
                 <h2 id="scene-title">{scene.title}</h2>
                 {/* On explanation scenes the stage text is the content; a caption would repeat it. */}
                 {scene.type !== "explanation" && <Caption key={`${state.scene}-${state.step}`} text={narration} />}
-                <StepTicks count={stepCount} current={state.step} />
+                {stepCount > 1 && <StepTicks count={stepCount} current={state.step} />}
               </>
             )}
 
@@ -237,10 +240,13 @@ export function LessonPlayer({ lesson, urlPosition }: Props) {
               />
             )}
 
-            <SourcePanel
-              sources={sources}
-              heading={intro ? "Built from your notes" : finished ? "Everything from your notes" : "From your notes"}
-            />
+            {/* A practice question normally cites nothing; an empty panel there would read as an error. */}
+            {(intro || finished || scene.type !== "practice" || sources.length > 0) && (
+              <SourcePanel
+                sources={sources}
+                heading={intro ? "Built from your notes" : finished ? "Everything from your notes" : "From your notes"}
+              />
+            )}
           </div>
         </section>
 

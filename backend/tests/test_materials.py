@@ -3,6 +3,7 @@
 AI attribution: written with Claude Code (Anthropic).
 """
 
+import base64
 import json
 
 import pymupdf
@@ -138,6 +139,53 @@ def test_model_cannot_set_its_own_check(tmp_path, monkeypatch):
     assert res.status_code == 201
     saved = json.loads((tmp_path / f"{res.json()['id']}.json").read_text(encoding="utf-8"))
     assert {s["check"] for s in saved["sources"]} <= {"unverified", "unchecked"}
+
+
+# --- retrieval record on the lesson -------------------------------------------------
+
+
+def test_retrieval_record_lists_the_picked_pages():
+    pdf = Attachment("book.pdf", "application/pdf", make_pdf(PAGE_TEXT))
+    record = prepare("q", "", [pdf], StubRetriever([7, 2, 3])).retrieval_record()
+    assert record.total_pages == 12
+    assert [(d.name, d.pages) for d in record.documents] == [("book.pdf", [3, 4, 8])]
+
+
+def test_no_retrieval_record_when_retrieval_was_skipped():
+    pdf = Attachment("short.pdf", "application/pdf", make_pdf(PAGE_TEXT[:3]))
+    assert prepare("q", "", [pdf], StubRetriever([0])).retrieval_record() is None
+
+
+def test_generated_lesson_carries_the_servers_retrieval_record(tmp_path, monkeypatch):
+    """The saved lesson says which pages retrieval picked; a model-written record is dropped."""
+    data = json.loads(json.dumps(SAMPLE))
+    data["retrieval"] = {"totalPages": 999, "documents": [{"name": "made-up.pdf", "pages": [1]}]}
+    monkeypatch.setattr(main, "store", LessonStore(tmp_path))
+
+    class Model:
+        def generate(self, **_):
+            return json.dumps(data), "fake-model"
+
+    main.app.dependency_overrides[main.get_generator] = lambda: Model()
+    main.app.dependency_overrides[main.get_retriever] = lambda: StubRetriever([7, 2, 3])
+    pdf = base64.b64encode(make_pdf(PAGE_TEXT)).decode()
+    try:
+        res = TestClient(main.app).post(
+            "/api/lessons/generate",
+            json={"question": "Explain a", "files": [{"name": "book.pdf", "mimeType": "application/pdf", "data": pdf}]},
+        )
+    finally:
+        main.app.dependency_overrides.clear()
+    assert res.status_code == 201, res.text
+    saved = json.loads((tmp_path / f"{res.json()['id']}.json").read_text(encoding="utf-8"))
+    assert saved["retrieval"] == {"totalPages": 12, "documents": [{"name": "book.pdf", "pages": [3, 4, 8]}]}
+
+
+def test_model_never_sees_the_server_only_fields():
+    from app.generation.schema import generation_schema
+
+    schema = json.dumps(generation_schema())
+    assert "retrieval" not in schema and "Retrieval" not in schema and '"check"' not in schema
 
 
 

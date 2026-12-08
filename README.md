@@ -1,4 +1,4 @@
-# Visual Tutor (milestone 2)
+# Learning Express
 
 An interactive visual tutor. Give it a question and your study materials (PDFs,
 screenshots, notes) and it writes a short lesson with explanations, step-by-step

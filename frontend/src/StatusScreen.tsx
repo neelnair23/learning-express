@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { APP_NAME } from "./home/Home";
 
 /**
  * Full-page status (loading, errors) in the player's own frame: the enamel
@@ -9,7 +10,9 @@ export function StatusScreen({ title, children, busy = false }: { title: string;
     <div className="player">
       <header className="masthead">
         <div className="masthead-row">
-          <p className="wordmark">Visual Tutor</p>
+          <a className="wordmark" href="/">
+            {APP_NAME}
+          </a>
         </div>
       </header>
       <main>

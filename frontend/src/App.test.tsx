@@ -9,9 +9,21 @@ const json = (status: number, body: unknown) =>
 afterEach(() => vi.unstubAllGlobals());
 
 describe("App routing", () => {
-  it("opens the Create page at the bare URL", () => {
+  it("opens the home screen at the bare URL, with the way in and the sample", () => {
+    window.history.replaceState(null, "", "/");
+    render(<App />);
+    expect(screen.getByRole("heading", { level: 1, name: /Turn your notes into a short lesson/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get started" })).toHaveAttribute("href", "/?new");
+    expect(screen.getByRole("link", { name: "Try the sample lesson" })).toHaveAttribute("href", "/?lesson=quadratic-parameter");
+    expect(screen.getByRole("heading", { name: "How it works" })).toBeInTheDocument();
+  });
+
+  it("opens the Create page at ?new, without the sample link", () => {
+    window.history.replaceState(null, "", "/?new");
     render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: "Create a lesson" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Try the sample lesson" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Learning Express" })).toHaveAttribute("href", "/");
   });
 });
 

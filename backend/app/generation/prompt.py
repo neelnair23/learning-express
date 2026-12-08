@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from .schema import MAX_SCENES, MIN_SCENES
 
+# The app is now called Learning Express, but the prompt keeps its original wording on
+# purpose: it's the exact text the evaluation measured (results/), and the cached runs are
+# keyed by it. Students never see this string.
 _RULES = f"""\
 You are Visual Tutor. Write ONE short visual lesson that teaches the single concept a college
 student is asking about, as JSON matching the response schema exactly.

@@ -29,6 +29,11 @@ def generation_schema() -> dict[str, Any]:
     scenes.pop("maxItems", None)
     # The citation check result is the server's to set, not the model's.
     schema["$defs"]["Source"]["properties"].pop("check", None)
+    # So is the retrieval record. Removing it entirely keeps the schema the model sees
+    # identical to the one the evaluation ran with.
+    schema["properties"].pop("retrieval", None)
+    for name in ("Retrieval", "RetrievedDocument"):
+        schema["$defs"].pop(name, None)
     return schema
 
 

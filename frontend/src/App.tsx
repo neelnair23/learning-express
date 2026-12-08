@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchLesson, LessonLoadError, type LoadFailure } from "./lesson/api";
 import { CreateLesson } from "./create/CreateLesson";
+import { APP_NAME, CREATE_URL, Home } from "./home/Home";
 import type { Lesson } from "./lesson/types";
 import type { Position } from "./player/flow";
 import { LessonErrorBoundary } from "./player/LessonErrorBoundary";
@@ -18,17 +19,18 @@ type State =
 const ADVICE: Record<LoadFailure, string> = {
   "not-found": "Check the link, create a new lesson, or open the sample lesson.",
   invalid: "The file needs fixing before it can be shown. The problems are listed below.",
-  unsupported: "Update Visual Tutor, then try again.",
-  offline: "Make sure the Visual Tutor lesson server is running on this computer, then try again.",
+  unsupported: `Update ${APP_NAME}, then try again.`,
+  offline: `Make sure the ${APP_NAME} lesson server is running on this computer, then try again.`,
   timeout: "The lesson server may be busy. Try again in a moment.",
   server: "Try again. If it keeps happening, restart the lesson server.",
 };
 
-/** The bare URL is "create a lesson"; ?lesson=<id> opens one in the player. */
+/** The bare URL is the home screen, ?new is "create a lesson", ?lesson=<id> opens one in the player. */
 export function App() {
   const params = new URLSearchParams(window.location.search);
   const lessonId = params.get("lesson");
-  if (!lessonId) return <CreateLesson />;
+  if (params.has("new")) return <CreateLesson />;
+  if (!lessonId) return <Home />;
   return <LessonRoute lessonId={lessonId} urlPosition={readUrlPosition(params)} />;
 }
 
@@ -88,7 +90,7 @@ function LessonRoute({ lessonId, urlPosition }: { lessonId: string; urlPosition?
               Try again
             </button>
           )}
-          <a className="button-link" href="/">
+          <a className="button-link" href={CREATE_URL}>
             Create a lesson
           </a>
           {lessonId !== DEFAULT_LESSON && (

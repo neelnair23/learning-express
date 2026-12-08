@@ -16,7 +16,7 @@ before an exam. Learning new concepts is the case to design for first.
 
 ## Product Purpose
 
-A student supplies their study materials and a question, and Visual Tutor teaches
+A student supplies their study materials and a question, and Learning Express teaches
 **one concept** through a short sequence of visual scenes, narration and a
 practice question. Success means the student understands the idea, can see
 where it comes from in their own materials, and gets the practice
@@ -65,7 +65,7 @@ lesson on how `a` changes `y = ax²`).
   must not assume algebra.
 - Content length is variable: model-written lessons will have longer
   paragraphs, more steps and denser equations than the sample.
-- **Open:** "Visual Tutor" is a working name; no final product name has been chosen.
+- **Name:** Learning Express (renamed from the working name "Visual Tutor"), in keeping with the transit-line design.
 
 ## Brand Commitments
 

@@ -170,6 +170,18 @@ Scene = Annotated[
 ]
 
 
+class RetrievedDocument(Model):
+    name: Annotated[str, Field(min_length=1, max_length=255)]
+    pages: list[Annotated[int, Field(ge=1)]]  # 1-based page numbers sent to the model
+
+
+class Retrieval(Model):
+    """Which PDF pages retrieval picked for the model (set by the server, never the model)."""
+
+    total_pages: int = Field(ge=0)  # pages across all uploaded PDFs
+    documents: list[RetrievedDocument]
+
+
 class Lesson(Model):
     schema_version: Literal[1]
     id: Slug
@@ -178,6 +190,8 @@ class Lesson(Model):
     concept: ShortText
     sources: list[Source] = Field(default_factory=list)
     scenes: list[Scene] = Field(min_length=1)
+    # Set by the server after retrieval (app.materials); absent when retrieval didn't run.
+    retrieval: Retrieval | None = None
 
     @model_validator(mode="after")
     def _check_references(self) -> Lesson:

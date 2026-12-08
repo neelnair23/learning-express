@@ -1,4 +1,4 @@
-# Visual Tutor — project notes for Claude
+# Learning Express — project notes for Claude
 
 An interactive visual tutor. A student supplies study materials (notes, PDFs,
 screenshots) and a question, and the app teaches one concept through short
@@ -148,10 +148,11 @@ npm run typecheck   # tsc, strict
 npm run build       # typecheck + production build
 ```
 
-URL options: the bare URL is the Create page. `?lesson=<id>` opens a lesson in the
+URL options: the bare URL is the home screen (`src/home/Home.tsx`: pitch, the pipeline
+as a route, Get started, sample lesson); `?new` is the Create page. `?lesson=<id>` opens a lesson in the
 player (the sample is `?lesson=quadratic-parameter`; generated lessons get
 `<title-slug>-<6 hex>` ids). `?scene=<n>&step=<m>` opens that position, counting from 1. Saved progress lives
-in localStorage under `visual-tutor:lesson:<id>`. Use "Restart lesson" or clear
+in localStorage under `learning-express:lesson:<id>`. Use "Restart lesson" or clear
 site data to reset it.
 
 ## Failure handling

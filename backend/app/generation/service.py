@@ -61,7 +61,8 @@ def generate_lesson(
                 raise ValueError("top level is not an object")
             # The server owns ids: unique, slug-shaped, never chosen by the model.
             data["id"] = lesson_id(str(data.get("title", "lesson")))
-            # Citation check results are the server's to set, never the model's.
+            # Citation check results and the retrieval record are the server's to set.
+            data.pop("retrieval", None)
             for source in data.get("sources") or []:
                 if isinstance(source, dict):
                     source.pop("check", None)

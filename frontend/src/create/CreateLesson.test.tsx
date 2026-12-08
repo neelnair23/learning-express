@@ -81,7 +81,9 @@ describe("CreateLesson", () => {
     await user.type(question(), "How does a change the graph?");
     await user.type(screen.getByLabelText(/Or paste notes/), "y = a x^2");
     await user.click(submit());
-    expect(screen.getByRole("status")).toHaveTextContent(/Reading your materials and writing the lesson/);
+    const steps = screen.getByRole("list", { name: "Making your lesson" });
+    expect(steps).toHaveTextContent(/Reading your materials.*Writing the lesson with Gemini.*Checking each quote/);
+    expect(steps.querySelector("[aria-current=step]")).toHaveTextContent("Reading your materials");
     expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
   });
 });

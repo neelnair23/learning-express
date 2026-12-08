@@ -35,7 +35,7 @@ describe("player under worst-case content", () => {
 
   it("says when a scene cites none of the notes", () => {
     render(<LessonPlayer lesson={lesson} urlPosition={{ scene: 3 }} />);
-    expect(screen.getByText("This scene doesn't cite your notes.")).toBeInTheDocument();
+    expect(screen.getByText("No excerpt from your notes is linked to this scene.")).toBeInTheDocument();
   });
 
   it("offers all six practice choices", () => {

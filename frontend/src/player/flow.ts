@@ -154,7 +154,7 @@ export function makeReducer(lesson: Lesson) {
 // --- persistence ---------------------------------------------------------------
 
 const STORAGE_VERSION = 1;
-export const storageKey = (lessonId: string) => `visual-tutor:lesson:${lessonId}`;
+export const storageKey = (lessonId: string) => `learning-express:lesson:${lessonId}`;
 
 interface Saved {
   v: number;

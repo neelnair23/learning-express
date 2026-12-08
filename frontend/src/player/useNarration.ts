@@ -2,7 +2,7 @@
 // AI attribution: written with Claude Code (Anthropic).
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const VOICE_KEY = "visual-tutor:voice";
+const VOICE_KEY = "learning-express:voice";
 
 function readVoicePreference(): boolean {
   try {

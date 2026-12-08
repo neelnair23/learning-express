@@ -1,5 +1,5 @@
 ---
-name: Visual Tutor
+name: Learning Express
 description: A lesson player drawn as a midnight transit diagram; the lesson is a line you ride.
 colors:
   enamel: "#0b1230"
@@ -144,7 +144,7 @@ components:
     padding: "0.8rem 1rem"
 ---
 
-# Design System: Visual Tutor
+# Design System: Learning Express
 
 ## Overview
 

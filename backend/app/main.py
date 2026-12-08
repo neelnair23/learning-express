@@ -71,7 +71,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Visual Tutor API", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="Learning Express API", version="0.3.0", lifespan=lifespan)
 store = LessonStore()
 
 
@@ -222,7 +222,9 @@ def generate(
         lesson, model_name = generate_lesson(
             generator, store, question=req.question, notes=req.notes, attachments=prepared.attachments,
             prompt=config.lesson_prompt(),
-            finalize=lambda lesson: label_sources(lesson, prepared.pages, prepared.has_images),
+            finalize=lambda lesson: label_sources(lesson, prepared.pages, prepared.has_images).model_copy(
+                update={"retrieval": prepared.retrieval_record()}
+            ),
         )
         log.info(
             "Citations: %s",

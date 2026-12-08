@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent } from "react";
 import { ACCEPTED_TYPES, GenerateError, MAX_UPLOAD_BYTES, generateLesson, mimeTypeOf } from "../lesson/api";
+import { APP_NAME } from "../home/Home";
 
 interface Props {
   /** Where to go once the lesson exists (defaults to opening it in the player). */
@@ -12,6 +13,17 @@ const formatBytes = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(
  * "Create a lesson": a question plus the student's materials (PDFs, screenshots,
  * text files, pasted notes). Screenshots can be pasted straight from the clipboard.
  */
+/** The pipeline, as shown while a lesson is made (see backend/app/main.py `generate`). */
+export function pipelineSteps(files: File[]): string[] {
+  const hasPdf = files.some((f) => mimeTypeOf(f) === "application/pdf");
+  return [
+    hasPdf ? "Finding the pages that best match your question" : "Reading your materials",
+    "Writing the lesson with Gemini",
+    "Checking each quote against your notes",
+    "Recording the narration",
+  ];
+}
+
 export function CreateLesson({ onCreated = (id) => window.location.assign(`/?lesson=${encodeURIComponent(id)}`) }: Props) {
   const [question, setQuestion] = useState("");
   const [notes, setNotes] = useState("");
@@ -92,11 +104,10 @@ export function CreateLesson({ onCreated = (id) => window.location.assign(`/?les
     <div className="player">
       <header className="masthead">
         <div className="masthead-row">
-          <p className="wordmark">Visual Tutor</p>
-          <h1 className="lesson-title">Create a lesson</h1>
-          <a className="masthead-link" href="/?lesson=quadratic-parameter">
-            Try the sample lesson
+          <a className="wordmark" href="/">
+            {APP_NAME}
           </a>
+          <h1 className="lesson-title">Create a lesson</h1>
         </div>
       </header>
 
@@ -198,11 +209,25 @@ export function CreateLesson({ onCreated = (id) => window.location.assign(`/?les
 
             <div role="status" aria-live="polite" className="create-status">
               {busy && (
-                <p>
-                  Reading your materials and writing the lesson… <span className="elapsed">{elapsed} s</span>
-                  <br />
-                  <span className="muted">This usually takes 10–40 seconds.</span>
-                </p>
+                <>
+                  <ol className="pipeline" aria-label="Making your lesson">
+                    {pipelineSteps(files).map((label, i) => {
+                      // Search takes about a second, so after 2 s the model is writing. The
+                      // quote check and narration run once the lesson comes back.
+                      const at = elapsed < 2 ? 0 : 1;
+                      const state = i < at ? "done" : i === at ? "active" : "next";
+                      return (
+                        <li key={label} className={state} aria-current={state === "active" ? "step" : undefined}>
+                          {label}
+                          {state === "active" && "…"}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  <p className="muted">
+                    <span className="elapsed">{elapsed} s</span> · this usually takes 10–40 seconds.
+                  </p>
+                </>
               )}
             </div>
             {problem && (
